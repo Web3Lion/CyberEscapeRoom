@@ -233,6 +233,94 @@ body.on-desk .wall::after{display:none;}
 .labtip{margin:10px 0 0;font-size:13px;color:var(--muted);line-height:1.4;}
 @media (max-width:640px){.lab{grid-template-columns:1fr;}.labwheel{max-width:240px;margin:0 auto;}}
 
+/* ---------- network console ---------- */
+#net{display:block;overflow-y:auto;background:var(--dots),radial-gradient(circle at 70% 0%,#123D26,#07150D 70%);color:#E8F5EC;padding:84px max(2vw,14px) 80px;}
+.netwrap{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start;}
+.nethead{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;}
+.nethead h2{margin:8px 0 0;font:400 clamp(30px,4vw,48px)/1 var(--marker);color:var(--sun);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;}
+.nethead p{margin:0;max-width:62ch;line-height:1.5;font-size:16px;}
+.tools{display:flex;flex-direction:column;gap:12px;}
+.tool{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:10px 12px;}
+.tool.on{background:var(--sun);transform:translateX(6px);}
+.tool .tn{flex:none;width:34px;height:34px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font:700 16px var(--mono);}
+.tool.ok .tn{background:var(--kelly);}
+.tool .tt{display:flex;flex-direction:column;min-width:0;}
+.tool .tt b{font-size:15px;line-height:1.2;}
+.tool .tt i{font-style:normal;font-size:13px;font-weight:900;color:#4A4636;}
+.tool.ok .tt i{color:var(--kelly-web);}
+.toolpane{background:#10241A;border:4px solid #000;box-shadow:9px 9px 0 #000;padding:18px 20px;min-height:420px;}
+.toolpane h3{margin:0 0 6px;font:400 28px var(--marker);color:#fff;}
+.explain{margin:0 0 14px;line-height:1.5;color:#CFE6D6;max-width:75ch;}
+.mono{font-family:var(--mono);}
+.muted{color:#9FBBA8;}
+.scanrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px;}
+.scanrow .mono{color:#5BE38D;font-size:14px;}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;}
+.netmap{position:relative;min-height:400px;border:3px solid #000;background:#0B1A12;background-image:linear-gradient(rgba(91,227,141,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(91,227,141,.08) 1px,transparent 1px);background-size:28px 28px;overflow:hidden;}
+.netmap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.netmap line{stroke:#5BE38D;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:6 5;}
+.netmap line.bad{stroke:var(--coral);}
+.node{position:absolute;transform:translate(-50%,-30%);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;width:110px;}
+.node .ic{width:50px;height:50px;border-radius:50%;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;font:700 13px var(--mono);color:#000;}
+.node .nm{font:700 11px var(--mono);background:#000;padding:1px 5px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.node .ip{font:11px var(--mono);color:#5BE38D;}
+.node.sel .ic{outline:4px solid var(--sun);outline-offset:2px;}
+.node.intr .ic{color:#fff;}
+.node.flagged .ic{animation:alarm 1s infinite;}
+@keyframes alarm{50%{box-shadow:0 0 0 8px rgba(255,79,75,.45),3px 3px 0 #000;}}
+.node.appear{animation:nodepop .45s ease-out;}
+@keyframes nodepop{0%{transform:translate(-50%,-30%) scale(.2);}70%{transform:translate(-50%,-30%) scale(1.15);}}
+.sweep{position:absolute;inset:-50%;background:conic-gradient(from 0deg,rgba(91,227,141,.35),transparent 18%);animation:sweep 1.4s linear infinite;pointer-events:none;}
+@keyframes sweep{to{transform:rotate(360deg);}}
+.devinfo{background:#fff;color:#111;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;align-self:start;}
+.devinfo h4{margin:0 0 6px;font:700 17px var(--mono);overflow-wrap:anywhere;}
+.devinfo p{margin:8px 0;line-height:1.45;font-size:15px;}
+.devinfo .muted{color:#5A5546;}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:14px;}
+.kv dt{font-weight:900;} .kv dd{margin:0;}
+.sm{display:block;font-size:13px;margin-top:8px;}
+.ports{margin:4px 0 10px;padding-left:18px;font-size:14px;line-height:1.4;}
+.devinfo .btn{min-height:40px;padding:6px 12px;font-size:14px;margin-top:6px;}
+.btn.red{background:var(--coral);color:#fff;}
+.okmsg{color:var(--kelly-web);font-weight:900;}
+.toolpane .okmsg{color:#5BE38D;}
+.nomsg{color:#B8302D;font-weight:900;font-size:14px;}
+.toolpane .nomsg{color:#FF9C99;}
+.fwgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start;}
+.rules{display:flex;flex-direction:column;gap:8px;}
+.rule{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;color:#000;border:3px solid #000;padding:8px 10px;font-weight:700;font-size:14px;}
+.sw{flex:none;min-width:78px;min-height:36px;border:3px solid #000;font:700 13px var(--mono);box-shadow:2px 2px 0 #000;}
+.sw.allow{background:#5BE38D;color:#000;} .sw.block{background:var(--coral);color:#fff;}
+.lane{position:relative;height:240px;border:3px solid #000;background:#0B1A12;overflow:hidden;}
+.lane .wall{position:absolute;left:calc(50% - 6px);top:0;bottom:0;width:12px;background:repeating-linear-gradient(0deg,#FF8A00 0 14px,#B8302D 14px 28px);border-left:2px solid #000;border-right:2px solid #000;}
+.lane .lbl{position:absolute;bottom:6px;font:700 12px var(--mono);color:#9FBBA8;}
+.lane .lbl.l{left:8px;} .lane .lbl.r{right:8px;}
+.pkt{position:absolute;left:4px;padding:2px 8px;border:2px solid #000;font:700 12px var(--mono);white-space:nowrap;}
+.pkt.good{background:#CFE6FF;color:#000;} .pkt.evil{background:#C9A6FF;color:#000;}
+.pkt.stopped{background:#555;color:#fff;} .pkt.arrived{background:#5BE38D;} .pkt.breach{background:var(--coral);color:#fff;}
+.fwstats,.pkstats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font:700 13px var(--mono);}
+.fwstats span,.pkstats span{padding:3px 8px;border:2px solid #000;}
+.fwstats .g,.pkstats .g{background:#5BE38D;color:#000;} .fwstats .w,.pkstats .w{background:#3A2A2A;color:#FFB3B1;}
+.fwmsg,.pkmsg{font-weight:900;min-height:1.4em;margin:10px 0 0;color:var(--sun);}
+.pkhead,.pk{display:grid;grid-template-columns:110px 150px 60px minmax(0,1fr);gap:10px;align-items:center;}
+.pkhead{font:700 12px var(--mono);color:#9FBBA8;padding:0 10px 4px;}
+.pklist{display:flex;flex-direction:column;gap:6px;}
+.pk{text-align:left;background:#0B1A12;color:#E8F5EC;border:2px solid #2E4838;padding:8px 10px;font-size:14px;animation:slidein .3s ease-out;}
+.pk:hover{border-color:var(--sun);}
+.pk.caught{background:#1F4D2E;border-color:#5BE38D;} .pk.oops{background:#4D1F1F;border-color:var(--coral);}
+@keyframes slidein{from{opacity:0;transform:translateY(-10px);}}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+.quick .btn{min-height:40px;padding:6px 12px;font:700 14px var(--mono);}
+.nterm{height:min(42vh,340px);}
+.nterm .prompt{color:#5BE38D;white-space:pre;}
+.where{margin-top:16px;background:var(--sun);color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;}
+.where .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+.where .nomsg{color:#B8302D;margin:8px 0 0;}
+#granted .story{max-width:640px;font-size:18px;line-height:1.5;transform:rotate(-1deg);}
+#granted .story p{margin:0 0 12px;}
+@media (max-width:980px){.netwrap{grid-template-columns:1fr;}.tools{flex-direction:row;flex-wrap:wrap;}.tool{flex:1 1 200px;}.tool.on{transform:translateY(-3px);}.mapgrid,.fwgrid{grid-template-columns:1fr;}}
+@media (max-width:640px){.pkhead{display:none;}.pk{grid-template-columns:1fr 1fr;}.netmap{min-height:440px;}.node{width:84px;}.node .nm{font-size:9px;max-width:84px;}.node .ic{width:40px;height:40px;font-size:11px;}}
+
 /* modal */
 .modal-bg{position:fixed;inset:0;z-index:1500;background:var(--dots),rgba(0,30,12,.55);display:grid;place-items:center;padding:20px;}
 .modal{position:relative;background:var(--surface);color:var(--text);border:5px solid #000;max-width:500px;width:100%;padding:24px;box-shadow:12px 12px 0 #000;max-height:calc(100vh - 40px);overflow:auto;}
@@ -305,7 +393,7 @@ body.on-desk .wall::after{display:none;}
     <div class="caption">Meanwhile, at South Fayette High…</div>
     <div class="stamp">Top<br>secret!</div>
     <h1>Operation Lion’s Den</h1>
-    <p class="sub">South Fayette has hired your team to test the security of Mr. Reasey’s computer. Get into the VAULT before the clock runs out. Stay inside your Rules of Engagement.</p>
+    <p class="sub">SF’s tech director, <b>Leo Lion</b>, has vanished, and nobody knows his password. Luckily, he left clues for skilled hackers. Break into his computer remotely, open his VAULT, and track him down before the clock runs out. Stay inside your Rules of Engagement.</p>
     <label class="f" id="nameLbl">Your team’s hacker name</label>
     <div class="namegen"><output id="teamName" aria-labelledby="nameLbl" aria-live="polite"></output><button type="button" class="btn ghost" id="spin">New name</button></div>
     <p class="namenote">Click New name until your whole team likes it.</p>
@@ -319,8 +407,8 @@ body.on-desk .wall::after{display:none;}
 <!-- LOCK -->
 <section class="screen" id="lock" hidden>
   <form class="lockbox" id="lockForm" autocomplete="off">
-    <div class="avatar">R</div>
-    <h2>Mr. Reasey</h2>
+    <div class="avatar">L</div>
+    <h2>Leo Lion</h2>
     <div class="pwrow" id="pwrow">
       <input id="pw" type="password" placeholder="Password" aria-label="Password" autocapitalize="off" spellcheck="false">
       <button class="btn" type="submit" aria-label="Sign in">Go</button>
@@ -331,14 +419,16 @@ body.on-desk .wall::after{display:none;}
   </form>
   <aside class="evidence" aria-labelledby="evTitle">
     <div class="caption" id="evTitle">Evidence recovered!</div>
-    <img src="reasey_desk.jpg" alt="Photo of Mr. Reasey's desk: a locked computer with a sticky note, a photo of his dog, and a green ROAR mug" width="1600" height="1200">
-    <p>Your team pulled this photo from Mr. Reasey’s phone backup. Download it and investigate.</p>
-    <a class="btn" href="reasey_desk.jpg" download="reasey_desk.jpg">Download the photo</a>
+    <img src="leo_desk.jpg" alt="Photo of Leo Lion's desk: a locked computer with a sticky note, a photo of his dog, and a green ROAR mug" width="1600" height="1200">
+    <p>The last photo Leo posted before he vanished. Download it and investigate.</p>
+    <a class="btn" href="leo_desk.jpg" download="leo_desk.jpg">Download the photo</a>
   </aside>
   <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="musicbtn" data-music type="button" aria-pressed="false">♪ Music: off</button><button class="hintbtn" data-hint>Need a hint?</button></div>
 </section>
 
 <!-- DESKTOP -->
+<section class="screen" id="net" hidden></section>
+
 <section class="screen" id="desk" hidden>
   <div class="hero-lion" aria-hidden="true"><svg viewBox="-20 -40 640 650" role="img" aria-label="A cartoon superhero lion in a green suit and cape, standing with fists on hips">
 <polygon points="310.0,-38.0 355.7,32.5 424.8,-15.2 440.0,67.4 522.1,49.9 504.6,132.0 587.2,147.2 539.5,216.3 610.0,262.0 539.5,307.7 587.2,376.8 504.6,392.0 522.1,474.1 440.0,456.6 424.8,539.2 355.7,491.5 310.0,562.0 264.3,491.5 195.2,539.2 180.0,456.6 97.9,474.1 115.4,392.0 32.8,376.8 80.5,307.7 10.0,262.0 80.5,216.3 32.8,147.2 115.4,132.0 97.9,49.9 180.0,67.4 195.2,-15.2 264.3,32.5" fill="#000"/>
@@ -431,13 +521,13 @@ var CONFIG = {
   decoy: 'LEGGOMYWAFFLES!',       // the sticky note in the photo
   fragments: { 1: 'MANE', 2: 'BYTE', 3: '0314', 4: 'PRIDE' }, // 2 and 4 are placeholders
   flag: 'FLAG{WELCOME_TO_THE_PRIDE}',
-  lockbox: '7 - 14 - 22',         // placeholder lockbox combination
+  leoRoom: 'Library',             // where the traceroute finds Leo (shown as a Wi-Fi access point name)
   cipherShift: 7,                 // Caesar shift for WHEEL.txt (key shown as A = H)
   wheelSpot: 'the Crypto Bench',  // where the paper cipher wheels are in the room
   leaderboardUrl: 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec', // Apps Script web app (ends in /exec); blank = no leaderboard
   eventKey: 'ROAR-2026',          // must match SECRET in the Apps Script
-  musicDefault: false,            // true = music on at start (team computers); the projector page has its own button
-  pts: { challenge: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1 }
+  musicDefault: true,             // music starts on the first click; false = off until someone presses the Music button
+  pts: { challenge: 1000, vault: 1000, netBonus: 500, found: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1 }
 };
 /* ============================================================ */
 
@@ -447,7 +537,7 @@ if (/[?&]reset\b/.test(location.search)){ try { localStorage.removeItem(KEY); } 
 var S = load();
 /* if this computer's game is reset from another tab (teacher page or a second game tab), restart this tab too */
 window.addEventListener('storage', function(e){ if (e.key === KEY && e.newValue === null) location.reload(); });
-function fresh(){ return { phase:'start', team:'', start:0, extraMs:0, events:[], mm:false, vault:{}, hints:{}, viol:{}, done:null }; }
+function fresh(){ return { phase:'start', team:'', start:0, extraMs:0, events:[], mm:false, vault:{}, hints:{}, viol:{}, done:null, vaultOpen:false, net:{} }; }
 function load(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.phase) return s; } catch(e){} return fresh(); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} queueSync(); }
 
@@ -460,7 +550,7 @@ function sendSync(){
   var payload = {
     key: CONFIG.eventKey, round: S.round || getRound(), id: S.id, team: S.team, score: score(),
     login: S.phase === 'desk' || S.phase === 'done', mm: !!S.mm, b2: !!S.vault[2], b3: !!S.vault[3], b4: !!S.vault[4],
-    vault: !!S.done, done: !!S.done, hints: hints,
+    vault: !!S.vaultOpen, done: !!S.done, hints: hints,
     violations: S.events.filter(function(e){ return /violation/i.test(e.t); }).length,
     timeLeft: Math.round(msLeft() / 1000)
   };
@@ -532,12 +622,15 @@ function renderHud(){ $('hudTeam').textContent = S.team; $('hudScore').textConte
 /* ---------- screens ---------- */
 function show(phase){
   S.phase = phase; save();
-  ['start', 'lock', 'desk'].forEach(function(p){ $(p).hidden = p !== phase && !(phase === 'done' && p === 'desk'); });
+  var screen = phase === 'done' ? 'net' : phase;
+  ['start', 'lock', 'desk', 'net'].forEach(function(p){ $(p).hidden = p !== screen; });
   $('hud').hidden = phase === 'start';
-  document.body.classList.toggle('on-desk', phase === 'desk' || phase === 'done');
+  document.body.classList.toggle('on-desk', phase !== 'start' && phase !== 'lock');
+  if (phase !== 'net' && phase !== 'done') netClear();
+  if (phase === 'net' || phase === 'done') buildNet();
   if (phase === 'lock'){ showForgot(); setTimeout(function(){ $('pw').focus(); }, 50); }
-  if (phase === 'desk' || phase === 'done') buildIcons();
-  if (phase === 'done') showGranted(false);
+  if (phase === 'desk') buildIcons();
+  if (phase === 'done') showFound(false);
   renderHud(); tick();
 }
 
@@ -570,7 +663,7 @@ $('startForm').addEventListener('submit', function(e){
   save(); show('lock');
 });
 
-/* "Forgot password?": Mr. Reasey's own password hint (free, two levels) */
+/* "Forgot password?": Leo's own password hint (free, two levels) */
 var FORGOT = [
   '“Where I hide everything: in the details.”',
   '“Even photos hide details. It’s called <b>metadata</b>. My IT guy checks it with <a href="https://exif.tools/" target="_blank" rel="noopener">this metadata viewer</a>.”'
@@ -580,7 +673,7 @@ function showForgot(){
   $('forgot').hidden = n > 0;
   if (!n){ box.hidden = true; return; }
   box.hidden = false;
-  box.innerHTML = '<b>Mr. Reasey’s password hint</b>' + FORGOT.slice(0, n).map(function(t){ return '<p>' + t + '</p>'; }).join('') +
+  box.innerHTML = '<b>Leo’s password hint</b>' + FORGOT.slice(0, n).map(function(t){ return '<p>' + t + '</p>'; }).join('') +
     (n < FORGOT.length ? '<button type="button" class="more" id="forgotMore">Still stuck? Show more</button>' : '');
   var more = $('forgotMore'); if (more) more.onclick = function(){ S.forgot = Math.min(FORGOT.length, (S.forgot || 0) + 1); save(); showForgot(); };
 }
@@ -596,7 +689,7 @@ $('lockForm').addEventListener('submit', function(e){
     setTimeout(function(){ show('desk'); }, 500);
   } else if (v === norm(CONFIG.decoy)){
     msg.className = 'lockmsg snark';
-    msg.textContent = 'HA! Nice try. I’m not THAT careless. Look closer at the photo!';
+    msg.textContent = 'HA! Nice try. Leo’s not THAT careless. Look closer at the photo!';
     $('pw').value = '';
   } else {
     msg.className = 'lockmsg bad'; msg.textContent = 'Nope! Incorrect password. Try again.';
@@ -805,7 +898,7 @@ function brGo(page){
     a.textContent = 'happytailsdaycare.example/pups/waffles';
     p.innerHTML = '<div class="site"><div class="daycare-hero"><h2>Happy Tails Doggy Daycare</h2><p>Pup of the Month: Waffles!</p></div>' +
       '<div class="pup"><div class="pic">Waffles</div><dl class="facts">' +
-      '<dt>Breed</dt><dd>Goldendoodle</dd><dt>Owner</dt><dd>R. Reasey</dd><dt>Birthday</dt><dd>March 14</dd>' +
+      '<dt>Breed</dt><dd>Goldendoodle</dd><dt>Owner</dt><dd>Leo Lion</dd><dt>Birthday</dt><dd>March 14</dd>' +
       '<dt>Weight</dt><dd>52 lbs</dd><dt>Favorite treat</dt><dd>Waffles (of course)</dd><dt>Favorite toy</dt><dd>Squeaky lion</dd>' +
       '<dt>Fun fact</dt><dd>Steals socks, then brings them back for a treat.</dd></dl></div></div>';
   } else if (page === 'article'){
@@ -824,12 +917,13 @@ function brGo(page){
 /* ---------- Vault ---------- */
 var VBOX = [
   { n: 1, icon: SVG.mm2, color: 'var(--grape)', hint: '<b>Box 1:</b> the reward for cracking Mastermind' },
-  { n: 2, icon: SVG.trash2, color: 'var(--sun)', hint: '<b>Box 2:</b> something Mr. Reasey threw away' },
-  { n: 3, icon: SVG.web2, color: 'var(--sky)', hint: '<b>Box 3:</b> 4 digits, a day Mr. Reasey always celebrates' },
+  { n: 2, icon: SVG.trash2, color: 'var(--sun)', hint: '<b>Box 2:</b> something Leo threw away' },
+  { n: 3, icon: SVG.web2, color: 'var(--sky)', hint: '<b>Box 3:</b> 4 digits, a day Leo always celebrates' },
   { n: 4, icon: SVG.wheel, color: 'var(--coral)', hint: '<b>Box 4:</b> a secret message, decoded' }
 ];
 function openVault(){
-  if (S.done){ showGranted(false); return; }
+  if (S.done){ showFound(false); return; }
+  if (S.vaultOpen){ show('net'); return; }
   var wrap = el('div', { 'class': 'vault' });
   var h = '<p class="lead">Enter all four fragments to open the vault. Each box checks itself when you press Enter.</p>';
   VBOX.forEach(function(b){
@@ -971,20 +1065,26 @@ var HINTS = {
     big: 'Download the photo, then right-click the file → Properties → Details (Mac: open it in Preview → Tools → Show Inspector). Read the comments.' },
   mm: { name: 'Mastermind', solved: function(){ return S.mm; },
     small: 'Guess the same number in every spot (1, 1, 1, 1, then 2, 2, 2, 2). The count tells you which numbers are in the code.',
-    big: 'Mr. Reasey left a note about this game somewhere he thinks nobody looks. Check the Recycle Bin.' },
+    big: 'Leo left a note about this game somewhere he thinks nobody looks. Check the Recycle Bin.' },
   b2: { name: 'VAULT box 2 (the trash)', solved: function(){ return S.vault[2]; },
     small: 'Something in the trash was shredded. Shredded isn’t the same as destroyed.',
     big: 'Tape the strips back together. The edges and the lines of text line up. The fragment is across the middle.' },
   b3: { name: 'VAULT box 3 (browser)', solved: function(){ return S.vault[3]; },
-    small: 'Check the browser history. What did Mr. Reasey decide to put in his vault password?',
+    small: 'Check the browser history. What did Leo decide to put in his vault password?',
     big: 'Open Waffles’ daycare profile. Box 3 wants her birthday as four digits: month then day.' },
   b4: { name: 'VAULT box 4 (cipher)', solved: function(){ return S.vault[4]; },
     small: 'Open WHEEL.txt. The KEY tells you how far every letter was moved.',
-    big: 'Open CipherLab, press + until it shows A = H, type in the message, and press Decode. (A paper wheel set the same way works too.)' }
+    big: 'Open CipherLab, press + until it shows A = H, type in the message, and press Decode. (A paper wheel set the same way works too.)' },
+  scan: { name: 'Network console: the intruder', net: true, solved: function(){ return !!(S.net && S.net.intruder); },
+    small: 'Run the scan in tool 1, then click each device. One of them isn’t on the school’s list.',
+    big: 'The intruder is the device named ??? at 10.0.4.66. Click it and press Flag as intruder.' },
+  leo: { name: 'Network console: find Leo', net: true, solved: function(){ return !!S.done; },
+    small: 'Leo’s laptop showed up in the scan. Use tool 4, Ping & Trace, on LEO-LAPTOP.',
+    big: 'Press traceroute LEO-LAPTOP. Hop 4 is a Wi-Fi access point, and its name says which room it’s in.' }
 };
 function openHints(){
-  var list = Object.keys(HINTS).filter(function(k){ return !HINTS[k].solved() && (k === 'login' || S.phase !== 'lock'); });
-  if (!list.length){ modal('<h3>No hints needed</h3><p>Everything left is solved. Open the vault!</p><div class="row"><button class="btn green" data-close>OK</button></div>'); return; }
+  var list = Object.keys(HINTS).filter(function(k){ return !HINTS[k].solved() && (k === 'login' || S.phase !== 'lock') && (!!HINTS[k].net === !!S.vaultOpen || (k === 'login' && false)); });
+  if (!list.length){ modal('<h3>No hints needed</h3><p>' + (S.vaultOpen ? 'You’ve got this. Find Leo!' : 'Everything left is solved. Open the vault!') + '</p><div class="row"><button class="btn green" data-close>OK</button></div>'); return; }
   var h = '<h3>Need a hint?</h3><p>A small hint costs <b>' + Math.abs(CONFIG.pts.smallHint) + '</b> points. A big hint costs <b>' + Math.abs(CONFIG.pts.bigHint) + '</b> more.</p><div class="hintlist">';
   list.forEach(function(k){
     var st = S.hints[k] || 0, H = HINTS[k];
@@ -1009,10 +1109,9 @@ document.querySelectorAll('[data-hint]').forEach(function(b){ b.addEventListener
 /* ---------- unlock sequence ---------- */
 var audio;
 function unlockSequence(){
-  if (!allBoxes() || S.done) return;
+  if (!allBoxes() || S.vaultOpen) return;
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
-  var bonus = Math.floor(msLeft() / 1000) * CONFIG.pts.perSecond;
-  S.done = { at: Date.now(), bonus: bonus }; save();
+  S.vaultOpen = true; save();
   var U = $('unlock'), L = $('unlockLines'); U.hidden = false; L.textContent = '';
   var lines = ['> verifying fragments ... 4/4 OK', '> fragment checksum ... MATCH', '> decrypting VAULT ...'];
   var i = 0, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1026,31 +1125,48 @@ function unlockSequence(){
     var t = setInterval(function(){
       p += Math.random() * 9 + 3; if (p > 99) p = 99;
       $('barfill').style.width = p + '%'; $('pct').textContent = Math.floor(p) + '%';
-      if (p >= 99){ clearInterval(t); setTimeout(function(){ $('barfill').style.width = '100%'; $('pct').textContent = '100%'; setTimeout(granted, 400); }, 1400); }
+      if (p >= 99){ clearInterval(t); setTimeout(function(){ $('barfill').style.width = '100%'; $('pct').textContent = '100%'; setTimeout(vaultOpened, 400); }, 1400); }
     }, 120);
   }
   typeLine();
 }
-function granted(){
-  if (S.done.bonus > 0 && !S.events.some(function(e){ return e.bonus; })){ S.events.push({ t: 'Time bonus (' + mmss(msLeft()) + ' left)', p: S.done.bonus, bonus: true }); }
-  S.phase = 'done'; save();
-  $('unlock').hidden = true; fanfare(); showGranted(true); renderHud();
+function vaultOpened(){
+  $('unlock').hidden = true;
+  S.phase = 'net'; save();
+  var G = $('granted'); G.hidden = false;
+  G.innerHTML = '<div class="boom"><span class="kaboom">KA-BOOM!</span><h1>ACCESS<br>GRANTED!</h1></div>' +
+    '<div class="welcome">Vault cracked, <span>' + esc(S.team) + '</span>!</div>' +
+    '<div class="card story"><p>Inside the vault: Leo’s <b>network admin keys</b>. With them you can see the whole school network… and his laptop is online somewhere on it.</p><p>But watch out. Someone else is poking around in there too.</p>' +
+    '<button class="btn green" id="toNet" type="button">Enter the network console</button></div>';
+  $('toNet').addEventListener('click', function(){ G.hidden = true; show('net'); });
+  fanfare(); G.classList.remove('flash'); void G.offsetWidth; G.classList.add('flash'); confetti();
+  award('Vault opened', CONFIG.pts.vault, $('hudScore'));
 }
-function showGranted(celebrate){
+function finishGame(){
+  if (S.done) return;
+  try { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+  var bonus = Math.floor(msLeft() / 1000) * CONFIG.pts.perSecond;
+  S.done = { at: Date.now(), bonus: bonus };
+  S.events.push({ t: 'Found Leo in the ' + CONFIG.leoRoom, p: CONFIG.pts.found });
+  if (bonus > 0) S.events.push({ t: 'Time bonus (' + mmss(msLeft()) + ' left)', p: bonus, bonus: true });
+  S.phase = 'done'; netClear(); save(); renderHud();
+  fanfare(); if (typeof Music !== 'undefined' && Music.on) Music.sting();
+  showFound(true);
+}
+function showFound(celebrate){
   var G = $('granted'); G.hidden = false;
   var used = CONFIG.minutes * 60000 + S.extraMs - msLeft();
   var rows = S.events.map(function(e){ return '<tr><td>' + esc(e.t) + '</td><td class="' + (e.p < 0 ? 'neg' : '') + '">' + (e.p > 0 ? '+' : '') + fmt(e.p) + '</td></tr>'; }).join('');
-  G.innerHTML = '<div class="boom"><span class="kaboom">KA-BOOM!</span><h1>ACCESS<br>GRANTED!</h1></div><div class="welcome">Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
-    '<div class="result"><div class="card scorecard"><div class="big">' + fmt(score()) + '</div><div class="tm">points, vault cracked in ' + mmss(used) + '</div><table>' + rows + '</table></div>' +
-    '<div class="card loot"><h2>Inside the vault</h2><div id="lootFiles"></div></div></div>' +
-    '<div style="margin-top:20px"><button class="btn" id="backDesk" type="button">Back to the desktop</button></div>';
+  G.innerHTML = '<div class="boom"><span class="kaboom">GOTCHA!</span><h1>LEO<br>FOUND!</h1></div><div class="welcome">He was in the ' + esc(CONFIG.leoRoom) + ' the whole time. Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
+    '<div class="result"><div class="card scorecard"><div class="big">' + fmt(score()) + '</div><div class="tm">points, Leo found in ' + mmss(used) + '</div><table>' + rows + '</table></div>' +
+    '<div class="card loot"><h2>Mission files</h2><div id="lootFiles"></div></div></div>' +
+    '<div style="margin-top:20px"><button class="btn" id="backNet" type="button">Back to the network console</button></div>';
   $('lootFiles').appendChild(fileGrid([
     { name: 'FLAG.txt', ext: 'TXT', c: '#FFF1B8', mono: true, body: 'Report this flag to the game master to lock in your score:\n\n' + esc(CONFIG.flag) },
-    { name: 'LOCKBOX.txt', ext: 'TXT', c: '#FFF1B8', mono: true, body: 'The lockbox on Mr. Reasey’s desk opens with:\n\n' + esc(CONFIG.lockbox) },
-    { name: 'Mission report.docx', ext: 'DOC', c: '#BFE0FF', body: '<b>How you got in: Mr. Reasey’s five mistakes</b><br><br>1. He wrote a password on a sticky note, then posted a photo of it.<br>2. He left his real login hidden in that photo’s metadata.<br>3. His password hint told you exactly where to look.<br>4. His browser history announced his password plan.<br>5. He built his vault password from things anyone can find, like his dog’s birthday.<br><br>Which mistake was the worst?' },
-    { name: 'Join the Pride.pdf', ext: 'PDF', c: '#CDEFD8', body: '<b>Like what you just did?</b><br><br>This is what students do all year in <b>Cybersecurity 1</b>, <b>AP Computer Science Principles</b>, and <b>AP Cybersecurity 2</b> at South Fayette High School. Come find Mr. Reasey!' }
+    { name: 'Mission report.docx', ext: 'DOC', c: '#BFE0FF', body: '<b>How you got in: Leo’s five mistakes</b><br><br>1. He wrote a password on a sticky note, then posted a photo of it.<br>2. He left his real login hidden in that photo’s metadata.<br>3. His password hint told you exactly where to look.<br>4. His browser history announced his password plan.<br>5. He built his vault password from things anyone can find, like his dog’s birthday.<br><br><b>How you found him:</b> a network scan, a firewall, packet inspection, ping and traceroute. Real IT tools!<br><br>Which mistake was the worst?' },
+    { name: 'Join the Pride.pdf', ext: 'PDF', c: '#CDEFD8', body: '<b>Like what you just did?</b><br><br>This is what students do all year in <b>Cybersecurity 1</b>, <b>AP Computer Science Principles</b>, and <b>AP Cybersecurity 2</b> at South Fayette High School. Ask any of today’s high school helpers how to sign up!' }
   ], true));
-  $('backDesk').addEventListener('click', function(){ G.hidden = true; });
+  $('backNet').addEventListener('click', function(){ G.hidden = true; });
   if (celebrate){ G.classList.remove('flash'); void G.offsetWidth; G.classList.add('flash'); confetti(); }
 }
 function fanfare(){
@@ -1075,6 +1191,285 @@ function confetti(){
     P.forEach(function(p){ p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); });
     if (t - t0 < 5500) requestAnimationFrame(fr); else { c.hidden = true; }
   })(t0);
+}
+
+/* ================= NETWORK CONSOLE (after the vault opens) ================= */
+var NET_DEV = [
+  { id: 'router', name: 'CORE-ROUTER', ip: '10.0.4.1', type: 'Router', ic: 'RT', col: 'var(--sun)', x: 50, y: 10, about: 'Connects the school network to the internet.', ports: [[22, 'SSH', 'Secure remote control for IT staff'], [443, 'HTTPS', 'Its settings page (encrypted)']] },
+  { id: 'switch', name: 'CORE-SWITCH', ip: '10.0.4.2', type: 'Switch', ic: 'SW', col: 'var(--sky)', x: 50, y: 36, about: 'Plugs every device into the network, like a power strip for data.', ports: [] },
+  { id: 'server', name: 'SF-SERVER', ip: '10.0.4.10', type: 'Server', ic: 'SRV', col: 'var(--kelly)', x: 13, y: 36, about: 'Runs the school’s websites, apps and email.', ports: [[443, 'HTTPS', 'Secure websites and apps'], [25, 'SMTP', 'Email']] },
+  { id: 'printer', name: 'PRINTER-OFFICE', ip: '10.0.4.31', type: 'Printer', ic: 'PRN', col: 'var(--kelly)', x: 87, y: 36, about: 'The main office printer.', ports: [[9100, 'Print', 'Receives print jobs'], [80, 'HTTP', 'Settings page with NO encryption']] },
+  { id: 'cam', name: 'CAM-FRONT-DOOR', ip: '10.0.4.44', type: 'Security camera', ic: 'CAM', col: 'var(--kelly)', x: 10, y: 70, about: 'Watches the front entrance.', ports: [[554, 'RTSP', 'Live video stream']] },
+  { id: 'board', name: 'SMARTBOARD-214', ip: '10.0.4.52', type: 'Smartboard', ic: 'TV', col: 'var(--kelly)', x: 30, y: 74, about: 'Interactive board in room 214.', ports: [[443, 'HTTPS', 'Syncs lessons to the cloud']] },
+  { id: 'cart', name: 'CHROMEBOOK-CART-B', ip: '10.0.4.60', type: 'Chromebook cart', ic: 'CB', col: 'var(--kelly)', x: 50, y: 74, about: '30 Chromebooks charging in a cart.', ports: [] },
+  { id: 'leo', name: 'LEO-LAPTOP', ip: '10.0.4.27', type: 'Laptop', ic: 'L', col: 'var(--coral)', x: 70, y: 74, about: 'Leo Lion’s work laptop. It’s online, so it’s somewhere in the building!', ports: [[22, 'SSH', 'Secure remote control']] },
+  { id: 'bad', name: '???', ip: '10.0.4.66', type: 'Unknown device', ic: '?', col: 'var(--grape)', x: 90, y: 70, about: 'This device is NOT on the school’s inventory list.', ports: [[23, 'Telnet', 'Old remote login that sends passwords in plain text!'], [4444, '???', 'A port hacking tools love to use']], intruder: true }
+];
+var NET_TOOLS = [
+  { id: 'scan', n: '1', name: 'Scan the network', tag: 'Start here', done: function(){ return S.net.scanned && S.net.intruder; } },
+  { id: 'fw', n: '2', name: 'Firewall switchboard', tag: 'Bonus +' + CONFIG.pts.netBonus, done: function(){ return S.net.fw; } },
+  { id: 'pk', n: '3', name: 'Spot the bad packet', tag: 'Bonus +' + CONFIG.pts.netBonus, done: function(){ return S.net.pk; } },
+  { id: 'trace', n: '4', name: 'Ping & Trace', tag: 'Find Leo', done: function(){ return !!S.done; } }
+];
+var netTool = 'scan', netTimers = [], netSel = null;
+function netClear(){ netTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); }); netTimers = []; }
+function apName(){ return 'ap-' + String(CONFIG.leoRoom).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-2'; }
+
+function buildNet(){
+  S.net = S.net || {};
+  var N = $('net');
+  N.innerHTML = '<div class="netwrap">' +
+    '<header class="nethead"><div><div class="caption">Meanwhile, inside SF-NET…</div><h2>Network Ops Console</h2></div>' +
+    '<p>Leo’s vault held his admin keys, so you’re inside the school network. Someone is attacking it, and Leo’s laptop is online somewhere in the building. <b>Scan, defend, then track him down.</b></p></header>' +
+    '<nav class="tools" id="netTools" aria-label="Network tools"></nav><section class="toolpane" id="netPane" aria-live="polite"></section></div>';
+  netTabs(); netOpen(netTool);
+}
+function netTabs(){
+  $('netTools').innerHTML = NET_TOOLS.map(function(t){
+    var ok = t.done();
+    return '<button type="button" class="tool' + (t.id === netTool ? ' on' : '') + (ok ? ' ok' : '') + '" data-tool="' + t.id + '"><span class="tn">' + t.n + '</span><span class="tt"><b>' + t.name + '</b><i>' + (ok ? 'Done!' : t.tag) + '</i></span></button>';
+  }).join('');
+  $('netTools').querySelectorAll('[data-tool]').forEach(function(b){ b.onclick = function(){ netOpen(b.dataset.tool); }; });
+}
+function netOpen(id){
+  netClear(); netTool = id; netTabs();
+  ({ scan: toolScan, fw: toolFirewall, pk: toolPackets, trace: toolTrace })[id]();
+}
+function netWin(flag, label, anchor){ if (S.net[flag]) return; S.net[flag] = true; award(label, CONFIG.pts.netBonus, anchor); save(); netTabs(); }
+
+/* ---- 1. scan: build the network map, find the intruder ---- */
+function toolScan(){
+  var P = $('netPane');
+  P.innerHTML = '<h3>Scan the network</h3><p class="explain">Every device on a network has an <b>IP address</b>, like a street address. A scan knocks on every address to see who answers. <b>Ports</b> are the doors into each device.</p>' +
+    '<div class="scanrow"><button type="button" class="btn" id="scanBtn">' + (S.net.scanned ? 'Scan again' : 'Run network scan') + '</button><span class="mono" id="scanLog">' + (S.net.scanned ? NET_DEV.length + ' devices found on 10.0.4.0/24' : 'Range: 10.0.4.0/24 (256 addresses)') + '</span></div>' +
+    '<div class="mapgrid"><div class="netmap" id="netMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="netLines"></svg><div class="sweep" id="sweep" hidden></div></div>' +
+    '<div class="devinfo" id="devInfo"><p class="muted">' + (S.net.scanned ? 'Click any device to inspect it. One of them doesn’t belong…' : 'Run the scan to discover devices.') + '</p></div></div>';
+  $('scanBtn').onclick = runScan;
+  drawMap(S.net.scanned ? NET_DEV.length : 2, false);
+  if (netSel && S.net.scanned) showDev(netSel);
+}
+function drawMap(count, animate){
+  var M = $('netMap'); if (!M) return;
+  M.querySelectorAll('.node').forEach(function(n){ n.remove(); });
+  var shown = NET_DEV.slice(0, count), lines = '';
+  shown.forEach(function(d){
+    if (d.id === 'router') return;
+    var from = d.id === 'switch' ? NET_DEV[0] : NET_DEV[1];
+    lines += '<line x1="' + from.x + '" y1="' + from.y + '" x2="' + d.x + '" y2="' + d.y + '" class="' + (d.intruder && S.net.intruder ? 'bad' : '') + '"/>';
+  });
+  $('netLines').innerHTML = lines;
+  shown.forEach(function(d, i){
+    var b = el('button', { type: 'button', 'class': 'node' + (d.intruder ? ' intr' : '') + (d.intruder && S.net.intruder ? ' flagged' : '') + (animate && i === count - 1 ? ' appear' : '') + (netSel === d.id ? ' sel' : ''), style: 'left:' + d.x + '%;top:' + d.y + '%' });
+    b.innerHTML = '<span class="ic" style="background:' + d.col + '">' + d.ic + '</span><span class="nm">' + esc(d.name) + '</span><span class="ip">' + d.ip + '</span>';
+    b.onclick = function(){ if (S.net.scanned) showDev(d.id); };
+    M.appendChild(b);
+  });
+}
+function runScan(){
+  var btn = $('scanBtn'); btn.disabled = true; $('sweep').hidden = false; netSel = null;
+  $('devInfo').innerHTML = '<p class="muted">Scanning…</p>';
+  var n = 2; drawMap(n, false);
+  var t = setInterval(function(){
+    n++; drawMap(n, true);
+    var d = NET_DEV[n - 1]; $('scanLog').textContent = 'Reply from ' + d.ip + '  (' + d.name + ')';
+    if (n >= NET_DEV.length){
+      clearInterval(t); $('sweep').hidden = true; btn.disabled = false; btn.textContent = 'Scan again';
+      $('scanLog').textContent = NET_DEV.length + ' devices found on 10.0.4.0/24';
+      $('devInfo').innerHTML = '<p class="muted">Scan complete! Click any device to inspect it. One of them doesn’t belong…</p>';
+      if (!S.net.scanned){ S.net.scanned = true; save(); netTabs(); }
+    }
+  }, 380);
+  netTimers.push(t);
+}
+function showDev(id){
+  netSel = id; drawMap(NET_DEV.length, false);
+  var d = NET_DEV.filter(function(x){ return x.id === id; })[0], I = $('devInfo');
+  I.innerHTML = '<h4>' + esc(d.name) + '</h4><dl class="kv"><dt>IP address</dt><dd class="mono">' + d.ip + '</dd><dt>Type</dt><dd>' + d.type + '</dd></dl><p>' + d.about + '</p>' +
+    '<b class="sm">Open ports (doors)</b>' + (d.ports.length ? '<ul class="ports">' + d.ports.map(function(p){ return '<li><span class="mono">' + p[0] + '</span> <b>' + p[1] + '</b>: ' + p[2] + '</li>'; }).join('') + '</ul>' : '<p class="muted">None open. Nice and locked down.</p>') +
+    (d.intruder ? (S.net.intruder ? '<p class="okmsg">Flagged as the intruder. Block it with the Firewall!</p>' : '<button type="button" class="btn red" id="flagBtn">Flag as intruder</button>') : '') +
+    (d.id === 'leo' ? '<button type="button" class="btn green" id="goTrace">Ping &amp; trace this laptop</button>' : '') +
+    (d.id !== 'bad' && d.id !== 'leo' ? '<button type="button" class="btn ghost" id="notIt">Flag as intruder</button>' : '');
+  var f = $('flagBtn'); if (f) f.onclick = function(){ netWin('intruder', 'Found the intruder (10.0.4.66)', f); showDev(id); };
+  var n = $('notIt'); if (n) n.onclick = function(){ n.outerHTML = '<p class="nomsg">Not this one: ' + esc(d.name) + ' is on the school’s inventory list. Look for a device nobody recognizes.</p>'; };
+  var g = $('goTrace'); if (g) g.onclick = function(){ netOpen('trace'); };
+}
+
+/* ---- 2. firewall switchboard ---- */
+var FW_RULES = [
+  { id: 'p443', label: 'Port 443 · secure websites', good: true, whyOff: 'Teachers can’t load Canvas!' },
+  { id: 'p25', label: 'Port 25 · email', good: true, whyOff: 'Email is down! The office is calling…' },
+  { id: 'p23', label: 'Port 23 · Telnet (old remote login)', good: false },
+  { id: 'p4444', label: 'Port 4444 · unknown', good: false },
+  { id: 'ip66', label: 'Device 10.0.4.66', good: false }
+];
+var FW_PKTS = [
+  { port: 443, from: 'canvas.com', good: true }, { port: 443, from: 'google.com', good: true }, { port: 25, from: 'parent email', good: true },
+  { port: 443, from: 'youtube.com', good: true }, { port: 23, from: '10.0.4.66', good: false }, { port: 4444, from: '10.0.4.66', good: false },
+  { port: 443, from: '10.0.4.66', good: false }, { port: 23, from: 'internet bot', good: false }
+];
+function toolFirewall(){
+  S.fwBlock = S.fwBlock || {};
+  var P = $('netPane');
+  P.innerHTML = '<h3>Firewall switchboard</h3><p class="explain">A <b>firewall</b> is the network’s bouncer. Each rule lets traffic through or blocks it, by <b>port</b> (which door) or by <b>device</b> (who’s knocking). Stop every attack, but keep school traffic flowing.</p>' +
+    '<div class="fwgrid"><div class="rules" id="fwRules"></div><div><div class="lane" id="lane"><span class="lbl l">Internet + intruder</span><span class="wall"></span><span class="lbl r">School network</span></div>' +
+    '<div class="fwstats" id="fwStats"></div><p class="fwmsg" id="fwMsg"></p></div></div>';
+  var st = { okIn: 0, okBlocked: 0, badBlocked: 0, badIn: 0 }, hold = 0;
+  function rules(){
+    $('fwRules').innerHTML = FW_RULES.map(function(r){
+      var b = !!S.fwBlock[r.id];
+      return '<div class="rule"><span>' + r.label + '</span><button type="button" class="sw ' + (b ? 'block' : 'allow') + '" data-r="' + r.id + '" aria-pressed="' + b + '">' + (b ? 'BLOCK' : 'ALLOW') + '</button></div>';
+    }).join('');
+    $('fwRules').querySelectorAll('[data-r]').forEach(function(btn){ btn.onclick = function(){ S.fwBlock[btn.dataset.r] = !S.fwBlock[btn.dataset.r]; save(); hold = 0; rules(); }; });
+  }
+  function blocked(p){ return (p.from === '10.0.4.66' && S.fwBlock.ip66) || !!S.fwBlock['p' + p.port]; }
+  function correct(){ return FW_RULES.every(function(r){ return !!S.fwBlock[r.id] === !r.good; }); }
+  function stats(){
+    if (!$('fwStats')) return;
+    $('fwStats').innerHTML = '<span class="g">School traffic through: ' + st.okIn + '</span><span class="w">School traffic blocked: ' + st.okBlocked + '</span><span class="g">Attacks stopped: ' + st.badBlocked + '</span><span class="w">Attacks got in: ' + st.badIn + '</span>';
+    var m = $('fwMsg'), offGood = FW_RULES.filter(function(r){ return r.good && S.fwBlock[r.id]; });
+    if (S.net.fw) m.innerHTML = '<b class="okmsg">Network secured! Every attack is blocked and school traffic flows.</b>';
+    else if (offGood.length) m.textContent = offGood[0].whyOff;
+    else if (correct()) m.textContent = 'Holding steady… ' + Math.max(0, 5 - hold);
+    else m.textContent = 'Attacks are still getting in. Which ports and which device are they using?';
+  }
+  function spawn(){
+    var L = $('lane'); if (!L) return;
+    var p = FW_PKTS[Math.floor(Math.random() * FW_PKTS.length)];
+    var c = el('span', { 'class': 'pkt ' + (p.good ? 'good' : 'evil') }, p.port + ' · ' + esc(p.from));
+    c.style.top = (14 + Math.random() * 70) + '%'; L.appendChild(c);
+    var w = L.clientWidth, cw = c.offsetWidth, mid = w / 2 - cw - 6;
+    var a = c.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + mid + 'px)' }], { duration: 1100, easing: 'linear', fill: 'forwards' });
+    a.onfinish = function(){
+      if (blocked(p)){
+        c.classList.add('stopped'); c.textContent = 'BLOCKED'; p.good ? st.okBlocked++ : st.badBlocked++;
+        setTimeout(function(){ c.remove(); }, 600);
+      } else {
+        var b = c.animate([{ transform: 'translateX(' + mid + 'px)' }, { transform: 'translateX(' + (w - cw - 8) + 'px)' }], { duration: 1000, easing: 'linear', fill: 'forwards' });
+        b.onfinish = function(){ if (p.good){ st.okIn++; c.classList.add('arrived'); } else { st.badIn++; c.classList.add('breach'); c.textContent = 'BREACH!'; } setTimeout(function(){ c.remove(); }, 500); stats(); };
+      }
+      stats();
+    };
+  }
+  rules(); stats(); spawn();
+  netTimers.push(setInterval(spawn, 650));
+  netTimers.push(setInterval(function(){
+    if (S.net.fw) return;
+    hold = correct() ? hold + 1 : 0;
+    if (hold >= 5) netWin('fw', 'Firewall secured the network', $('fwMsg'));
+    stats();
+  }, 1000));
+}
+
+/* ---- 3. spot the bad packet ---- */
+var PK_GOOD = [
+  ['10.0.4.52', '10.0.4.10', 443, 'Smartboard syncing a lesson', 'Normal: secure web traffic between school devices.'],
+  ['10.0.4.31', '10.0.4.10', 9100, 'Print job: permission-slip.pdf', 'Normal: the office printer at work.'],
+  ['10.0.4.60', 'google.com', 443, 'Chromebook search', 'Normal: encrypted web search.'],
+  ['10.0.4.44', '10.0.4.10', 554, 'Camera video stream', 'Normal: the front-door camera recording.'],
+  ['10.0.4.10', 'parent email', 25, 'Email: lunch menu', 'Normal: the server sending email.'],
+  ['10.0.4.27', '10.0.4.1', 22, 'Leo’s laptop: admin check-in', 'Normal: Leo’s own laptop using secure SSH.']
+];
+var PK_BAD = [
+  ['10.0.4.66', '10.0.4.10', 23, 'Telnet login attempt', 'Telnet sends passwords in plain text, and this came from the intruder!'],
+  ['10.0.4.66', '10.0.4.27', 4444, 'Connection on port 4444', 'Port 4444 is a favorite of hacking tools.'],
+  ['10.0.4.31', 'free-gift-cards.biz', 80, 'user=admin&password=Lions123', 'A password sent in plain text to a sketchy website!'],
+  ['10.0.4.66', '10.0.4.1', 22, 'Login attempt #4,812 (wrong password)', 'Thousands of guesses in a row = a brute-force attack.'],
+  ['10.0.4.66', '10.0.4.52', 443, 'Upload: student-photos.zip (2 GB)', 'The intruder is stealing files!']
+];
+function toolPackets(){
+  var P = $('netPane');
+  P.innerHTML = '<h3>Spot the bad packet</h3><p class="explain">Everything on a network travels in small chunks called <b>packets</b>. Each one says where it came <b>from</b>, where it’s going, and which <b>port</b> it’s using. Click the suspicious ones before they scroll away. Catch <b>5</b> to win.</p>' +
+    '<div class="pkhead"><span>From</span><span>To</span><span>Port</span><span>What’s inside</span></div><div class="pklist" id="pkList"></div>' +
+    '<div class="pkstats" id="pkStats"></div><p class="pkmsg" id="pkMsg">' + (S.net.pk ? '<b class="okmsg">Packet detective badge earned!</b>' : 'Watch the From column. You found someone suspicious in the scan…') + '</p>';
+  var st = S.pkStats = S.pkStats || { caught: 0, oops: 0, slipped: 0 }, seq = 0;
+  function stats(){ if (!$('pkStats')) return; $('pkStats').innerHTML = '<span class="g">Caught: ' + st.caught + ' / 5</span><span class="w">False alarms: ' + st.oops + '</span><span class="w">Slipped by: ' + st.slipped + '</span>'; }
+  function add(){
+    var L = $('pkList'); if (!L) return;
+    var bad = Math.random() < 0.38, src = bad ? PK_BAD : PK_GOOD, p = src[Math.floor(Math.random() * src.length)];
+    var r = el('button', { type: 'button', 'class': 'pk' }, '<span class="mono">' + p[0] + '</span><span class="mono">' + esc(p[1]) + '</span><span class="mono">' + p[2] + '</span><span>' + esc(p[3]) + '</span>');
+    r.dataset.bad = bad ? '1' : ''; r.dataset.id = ++seq;
+    r.onclick = function(){
+      if (r.dataset.done) return; r.dataset.done = '1';
+      if (bad){ st.caught++; r.classList.add('caught'); $('pkMsg').textContent = 'Caught! ' + p[4]; }
+      else { st.oops++; r.classList.add('oops'); $('pkMsg').textContent = 'False alarm. ' + p[4]; }
+      save(); stats();
+      if (st.caught >= 5) netWin('pk', 'Spotted 5 bad packets', r);
+    };
+    L.insertBefore(r, L.firstChild);
+    while (L.children.length > 7){ var last = L.lastChild; if (last.dataset.bad && !last.dataset.done){ st.slipped++; stats(); } last.remove(); }
+  }
+  stats(); for (var i = 0; i < 4; i++) add();
+  netTimers.push(setInterval(add, 1500));
+}
+
+/* ---- 4. ping & trace: find Leo ---- */
+var ROOMS = ['Library', 'Gym', 'Cafeteria', 'Auditorium'];
+function resolveHost(q){
+  q = String(q || '').trim().toLowerCase();
+  if (!q) return null;
+  var d = NET_DEV.filter(function(x){ return x.ip === q || x.name.toLowerCase() === q || x.name.toLowerCase().replace(/-/g, '') === q.replace(/-/g, ''); })[0];
+  if (!d) return /^\d+\.\d+\.\d+\.\d+$/.test(q) ? { ip: q, ghost: true } : null;
+  if (!S.net.scanned && d.id !== 'router' && d.id !== 'switch') return 'unscanned';
+  return d;
+}
+function toolTrace(){
+  var P = $('netPane');
+  P.innerHTML = '<h3>Ping &amp; Trace</h3><p class="explain"><b>ping</b> asks a device “Are you there?” and times the answer. <b>traceroute</b> lists every stop (hop) a message makes on the way to a device, like stops on a bus route. The last stop before a laptop is usually the Wi-Fi access point it’s connected to.</p>' +
+    '<div class="quick"><button type="button" class="btn ghost" data-cmd="ping LEO-LAPTOP">ping LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute LEO-LAPTOP">traceroute LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="ping 10.0.4.66">ping 10.0.4.66</button><button type="button" class="btn ghost" data-cmd="help">help</button></div>' +
+    '<div class="term nterm" id="ntTerm"><div id="ntOut"></div><div class="inl"><span class="prompt">netops@sf-net:~$&nbsp;</span><input id="ntIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>' +
+    '<div id="whereLeo"></div>';
+  var out = $('ntOut'), busy = false;
+  function line(t, cls){ var d = el('div'); d.textContent = t === '' ? '​' : t; if (cls) d.className = cls; out.appendChild(d); $('ntTerm').scrollTop = $('ntTerm').scrollHeight; }
+  function slow(lines, done){ busy = true; var i = 0; (function nx(){ if (i >= lines.length){ busy = false; if (done) done(); return; } var l = lines[i++]; line(l[0], l[1]); netTimers.push(setTimeout(nx, l[2] == null ? 380 : l[2])); })(); }
+  function run(cmd){
+    if (busy) return;
+    line('netops@sf-net:~$ ' + cmd, 'sys');
+    var parts = cmd.trim().split(/\s+/), c = (parts[0] || '').toLowerCase(), arg = parts.slice(1).join(' ');
+    if (!c) return;
+    if (c === 'help') return slow([['Commands:', 'ok', 0], ['  ping <device or IP>        is it online?', null, 0], ['  traceroute <device or IP>  every hop on the way there', null, 0], ['  nslookup <device>          look up a device’s IP address', null, 0], ['  clear                      clean the screen', null, 0]]);
+    if (c === 'clear'){ out.innerHTML = ''; return; }
+    if (c === 'whoami') return line('netops (that’s you, using Leo’s admin keys)');
+    if (c !== 'ping' && c !== 'traceroute' && c !== 'tracert' && c !== 'nslookup') return line(c + ': command not found. Type help.', 'err');
+    if (!arg) return line('Usage: ' + c + ' <device or IP>. Example: ' + c + ' LEO-LAPTOP', 'err');
+    var d = resolveHost(arg);
+    if (d === 'unscanned' || !d) return line(arg + ': unknown host. Tip: scan the network first (tool 1) so you know who’s out there.', 'err');
+    if (c === 'nslookup') return d.ghost ? line(arg + ': no name on record', 'err') : line(d.name + ' has address ' + d.ip, 'ok');
+    if (c === 'ping'){
+      if (d.ghost) return slow([['Pinging ' + d.ip + ':', null, 200], ['Request timed out.', 'err', 700], ['Request timed out.', 'err', 700], ['Nothing is at that address.', null]]);
+      var ms = 2 + Math.floor(Math.random() * 4), L = [['Pinging ' + d.name + ' [' + d.ip + ']:', null, 200]];
+      for (var i = 0; i < 4; i++) L.push(['Reply from ' + d.ip + ': time=' + (ms + (i % 2)) + 'ms', null, 420]);
+      L.push(['4 sent, 4 received. ' + d.name + ' is online!', 'ok']);
+      if (d.id === 'leo') L.push(['Leo’s laptop answered! Now trace the route to see where it is.', 'dbg']);
+      return slow(L);
+    }
+    if (d.ghost) return slow([['traceroute to ' + d.ip, null, 200], [' 1  10.0.4.1   core-router', null, 500], [' 2  * * *  (no answer)', 'err', 800], ['Nothing is at that address.', null]]);
+    var hops = [[' 1  10.0.4.1    core-router.sf.local      1 ms   (server room)', null, 600]];
+    if (d.id === 'router') hops = [[' 1  10.0.4.1    core-router.sf.local      1 ms', null, 600]];
+    else {
+      hops.push([' 2  10.0.4.2    core-switch.sf.local      1 ms   (server room)', null, 600]);
+      if (d.id === 'leo'){
+        hops.push([' 3  10.0.20.1   switch-b-wing.sf.local    2 ms   (B-wing closet)', null, 700]);
+        hops.push([' 4  10.0.20.14  ' + apName() + '.sf.local   3 ms   (Wi-Fi access point)', 'dbg', 900]);
+        hops.push([' 5  10.0.4.27   leo-laptop.sf.local       4 ms', 'ok', 800]);
+      } else if (d.id !== 'switch') hops.push([' 3  ' + d.ip + (d.ip.length < 10 ? '   ' : '  ') + d.name.toLowerCase() + '.sf.local   2 ms', 'ok', 600]);
+    }
+    slow([['traceroute to ' + d.name + ' [' + d.ip + ']', null, 200]].concat(hops).concat([['Trace complete.', 'ok']]), function(){ if (d.id === 'leo'){ S.net.traced = true; save(); askRoom(); } });
+  }
+  function askRoom(){
+    if (S.done) return;
+    var W = $('whereLeo'); if (!W) return;
+    W.innerHTML = '<div class="where"><b>Hop 4 is the Wi-Fi access point Leo’s laptop is connected to. Which room is Leo in?</b><div class="row">' +
+      ROOMS.concat(ROOMS.indexOf(CONFIG.leoRoom) < 0 ? [CONFIG.leoRoom] : []).map(function(r){ return '<button type="button" class="btn ghost" data-room="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div><p class="nomsg" id="roomMsg"></p></div>';
+    W.querySelectorAll('[data-room]').forEach(function(b){ b.onclick = function(){
+      if (b.dataset.room === CONFIG.leoRoom) finishGame();
+      else $('roomMsg').textContent = 'Not the ' + b.dataset.room + '. Read hop 4 again: the access point’s name tells you the room.';
+    }; });
+  }
+  $('ntIn').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); var v = this.value; this.value = ''; run(v); } });
+  $('ntTerm').addEventListener('click', function(){ if (!getSelection().toString()) $('ntIn').focus({ preventScroll: true }); });
+  P.querySelectorAll('[data-cmd]').forEach(function(b){ b.onclick = function(){ run(b.dataset.cmd); }; });
+  line('SF-NET admin shell. Type help, or use the buttons above.', 'sys');
+  if (S.net.traced && !S.done) askRoom();
 }
 
 /* ---------- game master panel: Ctrl+Shift+G ---------- */
@@ -1196,7 +1591,7 @@ document.addEventListener('pointerdown', function once(e){
 setInterval(function(){ Music.setTempo(S.start && !S.done && msLeft() < 5 * 60000 ? 146 : 124); }, 1000);
 
 /* ---------- boot ---------- */
-show(S.phase === 'done' ? 'done' : S.phase);
+show(S.phase);
 if (S.phase === 'done') $('granted').hidden = true;
 setInterval(tick, 500);
 pollState();

@@ -96,7 +96,7 @@ dialog p{margin:6px 0 0;font-size:14px;color:var(--muted)}
     <div class="meta">
       <div class="chip"><b>Game</b><span id="round">—</span></div>
       <div class="chip"><b>Teams</b><span id="count">0</span></div>
-      <div class="chip"><b>Vaults cracked</b><span id="cracked">0</span></div>
+      <div class="chip"><b>Found Leo</b><span id="cracked">0</span></div>
       <div class="chip live" id="live"><i class="dot"></i><span id="liveTxt">Connecting…</span></div>
     </div>
   </header>
@@ -205,7 +205,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US');
 const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const STEPS = [['login','Login'],['mm','Mastermind'],['b2','Trash'],['b3','Browser'],['b4','Cipher'],['vault','Vault']];
+const STEPS = [['login','Login'],['mm','Mastermind'],['b2','Trash'],['b3','Browser'],['b4','Cipher'],['vault','Vault'],['done','Found Leo']];
 const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
 const qs = new URLSearchParams(location.search);
 const DEFAULT_URL = /github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec' : ''; // used on the live site only
@@ -246,7 +246,7 @@ function render(){
         ((t.hints || t.violations) ? '<span class="pen">' + (t.hints ? t.hints + ' hint' + (t.hints > 1 ? 's' : '') : '') + (t.hints && t.violations ? ' · ' : '') + (t.violations ? t.violations + ' violation' + (t.violations > 1 ? 's' : '') : '') + '</span>' : '') +
       '</div></div>' +
       '<div class="score">' + fmt(t.score) + '</div>' +
-      '<div class="status">' + (t.done ? '<span class="cracked">Cracked!</span><span class="lbl">with ' + mmss(t.timeLeft) + ' to spare</span>'
+      '<div class="status">' + (t.done ? '<span class="cracked">Found Leo!</span><span class="lbl">with ' + mmss(t.timeLeft) + ' to spare</span>'
         : '<span class="lbl">Time left</span><span class="time' + (est < 300 ? ' low' : '') + '">' + mmss(est) + '</span>' + (stale ? '<span class="lost">signal lost</span>' : '')) + '</div>';
     board.appendChild(r);
     if (prev && t.score !== prev.score){
@@ -294,7 +294,8 @@ function startDemo(){
     if (Math.random() < .18){ t.hints++; t.score -= 100; }
     else {
       const next = STEPS.find(s => !t[s[0]]);
-      if (next[0] === 'vault'){ t.vault = true; t.done = true; t.score += Math.max(0, t.timeLeft); }
+      if (next[0] === 'done'){ t.done = true; t.score += 1000 + Math.max(0, t.timeLeft); }
+      else if (next[0] === 'vault'){ t.vault = true; t.score += 1000; }
       else { t[next[0]] = true; t.score += 1000; }
     }
     render();
@@ -330,7 +331,7 @@ $('musicBtn').onclick = () => { if (Music.on) Music.stop(); else Music.start(); 
 /* sound needs one click on the page first; if music was on last time, any click restarts it */
 document.addEventListener('pointerdown', function once(e){
   document.removeEventListener('pointerdown', once, true);
-  if (store.get('ld-music') === 'on' && !Music.on && !e.target.closest('#musicBtn')){ Music.start(); syncMusic(); }
+  if (store.get('ld-music') !== 'off' && !Music.on && !e.target.closest('#musicBtn')){ Music.start(); syncMusic(); }
 }, true);
 
 function openSettings(){ $('setUrl').value = url; $('setRound').value = round; try { $('dlg').showModal(); } catch(e){ $('dlg').setAttribute('open', ''); } }
