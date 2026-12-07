@@ -67,6 +67,7 @@ h1{margin:0;font:400 clamp(40px,6vw,84px)/1 var(--marker);color:var(--sun);-webk
 .demo-note{margin:0 0 16px;background:#fff;border:3px dashed #000;padding:10px 14px;font-weight:700}
 footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
 button{font:inherit;cursor:pointer}
+.gear[aria-pressed="true"]{background:var(--kelly);color:#fff}
 .gear{background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 14px;font-weight:900;text-shadow:none}
 dialog{border:5px solid #000;box-shadow:12px 12px 0 #000;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper)}
 dialog::backdrop{background:rgba(0,30,12,.6)}
@@ -101,7 +102,7 @@ dialog p{margin:6px 0 0;font-size:14px;color:var(--muted)}
   </header>
   <p class="demo-note" id="demoNote" hidden>Demo mode: these teams are made up so you can see the board move. Press <b>S</b> (or Settings) and paste your Apps Script URL to go live.</p>
   <div class="board" id="board"></div>
-  <footer><span id="updated"></span><button class="gear" id="gear" type="button">Settings (S)</button></footer>
+  <footer><span id="updated"></span><span style="display:flex;gap:10px;flex-wrap:wrap"><button class="gear" id="musicBtn" type="button" aria-pressed="false">♪ Music: off</button><button class="gear" id="gear" type="button">Settings (S)</button></span></footer>
 </div>
 
 <dialog id="dlg">
@@ -121,6 +122,84 @@ dialog p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 </dialog>
 
 <script>
+/* ---------- background music: original chiptune heist loop, synthesized live (no files) ---------- */
+var Music = (function(){
+  var ctx = null, master = null, filt = null, noiseBuf = null, playing = false, step = 0, nextT = 0, timer = null, tempo = 124;
+  var CH = [[57,60,64],[53,57,60],[48,52,55],[55,59,62]];   // Am  F  C  G
+  var BASS = [45, 41, 48, 43];
+  var MEL = [ // [step 0-127, midi] over 8 bars of 16ths
+    [0,69],[3,72],[6,76],[10,74],[12,72],[14,69],
+    [16,69],[19,72],[22,77],[26,76],[28,72],
+    [32,67],[35,72],[38,76],[40,79],[44,76],
+    [48,74],[51,71],[54,67],[58,71],[60,74],[62,76],
+    [64,76],[66,76],[68,74],[70,72],[72,74],[74,76],[76,81],
+    [80,81],[83,79],[86,77],[88,76],[92,72],
+    [96,76],[99,79],[102,84],[106,83],[108,79],
+    [112,83],[114,81],[116,79],[120,74],[126,76]
+  ];
+  var melAt = {}; MEL.forEach(function(n){ melAt[n[0]] = n[1]; });
+  function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function init(){
+    if (ctx) return true;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return false; }
+    master = ctx.createGain(); master.gain.value = 0.32;
+    filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 3800;
+    master.connect(filt); filt.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function tone(type, f, t, dur, vol){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
+  }
+  function noise(t, dur, vol, type, freq){
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+  }
+  function kick(t){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+    g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3);
+  }
+  function play(s, t){
+    var i = s % 16, bar = Math.floor(s / 16) % 4, loop = s % 128;
+    if (i === 0 || i === 8 || i === 10) kick(t);
+    if (i === 4 || i === 12){ noise(t, 0.16, 0.35, 'bandpass', 1800); tone('triangle', 190, t, 0.08, 0.12); }
+    if (i % 2 === 0) noise(t, i % 4 === 2 ? 0.08 : 0.035, 0.09, 'highpass', 7000);
+    if (i % 2 === 0) tone('square', hz(BASS[bar] + (i % 4 === 2 ? 12 : 0)), t, 0.13, 0.07);
+    tone('triangle', hz(CH[bar][i % 3] + 12), t, 0.09, 0.03);
+    if (melAt[loop]) tone('square', hz(melAt[loop]), t, 0.2, 0.04);
+  }
+  function pump(){
+    var spb = 60 / tempo / 4;
+    while (nextT < ctx.currentTime + 0.12){ play(step, nextT); step++; nextT += spb; }
+  }
+  return {
+    start: function(){
+      if (playing || !init()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      playing = true; step = 0; nextT = ctx.currentTime + 0.06;
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(0.32, ctx.currentTime);
+      timer = setInterval(pump, 25);
+    },
+    stop: function(){ playing = false; clearInterval(timer); if (master) master.gain.setTargetAtTime(0, ctx.currentTime, 0.05); },
+    setTempo: function(b){ tempo = b; },
+    get on(){ return playing; },
+    sting: function(){ // short victory sting (works even when the loop is off)
+      if (!init()) return; if (ctx.state === 'suspended') ctx.resume();
+      var t = ctx.currentTime + 0.05;
+      [[72,0],[76,0.12],[79,0.24],[84,0.36]].forEach(function(n){ tone('square', hz(n[0]), t + n[1], n[1] === 0.36 ? 0.6 : 0.14, 0.09); });
+      kick(t + 0.36); noise(t + 0.36, 0.5, 0.2, 'highpass', 5000);
+    }
+  };
+})();
+
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -155,7 +234,8 @@ function render(){
     if (!r){ r = document.createElement('div'); r.className = 'row'; r.dataset.id = t.id; }
     const prev = seen[t.id];
     const now = Date.now();
-    if (!prev || prev.timeLeft !== t.timeLeft) seen[t.id] = { score: prev ? prev.score : t.score, timeLeft: t.timeLeft, at: now };
+    if (!prev || prev.timeLeft !== t.timeLeft) seen[t.id] = { score: prev ? prev.score : t.score, done: prev ? prev.done : t.done, timeLeft: t.timeLeft, at: now };
+    if (prev && !prev.done && t.done && Music.on) Music.sting();
     const est = t.done ? t.timeLeft : t.timeLeft - (now - seen[t.id].at) / 1000;
     const stale = !t.done && t.updated && mode === 'live' && (Date.parse(t.updated) < now - 90000);
     r.className = 'row r' + (i + 1) + (t.done ? ' done' : '');
@@ -177,7 +257,7 @@ function render(){
       r.appendChild(p); setTimeout(() => p.remove(), 1700);
       r.classList.add('flash');
     }
-    seen[t.id].score = t.score;
+    seen[t.id].score = t.score; seen[t.id].done = t.done;
   });
   Object.keys(old).forEach(id => { if (!sorted.some(t => t.id === id)) old[id].remove(); });
   board.querySelectorAll('.row').forEach(r => {
@@ -244,6 +324,14 @@ setInterval(() => {
   else $('updated').textContent = '';
   tickTimes();
 }, 1000);
+
+function syncMusic(){ $('musicBtn').setAttribute('aria-pressed', Music.on ? 'true' : 'false'); $('musicBtn').textContent = '♪ Music: ' + (Music.on ? 'on' : 'off'); }
+$('musicBtn').onclick = () => { if (Music.on) Music.stop(); else Music.start(); store.set('ld-music', Music.on ? 'on' : 'off'); syncMusic(); };
+/* sound needs one click on the page first; if music was on last time, any click restarts it */
+document.addEventListener('pointerdown', function once(e){
+  document.removeEventListener('pointerdown', once, true);
+  if (store.get('ld-music') === 'on' && !Music.on && !e.target.closest('#musicBtn')){ Music.start(); syncMusic(); }
+}, true);
 
 function openSettings(){ $('setUrl').value = url; $('setRound').value = round; try { $('dlg').showModal(); } catch(e){ $('dlg').setAttribute('open', ''); } }
 $('gear').onclick = openSettings;

@@ -116,6 +116,8 @@ input.t:focus{outline:4px solid var(--sun);}
 .taskbar .sp{flex:1;}
 .taskbar .clock{color:#000;font-family:var(--mono);font-size:14px;font-weight:700;}
 .hintbtn{background:var(--sun);color:#000;border:3px solid #000;border-radius:999px;font-weight:900;padding:6px 16px;min-height:42px;box-shadow:3px 3px 0 #000;}
+.musicbtn{background:#fff;color:#000;border:3px solid #000;border-radius:999px;font-weight:900;padding:6px 14px;min-height:42px;box-shadow:3px 3px 0 #000;}
+.musicbtn[aria-pressed="true"],.btn[data-music][aria-pressed="true"]{background:var(--kelly);color:#fff;}
 .hintbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000;}
 
 /* ---------- windows as comic panels ---------- */
@@ -288,6 +290,7 @@ body.on-desk .wall::after{display:none;}
     <p class="namenote">Click New name until your whole team likes it.</p>
     <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
       <button class="btn green" type="submit">Start the 40-minute clock</button>
+      <button class="btn ghost" type="button" data-music aria-pressed="false">♪ Music: off</button>
     </div>
   </form>
 </section>
@@ -303,7 +306,7 @@ body.on-desk .wall::after{display:none;}
     </div>
     <div class="lockmsg" id="lockMsg" role="status"></div>
   </form>
-  <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="hintbtn" data-hint>Need a hint?</button></div>
+  <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="musicbtn" data-music type="button" aria-pressed="false">♪ Music: off</button><button class="hintbtn" data-hint>Need a hint?</button></div>
 </section>
 
 <!-- DESKTOP -->
@@ -383,7 +386,7 @@ body.on-desk .wall::after{display:none;}
 </svg></div>
   <div class="icons" id="icons"></div>
   <div id="wins"></div>
-  <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="hintbtn" data-hint>Need a hint?</button><span class="clock" id="clock"></span></div>
+  <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="musicbtn" data-music type="button" aria-pressed="false">♪ Music: off</button><button class="hintbtn" data-hint>Need a hint?</button><span class="clock" id="clock"></span></div>
 </section>
 
 <div id="modalRoot"></div>
@@ -404,12 +407,17 @@ var CONFIG = {
   wheelSpot: 'the Crypto Bench',  // where the paper cipher wheels are in the room
   leaderboardUrl: 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec', // Apps Script web app (ends in /exec); blank = no leaderboard
   eventKey: 'ROAR-2026',          // must match SECRET in the Apps Script
+  musicDefault: false,            // true = music on at start (team computers); the projector page has its own button
   pts: { challenge: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1 }
 };
 /* ============================================================ */
 
 var KEY = 'lionsden-v1';
+/* hard restart: open the game with ?reset at the end of the address */
+if (/[?&]reset\b/.test(location.search)){ try { localStorage.removeItem(KEY); } catch(e){} try { history.replaceState(null, '', location.pathname); } catch(e){} }
 var S = load();
+/* if this computer's game is reset from another tab (teacher page or a second game tab), restart this tab too */
+window.addEventListener('storage', function(e){ if (e.key === KEY && e.newValue === null) location.reload(); });
 function fresh(){ return { phase:'start', team:'', start:0, extraMs:0, events:[], mm:false, vault:{}, hints:{}, viol:{}, done:null }; }
 function load(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.phase) return s; } catch(e){} return fresh(); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} queueSync(); }
@@ -1049,11 +1057,105 @@ function gmPanel(){
   });
 }
 
+/* ---------- background music: original chiptune heist loop, synthesized live (no files) ---------- */
+var Music = (function(){
+  var ctx = null, master = null, filt = null, noiseBuf = null, playing = false, step = 0, nextT = 0, timer = null, tempo = 124;
+  var CH = [[57,60,64],[53,57,60],[48,52,55],[55,59,62]];   // Am  F  C  G
+  var BASS = [45, 41, 48, 43];
+  var MEL = [ // [step 0-127, midi] over 8 bars of 16ths
+    [0,69],[3,72],[6,76],[10,74],[12,72],[14,69],
+    [16,69],[19,72],[22,77],[26,76],[28,72],
+    [32,67],[35,72],[38,76],[40,79],[44,76],
+    [48,74],[51,71],[54,67],[58,71],[60,74],[62,76],
+    [64,76],[66,76],[68,74],[70,72],[72,74],[74,76],[76,81],
+    [80,81],[83,79],[86,77],[88,76],[92,72],
+    [96,76],[99,79],[102,84],[106,83],[108,79],
+    [112,83],[114,81],[116,79],[120,74],[126,76]
+  ];
+  var melAt = {}; MEL.forEach(function(n){ melAt[n[0]] = n[1]; });
+  function hz(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+  function init(){
+    if (ctx) return true;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ return false; }
+    master = ctx.createGain(); master.gain.value = 0.32;
+    filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 3800;
+    master.connect(filt); filt.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return true;
+  }
+  function tone(type, f, t, dur, vol){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.03);
+  }
+  function noise(t, dur, vol, type, freq){
+    var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; f.type = type; f.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+  }
+  function kick(t){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+    g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.3);
+  }
+  function play(s, t){
+    var i = s % 16, bar = Math.floor(s / 16) % 4, loop = s % 128;
+    if (i === 0 || i === 8 || i === 10) kick(t);
+    if (i === 4 || i === 12){ noise(t, 0.16, 0.35, 'bandpass', 1800); tone('triangle', 190, t, 0.08, 0.12); }
+    if (i % 2 === 0) noise(t, i % 4 === 2 ? 0.08 : 0.035, 0.09, 'highpass', 7000);
+    if (i % 2 === 0) tone('square', hz(BASS[bar] + (i % 4 === 2 ? 12 : 0)), t, 0.13, 0.07);
+    tone('triangle', hz(CH[bar][i % 3] + 12), t, 0.09, 0.03);
+    if (melAt[loop]) tone('square', hz(melAt[loop]), t, 0.2, 0.04);
+  }
+  function pump(){
+    var spb = 60 / tempo / 4;
+    while (nextT < ctx.currentTime + 0.12){ play(step, nextT); step++; nextT += spb; }
+  }
+  return {
+    start: function(){
+      if (playing || !init()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      playing = true; step = 0; nextT = ctx.currentTime + 0.06;
+      master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(0.32, ctx.currentTime);
+      timer = setInterval(pump, 25);
+    },
+    stop: function(){ playing = false; clearInterval(timer); if (master) master.gain.setTargetAtTime(0, ctx.currentTime, 0.05); },
+    setTempo: function(b){ tempo = b; },
+    get on(){ return playing; },
+    sting: function(){ // short victory sting (works even when the loop is off)
+      if (!init()) return; if (ctx.state === 'suspended') ctx.resume();
+      var t = ctx.currentTime + 0.05;
+      [[72,0],[76,0.12],[79,0.24],[84,0.36]].forEach(function(n){ tone('square', hz(n[0]), t + n[1], n[1] === 0.36 ? 0.6 : 0.14, 0.09); });
+      kick(t + 0.36); noise(t + 0.36, 0.5, 0.2, 'highpass', 5000);
+    }
+  };
+})();
+
+function musicPref(){ try { var v = localStorage.getItem('lionsden-music'); return v === null ? CONFIG.musicDefault : v === 'on'; } catch(e){ return CONFIG.musicDefault; } }
+function syncMusicBtns(){ document.querySelectorAll('[data-music]').forEach(function(b){ b.setAttribute('aria-pressed', Music.on ? 'true' : 'false'); b.textContent = '♪ Music: ' + (Music.on ? 'on' : 'off'); }); }
+document.querySelectorAll('[data-music]').forEach(function(b){ b.addEventListener('click', function(){
+  if (Music.on) Music.stop(); else Music.start();
+  try { localStorage.setItem('lionsden-music', Music.on ? 'on' : 'off'); } catch(e){}
+  syncMusicBtns();
+}); });
+/* browsers only allow sound after a click: if music is wanted, start on the first click */
+document.addEventListener('pointerdown', function once(e){
+  document.removeEventListener('pointerdown', once, true);
+  if (musicPref() && !Music.on && !e.target.closest('[data-music]')){ Music.start(); syncMusicBtns(); }
+}, true);
+/* final five minutes: the music speeds up */
+setInterval(function(){ Music.setTempo(S.start && !S.done && msLeft() < 5 * 60000 ? 146 : 124); }, 1000);
+
 /* ---------- boot ---------- */
 show(S.phase === 'done' ? 'done' : S.phase);
 if (S.phase === 'done') $('granted').hidden = true;
 setInterval(tick, 500);
 pollState();
+syncMusicBtns();
 (function(){
   var note = null; try { note = sessionStorage.getItem('lionsden-note'); sessionStorage.removeItem('lionsden-note'); } catch(e){}
   if (note) modal('<h3>' + (note === 'team' ? 'Mission reset!' : 'New game!') + '</h3><p>' + (note === 'team' ? 'The game master reset this computer.' : 'The game master started a new game.') + ' Pick a team name to begin.</p><div class="row"><button class="btn green" data-close>OK</button></div>');

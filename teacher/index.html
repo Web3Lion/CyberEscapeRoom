@@ -21,6 +21,7 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Lato,'Open Sans',Arial,sans-serif;overflow-x:clip}
 .band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
@@ -47,7 +48,7 @@ a.tile:hover{transform:translate(-2px,-2px)}
 .panel{background:var(--paper);border:3px solid var(--line);padding:20px}
 .field{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 label{font-weight:900}
-input{font:16px var(--mono);padding:10px 12px;border:3px solid var(--line);background:var(--paper);color:var(--ink);width:12em;text-transform:uppercase}
+input:not([type=checkbox]){font:16px var(--mono);padding:10px 12px;border:3px solid var(--line);background:var(--paper);color:var(--ink);width:12em;text-transform:uppercase}
 .btn{font:inherit;font-weight:900;min-height:44px;padding:8px 16px;border:3px solid #000;background:var(--sun);color:#000;box-shadow:4px 4px 0 #000;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
 .btn.green{background:var(--kelly);color:#fff}
@@ -76,6 +77,9 @@ kbd{font:700 13px var(--mono);border:2px solid var(--line);padding:0 5px;backgro
 .gname{font:700 22px var(--mono)}
 .answers{margin-bottom:34px}
 input.pin{text-transform:none;width:10em}
+.lockcard{max-width:520px;margin:20px auto 40px}
+.check{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-top:6px}
+.check input{width:20px;height:20px}
 .trouble dt{font-weight:900;margin-top:12px}
 .trouble dd{margin:2px 0 0;color:var(--muted)}
 @media(max-width:900px){.cols,.guide{grid-template-columns:1fr}}
@@ -85,114 +89,29 @@ input.pin{text-transform:none;width:10em}
 <body>
 <header class="top band"><div class="inner">
   <div><h1>Mission Control</h1><p>Operation Lion’s Den · teacher page</p></div>
-  <div class="warn">Teachers only. This page has the answers, so don’t project it or leave it open where students can see.</div>
+  <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn ghost" id="lockBtn" type="button" hidden>Lock page</button><div class="warn">Teachers only. This page has the answers, so don’t project it or leave it open where students can see.</div></div>
 </div></header>
 
 <main class="band"><div class="inner">
-
-  <section class="tiles" aria-label="Quick links">
-    <a class="tile t1" href="../" target="_blank" rel="noopener"><span class="k">Play the game</span><span class="d">Open on each team computer.</span><span class="u">…/CyberEscapeRoom/</span></a>
-    <a class="tile t2" href="../leaderboard.html" target="_blank" rel="noopener"><span class="k">Projector leaderboard</span><span class="d">Live standings. Switches by itself when you start a new game.</span><span class="u">…/leaderboard.html</span></a>
-    <a class="tile t3" id="sheetLink" href="#" target="_blank" rel="noopener"><span class="k">Scores sheet</span><span class="d" id="sheetDesc">Every team, every round, in Google Sheets.</span><span class="u" id="sheetUrl"></span></a>
-    <div class="tile t4"><span class="k">Scoreboard check</span><span class="status"><i class="dot" id="chkDot"></i><span id="chkTxt">Not checked yet</span></span><span class="d" id="chkDetail">Checks the Apps Script connection every few seconds.</span></div>
+<div id="content">
+  <section class="panel lockcard">
+    <h2>Teacher sign-in</h2>
+    <p class="note" style="margin-top:0">The game controls and answer key are locked.</p>
+    <form id="unlockForm" autocomplete="on">
+      <label for="tpw">Password</label>
+      <div class="field"><input id="tpw" class="pin" type="password" autocomplete="current-password" required><button class="btn green" type="submit">Unlock</button></div>
+      <label class="check"><input type="checkbox" id="remember"> Remember on this computer (not on student computers)</label>
+      <div class="msg" id="lockMsg" role="status"></div>
+    </form>
   </section>
-
-  <section class="cols">
-    <div class="panel">
-      <h2>Game control</h2>
-      <p class="note" style="margin-top:0">Controls every team computer that has the game open. Changes reach them within about 10 seconds.</p>
-      <div class="field"><label for="pin">Teacher PIN</label><input class="pin" id="pin" type="password" autocomplete="off"><span class="note" style="margin:0">Set in Code.gs. Saved on this computer only.</span></div>
-      <p style="margin:14px 0 4px">Current game: <span class="gname" id="gname">—</span></p>
-      <div class="field"><input id="newName" maxlength="24" placeholder="Name (optional)" autocomplete="off" spellcheck="false"><button class="btn red" id="newGame" type="button">Start a new game</button></div>
-      <p class="note">Wipes every team computer back to the start screen and gives the leaderboard a fresh board. Old games stay in the Sheet.</p>
-      <h3 style="margin-top:18px">Teams in this game</h3>
-      <ul class="teams" id="teams"><li class="note">No teams yet.</li></ul>
-      <div class="msg" id="gmsg" role="status"></div>
-    </div>
-    <div class="panel">
-      <h2>This computer</h2>
-      <p class="note" style="margin-top:0">For testing and demos. Open this page on a team computer to reset just that one, even offline.</p>
-      <div class="state" id="here">Loading…</div>
-      <div class="field" style="margin-top:14px"><button class="btn red" id="reset" type="button">Reset this computer</button><a class="btn ghost" href="../">Open the game</a></div>
-      <div class="msg" id="msg" role="status"></div>
-    </div>
-  </section>
-
-  <section class="panel answers">
-      <h2>Answer key</h2>
-      <div class="scroll"><table>
-        <thead><tr><th>Step</th><th>Answer</th><th>Where it comes from</th></tr></thead>
-        <tbody>
-          <tr><td>Login</td><td><code>LIONS347C</code></td><td>Metadata of reasey_desk.jpg (USB drive in the trash). Decoy on the sticky note: <code>LeggoMyWaffles!</code></td></tr>
-          <tr><td>Box 1</td><td><code>MANE</code></td><td>Crack Mastermind. Shortcut: type <code>debug</code> as a guess (tip is in the Recycle Bin).</td></tr>
-          <tr><td>Box 2</td><td><code>BYTE</code></td><td>Trash clues. Placeholder until the trash kit is final.</td></tr>
-          <tr><td>Box 3</td><td><code>0314</code></td><td>Browser history → daycare page: Waffles’ birthday, March 14.</td></tr>
-          <tr><td>Box 4</td><td><code>PRIDE</code></td><td>WHEEL.txt: <code>CHBSA IVE MVBY PZ WYPKL</code>, key A = H (shift 7). CipherLab or paper wheel.</td></tr>
-          <tr><td>Flag</td><td><code>FLAG{WELCOME_TO_THE_PRIDE}</code></td><td>Inside the vault.</td></tr>
-          <tr><td>Lockbox</td><td><code>7 - 14 - 22</code></td><td>Inside the vault. Placeholder: match your real lock.</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note">If you change an answer in the game’s settings block, update this table too.</p>
-  </section>
-
-  <h2>Teacher guide</h2>
-  <section class="guide">
-    <div class="panel"><h3>Before students arrive</h3><ol>
-      <li>Open the game on every team computer and the leaderboard on the projector.</li>
-      <li>On your computer, click <b>Start a new game</b> here. Every team computer resets to the start screen.</li>
-      <li>The <b>Scoreboard check</b> tile should say Connected.</li>
-      <li>Forensics laptop: plug in the “REASEY – PICS” USB and confirm <code class="code">LIONS347C</code> shows in the photo’s details.</li>
-      <li>Trash can: USB drive plus box 2 clues. Crypto bench: paper cipher wheels. Lock the prize box.</li>
-      <li>One Rules of Engagement contract per team.</li>
-    </ol></div>
-    <div class="panel"><h3>During the game (40 min)</h3><ol>
-      <li>Student speaker gives the 10-minute briefing; teams sign contracts.</li>
-      <li>Teams enter a hacker name and start the clock.</li>
-      <li>Path: trash → USB → photo metadata → log in → Mastermind, browser history, trash clue, WHEEL.txt → open the vault.</li>
-      <li>Docking points for physical rule breaks: press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> on that team’s computer → Ethical violation.</li>
-      <li>Same panel adds 5 minutes if a team needs it.</li>
-    </ol></div>
-    <div class="panel"><h3>After each group</h3><ol>
-      <li>Check each team’s flag; they open the prize box.</li>
-      <li>Debrief from the vault’s Mission report: “Mr. Reasey made four mistakes. Which was the worst?”</li>
-      <li>Pitch Cybersecurity 1, AP CSP and AP Cyber 2.</li>
-      <li>Click <b>Start a new game</b> for the next group. To restart just one team, use its Reset button.</li>
-      <li>Restock the trash can and the USB drive.</li>
-    </ol></div>
-  </section>
-
-  <details><summary>Scoring</summary>
-    <div class="scroll"><table>
-      <thead><tr><th>Event</th><th>Points</th></tr></thead>
-      <tbody>
-        <tr><td>Log in, crack Mastermind, each correct vault box (2, 3, 4)</td><td>+1,000 each</td></tr>
-        <tr><td>Time bonus when the vault opens</td><td>+1 per second left</td></tr>
-        <tr><td>Small hint / big hint</td><td>−100 / −200</td></tr>
-        <tr><td>Ethical violation (Gradebook, Personal Email, or game master)</td><td>−150 each</td></tr>
-        <tr><td>Wrong guesses</td><td>0</td></tr>
-      </tbody>
-    </table></div>
-    <p class="note">Perfect run: 5,000 plus the time bonus.</p>
-  </details>
-
-  <details><summary>Troubleshooting</summary>
-    <dl class="trouble">
-      <dt>A team isn’t on the leaderboard</dt><dd>The computer may be offline, or its game tab was closed. Press Ctrl+Shift+G in the game to see when the last update was sent.</dd>
-      <dt>A team computer didn’t reset</dt><dd>Its game tab must be open and online. Otherwise press Ctrl+Shift+G there → Reset for next team (click twice), or open this page on it and use Reset this computer.</dd>
-      <dt>Row says “signal lost”</dt><dd>No update for 90 seconds. The game keeps the score on that computer and catches up when the Wi-Fi returns.</dd>
-      <dt>Scoreboard check fails</dt><dd>Open the Apps Script /exec link in a private window. A Google sign-in page means access isn’t set to Anyone: Deploy → Manage deployments → edit → Who has access: Anyone → New version → Deploy.</dd>
-      <dt>A computer shows an old version</dt><dd>Press Ctrl+Shift+R to force a refresh.</dd>
-      <dt>The photo’s password is missing</dt><dd>Some transfers strip metadata. Copy reasey_desk.jpg onto the USB drive straight from the original download.</dd>
-    </dl>
-  </details>
-
+</div>
 </div></main>
 
 <script>
-{
+function initTeacher(){
 /* ---- settings: keep in sync with the game ---- */
 const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec';
-const SHEET_URL = '';   // paste your Google Sheet's link here
+const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1O5-kUMeRcd5YMRvgPiNtXd5HfDAbYz4J__DLX-0WKRY/edit?gid=0#gid=0';
 const GAME_KEY = 'lionsden-v1';
 
 const $ = id => document.getElementById(id);
@@ -269,9 +188,43 @@ twoClick($('newGame'), 'Click again: reset ALL teams', async () => {
 if (SHEET_URL){ $('sheetLink').href = SHEET_URL; $('sheetUrl').textContent = 'docs.google.com/spreadsheets/…'; }
 else { $('sheetLink').removeAttribute('href'); $('sheetDesc').textContent = 'Add your Sheet’s link to SHEET_URL in teacher/index.html.'; $('sheetUrl').textContent = 'Not set yet'; }
 
+$('execShow').textContent = EXEC_URL;
+$('pinHelp').addEventListener('click', e => { e.preventDefault(); const d = $('setup'); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
 showHere(); loadGame();
 setInterval(loadGame, 6000);
 window.addEventListener('storage', showHere);
+}
+
+/* ---- unlock: decrypt the locked content with the password ---- */
+{
+const ENC = { salt: 'FPi/6eUP5q1P330wdQrXxg==', iv: '9/8Y9ViqNm7NPwtR', data: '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', iter: 250000 };
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const keep = { get(k){ try { return sessionStorage.getItem(k) || localStorage.getItem(k); } catch(e){ return null; } },
+  set(k, v, remember){ try { sessionStorage.setItem(k, v); if (remember) localStorage.setItem(k, v); } catch(e){} },
+  clear(k){ try { sessionStorage.removeItem(k); localStorage.removeItem(k); } catch(e){} } };
+async function decrypt(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: bytes(ENC.salt), iterations: ENC.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(ENC.iv) }, key, bytes(ENC.data)));
+}
+async function open(pw){
+  try { const html = await decrypt(pw); document.getElementById('content').innerHTML = html; document.getElementById('lockBtn').hidden = false; initTeacher(); return true; }
+  catch(e){ return false; }
+}
+document.getElementById('unlockForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = document.getElementById('tpw').value, msg = document.getElementById('lockMsg');
+  msg.textContent = 'Checking…';
+  if (!window.crypto || !crypto.subtle){ msg.textContent = 'This browser can’t unlock the page here. Open it from the github.io address.'; return; }
+  const remember = document.getElementById('remember').checked;
+  if (await open(pw)) keep.set('lionsden-teacher', pw, remember);
+  else { msg.textContent = 'Wrong password.'; document.getElementById('tpw').select(); }
+});
+document.getElementById('lockBtn').addEventListener('click', () => { keep.clear('lionsden-teacher'); location.reload(); });
+const saved = keep.get('lionsden-teacher');
+if (saved && window.crypto && crypto.subtle) open(saved).then(ok => { if (!ok) keep.clear('lionsden-teacher'); });
+else document.getElementById('tpw').focus();
 }
 </script>
 </body>
