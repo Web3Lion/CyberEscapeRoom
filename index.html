@@ -7,7 +7,7 @@
 <title>Operation Lion’s Den</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Permanent+Marker&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Neuton:wght@400;700&family=Permanent+Marker&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --kelly:#009A44; --kelly-web:#008539; --pine:#00602B; --deep:#003D1C; --mint:#C9F5D6;
@@ -321,6 +321,170 @@ body.on-desk .wall::after{display:none;}
 @media (max-width:980px){.netwrap{grid-template-columns:1fr;}.tools{flex-direction:row;flex-wrap:wrap;}.tool{flex:1 1 200px;}.tool.on{transform:translateY(-3px);}.mapgrid,.fwgrid{grid-template-columns:1fr;}}
 @media (max-width:640px){.pkhead{display:none;}.pk{grid-template-columns:1fr 1fr;}.netmap{min-height:440px;}.node{width:84px;}.node .nm{font-size:9px;max-width:84px;}.node .ic{width:40px;height:40px;font-size:11px;}}
 
+.tracegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start;}
+.tracegrid .nterm{height:auto;min-height:300px;max-height:520px;font-size:14px;}
+.bmap{background:#0B1A12;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:8px;}
+.bmaphead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin:0 2px 6px;}
+.bmaphead span{color:#9FBBA8;}
+.bsvg{width:100%;height:auto;display:block;}
+.bsvg .bld{fill:#0E2318;stroke:#5BE38D;stroke-width:3;}
+.bsvg .room{fill:#12301F;stroke:#5BE38D;stroke-width:1.5;}
+.bsvg .room.hot{fill:#4A3E0C;stroke:var(--sun);stroke-width:4;}
+.bsvg .hall{fill:#0B1A12;}
+.bsvg .lot{fill:none;stroke:#9FBBA8;stroke-width:2;stroke-dasharray:10 8;}
+.bsvg .lot.hotlot{stroke:var(--coral);stroke-width:3;}
+.bsvg .rl{fill:#CFE6D6;font:700 16px var(--mono);}
+.bsvg .hl{fill:#4F6E5A;font:700 14px var(--mono);text-anchor:middle;letter-spacing:.3em;}
+.bsvg .bdev{cursor:pointer;}
+.bsvg .bdev .c{stroke:#000;stroke-width:3;}
+.bsvg .bdev:hover .c,.bsvg .bdev:focus .c{stroke:var(--sun);stroke-width:4;}
+.bsvg .bdev:focus{outline:none;}
+.bsvg .bi{fill:#000;font:700 13px var(--mono);text-anchor:middle;}
+.bsvg .bdev.intr .bi{fill:#fff;}
+.bsvg .bn{fill:#fff;font:700 12px var(--mono);text-anchor:middle;paint-order:stroke;stroke:#0B1A12;stroke-width:4px;}
+.bsvg .ring{fill:none;stroke:#5BE38D;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1s ease-out 3;}
+@keyframes ring{from{transform:scale(1);opacity:1;}to{transform:scale(2.6);opacity:0;}}
+.bsvg .route{fill:none;stroke:var(--sun);stroke-width:5;stroke-linejoin:round;stroke-dasharray:12 8;animation:dash .8s linear infinite;}
+.bsvg .route.hotroute{stroke:#FF8A00;}
+@keyframes dash{to{stroke-dashoffset:-20;}}
+.bsvg .hop{fill:var(--sun);stroke:#000;stroke-width:2;}
+.bsvg .hopn{font:700 12px var(--mono);fill:#000;text-anchor:middle;}
+.bunk{font-size:14px;margin:8px 2px 2px;color:#CFE6D6;line-height:1.6;}
+.bunk .chip{background:var(--grape);color:#fff;border:2px solid #000;font:700 12px var(--mono);padding:3px 8px;margin:2px 4px 2px 0;box-shadow:2px 2px 0 #000;}
+@media (max-width:760px){.tracegrid{grid-template-columns:1fr;}}
+
+/* ---------- credentials: medals ---------- */
+.medals{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 22px;}
+.medal-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;width:120px;}
+.medal-wrap b{font-size:15px;line-height:1.15;margin-top:6px;}
+.medal-wrap i{font-style:normal;font-size:12px;font-weight:700;opacity:.8;}
+.medal{width:74px;height:74px;border-radius:50%;border:4px solid #000;box-shadow:4px 4px 0 #000;display:grid;place-items:center;position:relative;}
+.medal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed rgba(0,0,0,.35);}
+.medal span{font:700 30px/1 'JetBrains Mono',Consolas,monospace;color:#000;}
+.medal.lv0{background:#E9E4D4;}
+.medal.lv1{background:radial-gradient(circle at 35% 30%,#F0B27A,#B8732E);}
+.medal.lv2{background:radial-gradient(circle at 35% 30%,#FFFFFF,#AAB4BC);}
+.medal.lv3{background:radial-gradient(circle at 35% 30%,#FFF2A8,#E8B400);}
+.medal-wrap.locked .medal{background:#3A3A3A;box-shadow:none;}
+.medal-wrap.locked .medal span{color:#777;}
+.medal-wrap.locked b,.medal-wrap.locked i{opacity:.45;}
+
+/* ---------- certificate dialog ---------- */
+#certDlg{border:5px solid #000;box-shadow:12px 12px 0 #000;padding:22px;max-width:520px;width:calc(100% - 32px);background:#FFFDF4;color:#111;}
+#certDlg::backdrop{background:rgba(0,30,12,.6);}
+.certform h3{margin:0 0 6px;font:400 28px 'Permanent Marker','Comic Sans MS',cursive;}
+.certform p{margin:4px 0;line-height:1.45;}
+.certnote{font-size:14px;color:#4A4636;}
+.certins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;}
+.certins input{font:16px Lato,Arial,sans-serif;padding:9px 10px;border:3px solid #000;background:#fff;color:#000;min-width:0;}
+.certbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
+.certbtns button{font:900 16px Lato,Arial,sans-serif;min-height:44px;padding:8px 18px;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer;}
+.certgo{background:#009A44;color:#fff;} .certx{background:#fff;color:#000;}
+@media (max-width:480px){.certins{grid-template-columns:1fr;}}
+
+/* ---------- printed certificate: SF branding (kelly green, white, black, grays; Neuton + Lato; Permanent Marker youth accent) ---------- */
+#certPrint{display:none;}
+@media print{
+  @page{size:letter landscape;margin:0.3in;}
+  html,body{height:auto !important;overflow:visible !important;background:#fff !important;}
+  body.printing-certs > *:not(#certPrint){display:none !important;}
+  body.printing-certs #certPrint{display:block !important;}
+  .cert{page-break-after:always;break-after:page;height:7.85in;box-sizing:border-box;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Lato,'Open Sans',Arial,sans-serif;}
+  .cert:last-child{page-break-after:auto;break-after:auto;}
+  .cframe{position:relative;height:100%;box-sizing:border-box;border:0.16in solid #009A44;outline:3px solid #000;outline-offset:-0.24in;padding:0.38in 0.42in 0.3in 0.5in;display:grid;grid-template-columns:1fr 3.05in;grid-template-rows:1fr auto;column-gap:0.1in;overflow:hidden;background:#fff;}
+  .cert.clv0 .cframe{border-color:#E0E2E2;}
+  .cert.clv1 .cframe{border-color:#7C7C7D;}
+  .cert.clv2 .cframe{border-color:#000;outline-color:#7C7C7D;}
+  .cert.clv3 .cframe{border-color:#009A44;}
+  .cdots{position:absolute;width:2.6in;height:2.6in;background-image:radial-gradient(#E0E2E2 32%,transparent 34%);background-size:0.15in 0.15in;z-index:0;}
+  .cdots.tl{top:0.12in;left:0.12in;-webkit-mask-image:linear-gradient(135deg,#000 30%,transparent 70%);mask-image:linear-gradient(135deg,#000 30%,transparent 70%);}
+  .cdots.br{bottom:0.12in;right:0.12in;-webkit-mask-image:linear-gradient(315deg,#000 30%,transparent 70%);mask-image:linear-gradient(315deg,#000 30%,transparent 70%);}
+  .cmain,.cside,.cfoot{position:relative;z-index:1;}
+  .cmain{display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;padding-bottom:4pt;}
+  .cbrand{font:700 11pt Lato,Arial,sans-serif;letter-spacing:.06em;color:#7C7C7D;text-transform:uppercase;}
+  .cbrand span{display:inline-block;background:#009A44;color:#fff;padding:2pt 8pt;margin-right:6pt;border:2px solid #000;box-shadow:3px 3px 0 #000;letter-spacing:.08em;}
+  .ckick{font:400 17pt 'Permanent Marker','Comic Sans MS',cursive;color:#009A44;transform:rotate(-3deg);margin:9pt 0 0;}
+  .cert h1{font:700 36pt/1 Neuton,'Times New Roman',serif;margin:2pt 0 6pt;color:#000;letter-spacing:-.005em;text-shadow:none;-webkit-text-stroke:0;transform:none;background:none;border:0;padding:0;text-transform:none;}
+  .cthis{margin:3pt 0;font-size:12pt;}
+  .cname.long{font-size:28pt;}
+  .cname.cwrite{min-width:5.6in;height:46pt;}
+  .cblank{display:inline-block;width:2.6in;border-bottom:1.5px solid #000;vertical-align:-2pt;}
+  .cscore.cwrite b{display:block;height:24pt;min-width:1.3in;}
+  .cdate.cwrite{min-width:1.6in;}
+  .cdate.cwrite::after{content:"";display:block;height:17pt;border-bottom:1.5px solid #000;}
+  .cname.xlong{font-size:21pt;}
+  .cname{font:700 36pt/1.1 Neuton,'Times New Roman',serif;color:#009A44;border-bottom:3px solid #000;padding:0 0.25in 1pt;margin:0 0 3pt;min-width:4.8in;max-width:6.4in;overflow-wrap:anywhere;white-space:normal;}
+  .clevel{display:inline-flex;align-items:stretch;margin:7pt 0 8pt;border:3px solid #000;box-shadow:5px 5px 0 #000;}
+  .clv{background:#000;color:#fff;font:900 11pt Lato,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:5pt 9pt;display:flex;align-items:center;}
+  .ctitle{background:#009A44;color:#fff;font:700 20pt/1 Neuton,'Times New Roman',serif;padding:5pt 13pt 4pt;}
+  .cmeds{display:flex;gap:22pt;justify-content:center;margin:4pt 0 6pt;}
+  .cmed{display:flex;flex-direction:column;align-items:center;width:1.2in;}
+  .cmed-c{width:0.74in;height:0.74in;border-radius:50%;background:#009A44;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;position:relative;}
+  .cmed-c::before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed #fff;}
+  .cmed-c span{font:700 25pt/1 Neuton,'Times New Roman',serif;color:#fff;}
+  .cmed b{font:700 10.5pt Lato,Arial,sans-serif;margin-top:4pt;}
+  .cmed i{font:italic 8.5pt Lato,Arial,sans-serif;color:#7C7C7D;}
+  .cmed.off .cmed-c{background:#E0E2E2;box-shadow:none;border-color:#7C7C7D;}
+  .cmed.off .cmed-c::before{border-color:#7C7C7D;}
+  .cmed.off .cmed-c span{color:#7C7C7D;}
+  .cmed.off b{color:#7C7C7D;}
+  .chow{list-style:none;text-align:left;margin:2pt 0 0;padding:0;font-size:10.5pt;line-height:1.32;max-width:6.5in;}
+  .chow li{position:relative;padding-left:17pt;margin:2pt 0;}
+  .chow li::before{content:"✓";position:absolute;left:0;top:0;width:11pt;height:11pt;background:#009A44;color:#fff;font:900 8.5pt/11pt Lato,Arial,sans-serif;text-align:center;border:1.5px solid #000;}
+  .cside{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;}
+  .cburst{width:2.45in;height:1.55in;position:relative;display:grid;place-items:center;transform:rotate(6deg);margin:-0.1in 0 0 0.15in;filter:drop-shadow(4px 4px 0 #000);}
+  .cburst::before{content:"";position:absolute;inset:0;background:#000;clip-path:polygon(50% 0,58% 20%,76% 6%,74% 28%,98% 20%,85% 40%,100% 52%,82% 60%,94% 82%,70% 74%,66% 98%,52% 80%,38% 100%,32% 76%,8% 86%,18% 62%,0 50%,18% 40%,4% 16%,28% 26%,26% 2%,42% 20%);}
+  .cburst::after{content:"";position:absolute;inset:4px;background:#009A44;clip-path:polygon(50% 0,58% 20%,76% 6%,74% 28%,98% 20%,85% 40%,100% 52%,82% 60%,94% 82%,70% 74%,66% 98%,52% 80%,38% 100%,32% 76%,8% 86%,18% 62%,0 50%,18% 40%,4% 16%,28% 26%,26% 2%,42% 20%);}
+  .cburst span{position:relative;z-index:1;font:400 16pt/1 'Permanent Marker','Comic Sans MS',cursive;color:#fff;text-align:center;width:1.45in;-webkit-text-stroke:0;text-shadow:2px 2px 0 #000;}
+  .cbubble{position:relative;align-self:flex-start;margin:0.04in 0 0 -0.05in;background:#fff;border:3px solid #000;border-radius:14pt;padding:5pt 9pt;font:400 11.5pt/1.2 'Permanent Marker','Comic Sans MS',cursive;max-width:1.85in;box-shadow:3px 3px 0 #000;z-index:2;}
+  .cbubble::after{content:"";position:absolute;right:0.22in;bottom:-13pt;width:16pt;height:13pt;background:#000;clip-path:polygon(0 0,100% 0,85% 100%);}
+  .clion{width:2.85in;margin-top:-0.02in;}
+  .clion svg{width:100%;height:auto;display:block;}
+  .cfoot{grid-column:1 / -1;display:flex;align-items:flex-end;gap:0.3in;border-top:2px dashed #7C7C7D;padding-top:7pt;margin-top:4pt;}
+  .cfoot small{display:block;font:700 8pt Lato,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7C7C7D;}
+  .cscore{border:3px solid #000;box-shadow:3px 3px 0 #000;padding:3pt 10pt;background:#fff;}
+  .cscore b{font:700 20pt/1 Neuton,'Times New Roman',serif;color:#009A44;}
+  .cdate{font-size:11pt;}
+  .csig{margin-left:auto;text-align:center;min-width:2.2in;}
+  .csig + .csig{margin-left:0;}
+  .cauto{display:block;height:22pt;font:400 17pt/22pt 'Permanent Marker','Comic Sans MS',cursive;color:#000;border-bottom:1.5px solid #000;transform:none;}
+  .csig small{margin-top:3pt;}
+}
+
+/* mission-complete splash */
+.splash{position:fixed;inset:0;z-index:1650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;background:var(--dots),rgba(0,30,12,.55);animation:fadein .25s;}
+.splash.out{opacity:0;transition:opacity .45s;}
+@keyframes fadein{from{opacity:0;}}
+.splashboom{position:relative;width:min(640px,94vw);aspect-ratio:2.2/1;display:grid;place-items:center;animation:boomin .5s cubic-bezier(.2,1.5,.4,1);}
+.splashboom::before{content:"";position:absolute;inset:0;background:#000;clip-path:var(--burst);transform:translate(9px,9px);}
+.splashboom::after{content:"";position:absolute;inset:0;background:var(--sun);clip-path:var(--burst);}
+.splashboom h2{position:relative;z-index:1;margin:0;font:400 clamp(30px,6.4vw,64px)/1 var(--marker);color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 var(--coral),8px 8px 0 #000;transform:rotate(-4deg);text-align:center;padding:0 12%;}
+.splashtag{position:absolute;z-index:2;top:4%;left:6%;background:var(--coral);color:#fff;font:400 clamp(14px,2vw,20px) var(--marker);padding:4px 12px;border:3px solid #000;transform:rotate(-10deg);box-shadow:3px 3px 0 #000;}
+@keyframes boomin{from{transform:scale(.2) rotate(-25deg);opacity:0;}}
+.splashcard{background:var(--paper);color:#111;border:4px solid #000;box-shadow:9px 9px 0 #000;padding:16px 20px;max-width:520px;width:100%;text-align:center;transform:rotate(1deg);}
+.splashcard p{margin:6px 0;line-height:1.45;}
+.splashcard .pts{font:700 24px var(--mono);color:var(--kelly);}
+.splashcard .prog{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.splashcard .prog span{border:2px solid #000;padding:2px 10px;font-weight:900;font-size:14px;background:#fff;color:#8a8370;}
+.splashcard .prog span.on{background:var(--kelly);color:#fff;}
+.splashcard .nxt{font-weight:900;}
+
+/* credential pop-up + cards in the game */
+.credchip{background:#fff;}
+.hud .credchip .v{font-size:15px;white-space:nowrap;}
+.credtoast{position:fixed;z-index:1700;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-2deg);background:var(--paper);color:#111;border:5px solid #000;box-shadow:12px 12px 0 #000;padding:30px 26px 18px;width:min(360px,90vw);text-align:center;animation:toastin .45s cubic-bezier(.2,1.4,.4,1);cursor:pointer;}
+.credtoast .caption{position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;}
+.credtoast .medal-wrap{margin:0 auto;}
+.credtoast p{margin:10px 0 0;font-size:15px;line-height:1.4;}
+.credtoast.out{opacity:0;transition:opacity .45s;}
+@keyframes toastin{from{transform:translate(-50%,-50%) scale(.3) rotate(-20deg);opacity:0;}}
+#granted .credcard{position:relative;max-width:640px;width:100%;margin:6px 0 22px;padding-top:30px;text-align:center;transform:rotate(1deg);}
+#granted .credcard .caption{position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;}
+#granted .credcard .medal-wrap{margin:0 auto;}
+#granted .credcard p{margin:10px 0;line-height:1.45;}
+#granted .credcard.wide{max-width:760px;}
+@media (max-width:640px){.hud .credchip{display:none;}}
+
 /* modal */
 .modal-bg{position:fixed;inset:0;z-index:1500;background:var(--dots),rgba(0,30,12,.55);display:grid;place-items:center;padding:20px;}
 .modal{position:relative;background:var(--surface);color:var(--text);border:5px solid #000;max-width:500px;width:100%;padding:24px;box-shadow:12px 12px 0 #000;max-height:calc(100vh - 40px);overflow:auto;}
@@ -385,6 +549,7 @@ body.on-desk .wall::after{display:none;}
   <div class="chip team"><span class="k">Team</span><span class="v" id="hudTeam"></span></div>
   <div class="chip timer" id="hudTimerChip"><span class="k">Time left</span><span class="v" id="hudTimer">40:00</span></div>
   <div class="chip"><span class="k">Score</span><span class="v" id="hudScore">0</span></div>
+  <div class="chip credchip"><span class="k">Credential</span><span class="v" id="hudCred">Level 0</span></div>
 </div>
 
 <!-- START -->
@@ -550,7 +715,7 @@ function sendSync(){
   var payload = {
     key: CONFIG.eventKey, round: S.round || getRound(), id: S.id, team: S.team, score: score(),
     login: S.phase === 'desk' || S.phase === 'done', mm: !!S.mm, b2: !!S.vault[2], b3: !!S.vault[3], b4: !!S.vault[4],
-    vault: !!S.vaultOpen, done: !!S.done, hints: hints,
+    vault: !!S.vaultOpen, done: !!S.done, cred: credLevel(), hints: hints,
     violations: S.events.filter(function(e){ return /violation/i.test(e.t); }).length,
     timeLeft: Math.round(msLeft() / 1000)
   };
@@ -617,7 +782,23 @@ function tick(){
   }
   var d = new Date(); $('clock').textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
-function renderHud(){ $('hudTeam').textContent = S.team; $('hudScore').textContent = fmt(score()); }
+function credLevel(){
+  var n = S.net || {};
+  if (S.done && n.intruder && n.fw && n.pk) return 3;
+  if (S.vaultOpen) return 2;
+  if (S.phase === 'desk' || S.phase === 'net' || S.phase === 'done') return 1;
+  return 0;
+}
+function renderHud(){
+  $('hudTeam').textContent = S.team; $('hudScore').textContent = fmt(score());
+  var lv = credLevel(); $('hudCred').textContent = 'L' + lv + ' · ' + CREDS[lv].title;
+  if (S.start && lv > (S.cred || 0)){ S.cred = lv; save(); if (lv === 1) credToast(1); }
+}
+function credToast(lv){
+  var t = el('div', { 'class': 'credtoast', role: 'status' }, '<div class="caption">Credential unlocked!</div>' + credMedal(lv, true) + '<p>Level ' + lv + ': ' + CREDS[lv].how + '</p>');
+  document.body.appendChild(t); t.addEventListener('click', function(){ t.remove(); });
+  setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ t.remove(); }, 500); }, 4200);
+}
 
 /* ---------- screens ---------- */
 function show(phase){
@@ -1136,11 +1317,23 @@ function vaultOpened(){
   var G = $('granted'); G.hidden = false;
   G.innerHTML = '<div class="boom"><span class="kaboom">KA-BOOM!</span><h1>ACCESS<br>GRANTED!</h1></div>' +
     '<div class="welcome">Vault cracked, <span>' + esc(S.team) + '</span>!</div>' +
+    '<div class="card credcard"><div class="caption">Credential unlocked!</div>' + credMedal(2, true) + '<p>Level 2: ' + CREDS[2].how + '</p></div>' +
     '<div class="card story"><p>Inside the vault: Leo’s <b>network admin keys</b>. With them you can see the whole school network… and his laptop is online somewhere on it.</p><p>But watch out. Someone else is poking around in there too.</p>' +
     '<button class="btn green" id="toNet" type="button">Enter the network console</button></div>';
   $('toNet').addEventListener('click', function(){ G.hidden = true; show('net'); });
   fanfare(); G.classList.remove('flash'); void G.offsetWidth; G.classList.add('flash'); confetti();
   award('Vault opened', CONFIG.pts.vault, $('hudScore'));
+}
+function tryFinish(){
+  var n = S.net || {}, miss = [];
+  if (!n.intruder) miss.push('flag the intruder (Scan)');
+  if (!n.fw) miss.push('secure the firewall');
+  if (!n.pk) miss.push('catch 5 bad packets');
+  if (!miss.length){ finishGame(); return; }
+  modal('<h3>Stop at Level 2?</h3><p>You found Leo! But to earn <b>Credential Level 3: Pride Leader</b> you still need to ' + miss.join(', ') + ' (+' + CONFIG.pts.netBonus + ' each).</p><p>Reporting Leo found stops the clock and locks the console.</p>' +
+    '<div class="row"><button class="btn green" data-close>Finish the missions first</button><button class="btn ghost" id="finishNow">Report Leo found now</button></div>', '', function(m, close){
+    $('finishNow').onclick = function(){ close(); finishGame(); };
+  });
 }
 function finishGame(){
   if (S.done) return;
@@ -1149,7 +1342,7 @@ function finishGame(){
   S.done = { at: Date.now(), bonus: bonus };
   S.events.push({ t: 'Found Leo in the ' + CONFIG.leoRoom, p: CONFIG.pts.found });
   if (bonus > 0) S.events.push({ t: 'Time bonus (' + mmss(msLeft()) + ' left)', p: bonus, bonus: true });
-  S.phase = 'done'; netClear(); save(); renderHud();
+  S.phase = 'done'; netClear(); S.cred = credLevel(); save(); renderHud();
   fanfare(); if (typeof Music !== 'undefined' && Music.on) Music.sting();
   showFound(true);
 }
@@ -1158,6 +1351,9 @@ function showFound(celebrate){
   var used = CONFIG.minutes * 60000 + S.extraMs - msLeft();
   var rows = S.events.map(function(e){ return '<tr><td>' + esc(e.t) + '</td><td class="' + (e.p < 0 ? 'neg' : '') + '">' + (e.p > 0 ? '+' : '') + fmt(e.p) + '</td></tr>'; }).join('');
   G.innerHTML = '<div class="boom"><span class="kaboom">GOTCHA!</span><h1>LEO<br>FOUND!</h1></div><div class="welcome">He was in the ' + esc(CONFIG.leoRoom) + ' the whole time. Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
+    '<div class="card credcard wide"><div class="caption">Credential Level ' + credLevel() + ': ' + CREDS[credLevel()].title + '</div>' + credRow(credLevel()) +
+    (credLevel() < 3 ? '<p>Level 3 needs all four network missions. So close!</p>' : '<p>All three credentials earned. That’s a Pride Leader!</p>') +
+    '<button class="btn green" id="printCerts" type="button">Print certificates</button></div>' +
     '<div class="result"><div class="card scorecard"><div class="big">' + fmt(score()) + '</div><div class="tm">points, Leo found in ' + mmss(used) + '</div><table>' + rows + '</table></div>' +
     '<div class="card loot"><h2>Mission files</h2><div id="lootFiles"></div></div></div>' +
     '<div style="margin-top:20px"><button class="btn" id="backNet" type="button">Back to the network console</button></div>';
@@ -1167,6 +1363,7 @@ function showFound(celebrate){
     { name: 'Join the Pride.pdf', ext: 'PDF', c: '#CDEFD8', body: '<b>Like what you just did?</b><br><br>This is what students do all year in <b>Cybersecurity 1</b>, <b>AP Computer Science Principles</b>, and <b>AP Cybersecurity 2</b> at South Fayette High School. Ask any of today’s high school helpers how to sign up!' }
   ], true));
   $('backNet').addEventListener('click', function(){ G.hidden = true; });
+  $('printCerts').addEventListener('click', function(){ certDialog(S.team, credLevel(), fmt(score())); });
   if (celebrate){ G.classList.remove('flash'); void G.offsetWidth; G.classList.add('flash'); confetti(); }
 }
 function fanfare(){
@@ -1235,7 +1432,25 @@ function netOpen(id){
   netClear(); netTool = id; netTabs();
   ({ scan: toolScan, fw: toolFirewall, pk: toolPackets, trace: toolTrace })[id]();
 }
-function netWin(flag, label, anchor){ if (S.net[flag]) return; S.net[flag] = true; award(label, CONFIG.pts.netBonus, anchor); save(); netTabs(); }
+function netWin(flag, label, anchor){ if (S.net[flag] || S.done) return; S.net[flag] = true; award(label, CONFIG.pts.netBonus, anchor); save(); netTabs(); missionSplash(flag); }
+var SPLASH = {
+  intruder: ['INTRUDER SPOTTED!', 'You found a device that doesn’t belong on the school network.'],
+  fw: ['FIREWALL UP!', 'Every attack blocked, and the school’s traffic still flows.'],
+  pk: ['PACKET DETECTIVE!', 'Five bad packets caught before they did any damage.']
+};
+function missionSplash(flag){
+  var n = S.net || {}, left = ['intruder', 'fw', 'pk'].filter(function(k){ return !n[k]; }).length;
+  var next = left ? left + ' more mission' + (left > 1 ? 's' : '') + ', then find Leo, for Credential Level 3.' : 'All three defense missions done! Now trace Leo for Credential Level 3.';
+  var w = el('div', { 'class': 'splash', role: 'status' },
+    '<div class="splashboom"><span class="splashtag">Mission complete!</span><h2>' + SPLASH[flag][0] + '</h2></div>' +
+    '<div class="splashcard"><p>' + SPLASH[flag][1] + '</p><p class="pts">+' + fmt(CONFIG.pts.netBonus) + ' points</p>' +
+    '<div class="prog">' + ['intruder', 'fw', 'pk', 'leo'].map(function(k){ var ok = k === 'leo' ? !!S.done : !!n[k]; return '<span class="' + (ok ? 'on' : '') + '">' + { intruder: 'Scan', fw: 'Firewall', pk: 'Packets', leo: 'Find Leo' }[k] + '</span>'; }).join('') + '</div>' +
+    '<p class="nxt">' + next + '</p><button type="button" class="btn green">Keep going</button></div>');
+  document.body.appendChild(w);
+  w.querySelector('button').onclick = function(){ w.remove(); };
+  confetti(); if (typeof Music !== 'undefined') Music.sting();
+  netTimers.push(setTimeout(function(){ if (w.parentNode){ w.classList.add('out'); setTimeout(function(){ w.remove(); }, 450); } }, 6000));
+}
 
 /* ---- 1. scan: build the network map, find the intruder ---- */
 function toolScan(){
@@ -1412,64 +1627,236 @@ function resolveHost(q){
   if (!S.net.scanned && d.id !== 'router' && d.id !== 'switch') return 'unscanned';
   return d;
 }
+/* ---- building map: where the devices are ---- */
+var MAP_ROOMS = {
+  'Main office': [20, 20, 160, 150], 'Room 120': [180, 20, 160, 150], 'Room 214': [340, 20, 160, 150], 'Gym': [500, 20, 180, 150],
+  'Server room': [20, 215, 130, 150], 'B-wing closet': [150, 215, 100, 150], 'Library': [250, 215, 190, 150], 'Cafeteria': [440, 215, 240, 150],
+  'Auditorium': [20, 365, 330, 135], 'Front entrance': [350, 365, 330, 135]
+};
+var DEV_SPOT = { router: [45, 295], 'switch': [85, 345], server: [118, 295], printer: [100, 105], cam: [515, 445], board: [420, 105], cart: [260, 105] };
+var MAP_CLOSET = [200, 315], LOT_AP = [320, 562], BAD_SPOT = [480, 556];
+function mapRooms(){
+  var r = {}, k; for (k in MAP_ROOMS) r[k] = MAP_ROOMS[k];
+  if (!r[CONFIG.leoRoom]){ r[CONFIG.leoRoom] = r.Library; delete r.Library; }
+  return r;
+}
+function roomBox(name){ return mapRooms()[name]; }
+function devSpot(id){
+  if (DEV_SPOT[id]) return DEV_SPOT[id];
+  if (id === 'leo'){ var b = roomBox(CONFIG.leoRoom); return [b[0] + b[2] / 2 + 20, b[1] + b[3] / 2 + 18]; }
+  if (id === 'bad') return BAD_SPOT;
+}
+function leoAP(){ var b = roomBox(CONFIG.leoRoom); return [b[0] + b[2] - 34, b[1] + 62]; }
+function devOnMap(id){
+  if (!S.net.scanned) return id === 'router' || id === 'switch' || id === 'server';
+  if (id === 'leo') return !!S.net.traced;
+  if (id === 'bad') return !!S.net.tracedBad;
+  return true;
+}
+function routePoints(id){
+  var p = [DEV_SPOT.router, DEV_SPOT['switch']];
+  if (id === 'router') return [DEV_SPOT.router];
+  if (id === 'switch') return p;
+  if (id === 'leo') return p.concat([MAP_CLOSET, leoAP(), devSpot('leo')]);
+  if (id === 'bad') return p.concat([LOT_AP, BAD_SPOT]);
+  return p.concat([devSpot(id)]);
+}
+function buildingSvg(){
+  var R = mapRooms(), h = '<svg viewBox="0 0 700 612" class="bsvg" role="img" aria-label="School floor plan with network devices">';
+  h += '<rect x="10" y="10" width="680" height="500" class="bld"/><rect x="20" y="170" width="660" height="45" class="hall"/><text x="350" y="199" class="hl">HALLWAY</text>';
+  Object.keys(R).forEach(function(n){ var b = R[n];
+    h += '<rect x="' + b[0] + '" y="' + b[1] + '" width="' + b[2] + '" height="' + b[3] + '" class="room' + (S.net.traced && n === CONFIG.leoRoom ? ' hot' : '') + '"/>' +
+      (b[2] < 120 && n.indexOf(' ') > 0 ? '<text x="' + (b[0] + 10) + '" y="' + (b[1] + 24) + '" class="rl">' + esc(n.slice(0, n.lastIndexOf(' '))) + '<tspan x="' + (b[0] + 10) + '" dy="18">' + esc(n.slice(n.lastIndexOf(' ') + 1)) + '</tspan></text>'
+        : '<text x="' + (b[0] + 10) + '" y="' + (b[1] + 24) + '" class="rl">' + esc(n) + '</text>'); });
+  h += '<rect x="20" y="525" width="660" height="75" class="lot' + (S.net.tracedBad ? ' hotlot' : '') + '"/><text x="32" y="550" class="rl">Parking lot (outside)</text>';
+  return h + '<g id="bpath"></g><g id="bdevs"></g></svg>';
+}
+function drawMapDevs(onPing){
+  var g = $('bdevs'); if (!g) return;
+  g.innerHTML = NET_DEV.filter(function(d){ return devOnMap(d.id); }).map(function(d){
+    var p = devSpot(d.id);
+    return '<g class="bdev' + (d.intruder ? ' intr' : '') + '" data-dev="' + d.id + '" transform="translate(' + p[0] + ',' + p[1] + ')" tabindex="0" role="button" aria-label="Ping ' + esc(d.name) + '">' +
+      '<title>Click to ping ' + esc(d.name) + '</title><circle class="c" r="19" style="fill:' + d.col + '"/><text class="bi" y="5">' + d.ic + '</text>' +
+      (d.id === 'router' || d.id === 'switch' || d.id === 'server' ? '' : '<text class="bn" y="36">' + esc(d.name) + '</text>') + '</g>';
+  }).join('');
+  g.querySelectorAll('[data-dev]').forEach(function(n){
+    var go = function(){ var d = NET_DEV.filter(function(x){ return x.id === n.dataset.dev; })[0]; onPing(d.name); };
+    n.addEventListener('click', go); n.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  });
+  var U = $('bUnknown'); if (!U) return;
+  var lost = NET_DEV.filter(function(d){ return (d.id === 'leo' || d.id === 'bad') && S.net.scanned && !devOnMap(d.id); });
+  U.innerHTML = !S.net.scanned ? '<span>Run the network scan (tool 1) to put the rest of the devices on the map.</span>' :
+    lost.length ? '<b>Wi-Fi devices, location unknown:</b> ' + lost.map(function(d){ return '<button type="button" class="chip" data-trace="' + d.name + '">' + esc(d.name) + ' · trace it</button>'; }).join(' ') :
+    '<span>Every device is on the map. Click one to ping it.</span>';
+  U.querySelectorAll('[data-trace]').forEach(function(b){ b.onclick = function(){ onPing(b.dataset.trace, 'traceroute'); }; });
+}
+function pingPulse(id){
+  var n = document.querySelector('#bdevs [data-dev="' + id + '"]'); if (!n) return;
+  var r = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); r.setAttribute('r', '19'); r.setAttribute('class', 'ring');
+  n.insertBefore(r, n.firstChild); setTimeout(function(){ r.remove(); }, 3200);
+}
+function drawRoute(pts, upto, hot){
+  var g = $('bpath'); if (!g) return;
+  var shown = pts.slice(0, upto), h = '';
+  if (shown.length > 1) h += '<polyline class="route' + (hot ? ' hotroute' : '') + '" points="' + shown.map(function(p){ return p.join(','); }).join(' ') + '"/>';
+  shown.forEach(function(p, i){ h += '<g transform="translate(' + (p[0] + 18) + ',' + (p[1] - 22) + ')"><circle class="hop" r="11"/><text class="hopn" y="4">' + (i + 1) + '</text></g>'; });
+  g.innerHTML = h;
+}
+
+/* ---- 4. ping & trace: find Leo ---- */
 function toolTrace(){
   var P = $('netPane');
-  P.innerHTML = '<h3>Ping &amp; Trace</h3><p class="explain"><b>ping</b> asks a device “Are you there?” and times the answer. <b>traceroute</b> lists every stop (hop) a message makes on the way to a device, like stops on a bus route. The last stop before a laptop is usually the Wi-Fi access point it’s connected to.</p>' +
-    '<div class="quick"><button type="button" class="btn ghost" data-cmd="ping LEO-LAPTOP">ping LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute LEO-LAPTOP">traceroute LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="ping 10.0.4.66">ping 10.0.4.66</button><button type="button" class="btn ghost" data-cmd="help">help</button></div>' +
-    '<div class="term nterm" id="ntTerm"><div id="ntOut"></div><div class="inl"><span class="prompt">netops@sf-net:~$&nbsp;</span><input id="ntIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>' +
+  P.innerHTML = '<h3>Ping &amp; Trace</h3><p class="explain"><b>ping</b> asks a device “Are you there?” and times the answer. <b>traceroute</b> lists every stop (hop) on the way to a device, like stops on a bus route, and draws it on the map. Wired devices sit in known rooms; Wi-Fi devices have to be traced.</p>' +
+    '<div class="quick"><button type="button" class="btn ghost" data-cmd="ping LEO-LAPTOP">ping LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute LEO-LAPTOP">traceroute LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute 10.0.4.66">traceroute 10.0.4.66</button><button type="button" class="btn ghost" data-cmd="help">help</button></div>' +
+    '<div class="tracegrid"><div class="term nterm" id="ntTerm"><div id="ntOut"></div><div class="inl"><span class="prompt">netops@sf-net:~$&nbsp;</span><input id="ntIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>' +
+    '<div class="bmap"><div class="bmaphead"><b>School floor plan</b><span>Click a device to ping it</span></div>' + buildingSvg() + '<div class="bunk" id="bUnknown"></div></div></div>' +
     '<div id="whereLeo"></div>';
   var out = $('ntOut'), busy = false;
   function line(t, cls){ var d = el('div'); d.textContent = t === '' ? '​' : t; if (cls) d.className = cls; out.appendChild(d); $('ntTerm').scrollTop = $('ntTerm').scrollHeight; }
-  function slow(lines, done){ busy = true; var i = 0; (function nx(){ if (i >= lines.length){ busy = false; if (done) done(); return; } var l = lines[i++]; line(l[0], l[1]); netTimers.push(setTimeout(nx, l[2] == null ? 380 : l[2])); })(); }
+  function slow(lines, done){ busy = true; var i = 0; (function nx(){ if (!$('ntOut')){ busy = false; return; } if (i >= lines.length){ busy = false; if (done) done(); return; } var l = lines[i++]; line(l[0], l[1]); if (l[3]) l[3](); netTimers.push(setTimeout(nx, l[2] == null ? 380 : l[2])); })(); }
   function run(cmd){
     if (busy) return;
     line('netops@sf-net:~$ ' + cmd, 'sys');
     var parts = cmd.trim().split(/\s+/), c = (parts[0] || '').toLowerCase(), arg = parts.slice(1).join(' ');
     if (!c) return;
-    if (c === 'help') return slow([['Commands:', 'ok', 0], ['  ping <device or IP>        is it online?', null, 0], ['  traceroute <device or IP>  every hop on the way there', null, 0], ['  nslookup <device>          look up a device’s IP address', null, 0], ['  clear                      clean the screen', null, 0]]);
+    if (c === 'help') return slow([['Commands:', 'ok', 0], ['  ping <device or IP>', null, 0], ['  traceroute <device or IP>', null, 0], ['  nslookup <device>', null, 0], ['  clear', null, 0], ['Or click a device on the map.', 'dbg', 0]]);
     if (c === 'clear'){ out.innerHTML = ''; return; }
-    if (c === 'whoami') return line('netops (that’s you, using Leo’s admin keys)');
+    if (c === 'whoami') return line('netops (you, with Leo’s admin keys)');
     if (c !== 'ping' && c !== 'traceroute' && c !== 'tracert' && c !== 'nslookup') return line(c + ': command not found. Type help.', 'err');
-    if (!arg) return line('Usage: ' + c + ' <device or IP>. Example: ' + c + ' LEO-LAPTOP', 'err');
+    if (!arg) return line('Usage: ' + c + ' <device or IP>', 'err');
     var d = resolveHost(arg);
-    if (d === 'unscanned' || !d) return line(arg + ': unknown host. Tip: scan the network first (tool 1) so you know who’s out there.', 'err');
+    if (d === 'unscanned' || !d) return line(arg + ': unknown host. Scan the network first (tool 1).', 'err');
     if (c === 'nslookup') return d.ghost ? line(arg + ': no name on record', 'err') : line(d.name + ' has address ' + d.ip, 'ok');
     if (c === 'ping'){
       if (d.ghost) return slow([['Pinging ' + d.ip + ':', null, 200], ['Request timed out.', 'err', 700], ['Request timed out.', 'err', 700], ['Nothing is at that address.', null]]);
-      var ms = 2 + Math.floor(Math.random() * 4), L = [['Pinging ' + d.name + ' [' + d.ip + ']:', null, 200]];
-      for (var i = 0; i < 4; i++) L.push(['Reply from ' + d.ip + ': time=' + (ms + (i % 2)) + 'ms', null, 420]);
-      L.push(['4 sent, 4 received. ' + d.name + ' is online!', 'ok']);
-      if (d.id === 'leo') L.push(['Leo’s laptop answered! Now trace the route to see where it is.', 'dbg']);
+      var ms = 2 + Math.floor(Math.random() * 4), L = [['Pinging ' + d.name + ' [' + d.ip + ']', null, 200, function(){ pingPulse(d.id); }]];
+      for (var i = 0; i < 4; i++) L.push(['Reply from ' + d.ip + ': ' + (ms + (i % 2)) + 'ms', null, 420]);
+      L.push([d.name + ' is online! (4/4 replies)', 'ok']);
+      if (d.id === 'leo' && !S.net.traced) L.push(['It answered, but it’s on Wi-Fi. Trace it to see where it is.', 'dbg']);
+      if (d.id === 'bad' && !S.net.tracedBad) L.push(['The intruder is online. Where is it? Trace it.', 'dbg']);
       return slow(L);
     }
-    if (d.ghost) return slow([['traceroute to ' + d.ip, null, 200], [' 1  10.0.4.1   core-router', null, 500], [' 2  * * *  (no answer)', 'err', 800], ['Nothing is at that address.', null]]);
-    var hops = [[' 1  10.0.4.1    core-router.sf.local      1 ms   (server room)', null, 600]];
-    if (d.id === 'router') hops = [[' 1  10.0.4.1    core-router.sf.local      1 ms', null, 600]];
-    else {
-      hops.push([' 2  10.0.4.2    core-switch.sf.local      1 ms   (server room)', null, 600]);
-      if (d.id === 'leo'){
-        hops.push([' 3  10.0.20.1   switch-b-wing.sf.local    2 ms   (B-wing closet)', null, 700]);
-        hops.push([' 4  10.0.20.14  ' + apName() + '.sf.local   3 ms   (Wi-Fi access point)', 'dbg', 900]);
-        hops.push([' 5  10.0.4.27   leo-laptop.sf.local       4 ms', 'ok', 800]);
-      } else if (d.id !== 'switch') hops.push([' 3  ' + d.ip + (d.ip.length < 10 ? '   ' : '  ') + d.name.toLowerCase() + '.sf.local   2 ms', 'ok', 600]);
-    }
-    slow([['traceroute to ' + d.name + ' [' + d.ip + ']', null, 200]].concat(hops).concat([['Trace complete.', 'ok']]), function(){ if (d.id === 'leo'){ S.net.traced = true; save(); askRoom(); } });
+    if (d.ghost) return slow([['traceroute ' + d.ip, null, 200], [' 1  10.0.4.1  core-router  1ms', null, 500], [' 2  * * * (no answer)', 'err', 800], ['Nothing is at that address.', null]]);
+    var pts = routePoints(d.id), H;
+    if (d.id === 'leo') H = [[' 1  10.0.4.1   core-router    1ms', null], [' 2  10.0.4.2   core-switch    1ms', null], [' 3  10.0.20.1  switch-b-wing  2ms', null], [' 4  10.0.20.14 ' + apName() + '  3ms', 'dbg'], [' 5  10.0.4.27  leo-laptop     4ms', 'ok']];
+    else if (d.id === 'bad') H = [[' 1  10.0.4.1   core-router    1ms', null], [' 2  10.0.4.2   core-switch    1ms', null], [' 3  10.0.30.9  ap-parking-lot 6ms', 'dbg'], [' 4  10.0.4.66  ???            9ms', 'err']];
+    else H = [[' 1  10.0.4.1   core-router    1ms', null], [' 2  10.0.4.2   core-switch    1ms', null], [' 3  ' + d.ip + '  ' + d.name.toLowerCase() + '  2ms', 'ok']].slice(0, pts.length);
+    var steps = [['traceroute ' + d.name + ' [' + d.ip + ']', null, 250, function(){ drawRoute(pts, 0); }]];
+    H.forEach(function(hp, k){ steps.push([hp[0], hp[1], 750, function(){ drawRoute(pts, k + 1, k === H.length - 1); }]); });
+    steps.push(['Trace complete.', 'ok']);
+    if (d.id === 'bad') steps.push(['The intruder is on the PARKING LOT Wi-Fi, outside the building!', 'err']);
+    slow(steps, function(){
+      if (d.id === 'leo'){ S.net.traced = true; save(); refreshMap(); drawRoute(pts, pts.length, true); askRoom(); }
+      if (d.id === 'bad'){ S.net.tracedBad = true; save(); refreshMap(); drawRoute(pts, pts.length, true); }
+    });
   }
+  function refreshMap(){
+    var M = P.querySelector('.bmap svg'); if (!M) return;
+    var tmp = el('div', null, buildingSvg()); M.replaceWith(tmp.firstChild); drawMapDevs(mapPing);
+  }
+  function mapPing(name, verb){ run((verb || 'ping') + ' ' + name); }
   function askRoom(){
     if (S.done) return;
     var W = $('whereLeo'); if (!W) return;
     W.innerHTML = '<div class="where"><b>Hop 4 is the Wi-Fi access point Leo’s laptop is connected to. Which room is Leo in?</b><div class="row">' +
       ROOMS.concat(ROOMS.indexOf(CONFIG.leoRoom) < 0 ? [CONFIG.leoRoom] : []).map(function(r){ return '<button type="button" class="btn ghost" data-room="' + esc(r) + '">' + esc(r) + '</button>'; }).join('') + '</div><p class="nomsg" id="roomMsg"></p></div>';
     W.querySelectorAll('[data-room]').forEach(function(b){ b.onclick = function(){
-      if (b.dataset.room === CONFIG.leoRoom) finishGame();
-      else $('roomMsg').textContent = 'Not the ' + b.dataset.room + '. Read hop 4 again: the access point’s name tells you the room.';
+      if (b.dataset.room === CONFIG.leoRoom) tryFinish();
+      else $('roomMsg').textContent = 'Not the ' + b.dataset.room + '. Look at hop 4, or at where the trace ends on the map.';
     }; });
   }
   $('ntIn').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); var v = this.value; this.value = ''; run(v); } });
   $('ntTerm').addEventListener('click', function(){ if (!getSelection().toString()) $('ntIn').focus({ preventScroll: true }); });
   P.querySelectorAll('[data-cmd]').forEach(function(b){ b.onclick = function(){ run(b.dataset.cmd); }; });
-  line('SF-NET admin shell. Type help, or use the buttons above.', 'sys');
+  drawMapDevs(mapPing);
+  if (S.net.traced) drawRoute(routePoints('leo'), 5, true);
+  line('SF-NET admin shell. Type help, use the buttons, or click the map.', 'sys');
   if (S.net.traced && !S.done) askRoom();
+}
+
+/* ================= CREDENTIALS + CERTIFICATES (shared by game and teacher page) ================= */
+var CREDS = [
+  { lv: 0, title: 'Cyber Recruit', skill: 'Mission Participant', how: 'Joined the hunt for missing tech director Leo Lion.' },
+  { lv: 1, title: 'Cyber Cub', skill: 'Remote Access', how: 'Found a password hidden in a photo’s metadata and logged in remotely.' },
+  { lv: 2, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, the trash, browser history and a Caesar cipher) to open the vault.' },
+  { lv: 3, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
+];
+function credEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function credMedal(lv, earned){
+  var c = CREDS[lv];
+  return '<div class="medal-wrap' + (earned ? '' : ' locked') + '"><div class="medal lv' + lv + '"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + c.skill + '</i></div>';
+}
+function credRow(level){ var h = ''; for (var i = 1; i <= 3; i++) h += credMedal(i, level >= i); return '<div class="medals">' + h + '</div>'; }
+var CERT_LION = '<svg viewBox="-10 20 620 612" aria-hidden="true"><path d="M206,292 C120,340 60,470 24,612 L300,596 L576,612 C556,520 560,430 600,320 C520,350 460,330 396,292 Z" fill="#FFFFFF" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M600,320 C560,430 556,520 576,612 L534,606 C520,520 524,430 568,338 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M120,430 C140,500 140,560 132,604" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M480,440 C462,510 462,560 470,606" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M256,486 L238,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M256,486 L238,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M146,314 Q150,268 222,260 L378,260 Q450,268 454,314 L394,496 L206,496 Z" fill="#009A44" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M206,336 Q236,392 296,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M394,336 Q364,392 304,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M230,430 L240,470 M370,430 L360,470" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M208,466 L392,466 L388,498 L212,498 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="280" y="460" width="40" height="44" rx="6" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,330 Q130,352 120,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M450,330 Q470,352 480,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M168,438 L196,412 L214,440 L188,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="212" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M432,438 L404,412 L386,440 L412,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="388" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#000" transform="translate(5,5)"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M286,428 L286,418 A14,14 0 0 1 314,418 L314,428" fill="none" stroke="#000" stroke-width="7"/><rect x="276" y="426" width="48" height="36" rx="5" fill="#000"/><circle cx="300" cy="441" r="5" fill="#E0E2E2"/><rect x="298" y="443" width="4" height="10" fill="#E0E2E2"/><path d="M262,246 L338,246 L346,290 Q300,310 254,290 Z" fill="#E39A3B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="325.4,36.2 338.3,74.8 373.0,53.6 372.0,94.2 411.8,86.2 397.0,124.0 437.2,130.1 410.3,160.6 446.0,180.0 410.3,199.4 437.2,229.9 397.0,236.0 411.8,273.8 372.0,265.8 373.0,306.4 338.3,285.2 325.4,323.8 300.0,292.0 274.6,323.8 261.7,285.2 227.0,306.4 228.0,265.8 188.2,273.8 203.0,236.0 162.8,229.9 189.7,199.4 154.0,180.0 189.7,160.6 162.8,130.1 203.0,124.0 188.2,86.2 228.0,94.2 227.0,53.6 261.7,74.8 274.6,36.2 300.0,68.0" fill="#B84A12" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polygon points="300.0,60.0 316.7,85.5 341.0,67.2 348.0,96.9 377.1,88.1 373.5,118.3 403.9,120.0 390.2,147.2 418.2,159.2 396.0,180.0 418.2,200.8 390.2,212.8 403.9,240.0 373.5,241.7 377.1,271.9 348.0,263.1 341.0,292.8 316.7,274.5 300.0,300.0 283.3,274.5 259.0,292.8 252.0,263.1 222.9,271.9 226.5,241.7 196.1,240.0 209.8,212.8 181.8,200.8 204.0,180.0 181.8,159.2 209.8,147.2 196.1,120.0 226.5,118.3 222.9,88.1 252.0,96.9 259.0,67.2 283.3,85.5" fill="#E8701F" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="236" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="236" cy="118" r="11" fill="#F79AA0"/><circle cx="364" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="364" cy="118" r="11" fill="#F79AA0"/><ellipse cx="300" cy="184" rx="82" ry="78" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M226,176 Q236,150 270,158 Q290,162 300,170 Q310,162 330,158 Q364,150 374,176 Q370,206 336,206 Q314,204 300,192 Q286,204 264,206 Q230,206 226,176 Z" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M252,172 Q270,160 290,174 Q282,192 262,190 Q250,186 252,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M348,172 Q330,160 310,174 Q318,192 338,190 Q350,186 348,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="273" cy="179" r="6" fill="#000"/><circle cx="327" cy="179" r="6" fill="#000"/><circle cx="275" cy="177" r="2" fill="#fff"/><circle cx="329" cy="177" r="2" fill="#fff"/><circle cx="284" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><circle cx="316" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M282,206 Q300,196 318,206 Q312,222 300,226 Q288,222 282,206 Z" fill="#5A2E1A" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M270,242 Q304,276 334,238 Q302,254 270,242 Z" fill="#7A1E1E" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M278,246 Q304,254 326,243 L322,251 Q302,260 282,253 Z" fill="#fff"/><circle cx="272" cy="224" r="2.5" fill="#000"/><circle cx="280" cy="232" r="2.5" fill="#000"/><circle cx="328" cy="224" r="2.5" fill="#000"/><circle cx="320" cy="232" r="2.5" fill="#000"/><g stroke="#000" stroke-width="7" stroke-linecap="round"><path d="M28,120 L-4,104"/><path d="M40,80 L16,52"/><path d="M572,120 L604,104"/><path d="M560,80 L584,52"/></g><g fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"><polygon points="40.0,278.0 44.9,295.1 62.0,300.0 44.9,304.9 40.0,322.0 35.1,304.9 18.0,300.0 35.1,295.1"/><polygon points="566.0,228.0 570.9,245.1 588.0,250.0 570.9,254.9 566.0,272.0 561.1,254.9 544.0,250.0 561.1,245.1"/><polygon points="84.0,15.0 87.5,26.5 99.0,30.0 87.5,33.5 84.0,45.0 80.5,33.5 69.0,30.0 80.5,26.5"/></g></svg>';
+var CERT_BURST = ['JOINED THE HUNT!', 'ACCESS GRANTED!', 'VAULT CRACKED!', 'LEO FOUND!'];
+var CERT_SAY = ['Thanks for joining the hunt!', 'You got in. Nice work!', 'Codebreaker skills: unlocked!', 'ROAR! Welcome to the Pride!'];
+function certMedal(lv, earned){
+  var c = CREDS[lv];
+  return '<div class="cmed' + (earned ? '' : ' off') + '"><div class="cmed-c"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + (earned ? c.skill : 'Not yet earned') + '</i></div>';
+}
+function certHTML(name, team, level, score, date){
+  var c = CREDS[level] || CREDS[0], lines = '', meds = '', blank = name === null, nm = blank ? '' : String(name || team || ''), isTeam = !blank && nm === String(team || '');
+  for (var i = 1; i <= level; i++) lines += '<li><b>Level ' + i + ' · ' + CREDS[i].title + ':</b> ' + CREDS[i].how + '</li>';
+  if (!level) lines = '<li>' + CREDS[0].how + '</li>';
+  for (var m = 1; m <= 3; m++) meds += certMedal(m, level >= m);
+  return '<section class="cert clv' + level + '"><div class="cframe">' +
+    '<div class="cdots tl"></div><div class="cdots br"></div>' +
+    '<div class="cmain">' +
+      '<div class="cbrand"><span>SF CYBERSECURITY</span> Operation Lion’s Den</div>' +
+      '<div class="ckick">Official Cyber Hero</div>' +
+      '<h1>Certificate of Achievement</h1>' +
+      '<p class="cthis">' + (isTeam ? 'This certifies that the team' : 'This certifies that') + '</p>' +
+      '<div class="cname' + (blank ? ' cwrite' : '') + (nm.length > 26 ? ' xlong' : nm.length > 17 ? ' long' : '') + '">' + credEsc(nm) + '</div>' +
+      '<p class="cthis">' + (isTeam ? '' : blank ? 'of team <span class="cblank"></span> ' : 'of team <b>' + credEsc(team) + '</b> ') + 'has earned</p>' +
+      '<div class="clevel"><span class="clv">Credential Level ' + level + '</span><span class="ctitle">' + c.title + '</span></div>' +
+      '<div class="cmeds">' + meds + '</div>' +
+      '<ul class="chow">' + lines + '</ul>' +
+    '</div>' +
+    '<div class="cside"><div class="cburst"><span>' + CERT_BURST[level] + '</span></div>' +
+      '<div class="cbubble">' + CERT_SAY[level] + '</div><div class="clion">' + CERT_LION + '</div></div>' +
+    '<div class="cfoot"><div class="cscore' + (blank ? ' cwrite' : '') + '"><small>Mission score</small><b>' + credEsc(score) + '</b></div>' +
+      '<div class="cdate' + (blank ? ' cwrite' : '') + '"><small>Date</small>' + credEsc(date) + '</div>' +
+      '<div class="csig"><span class="cauto">Leo Lion</span><small>Leo Lion, Tech Director (found!)</small></div>' +
+      '<div class="csig"><span class="cauto"></span><small>Mission Director</small></div></div>' +
+    '</div></section>';
+}
+function printCertificates(names, team, level, score){
+  var box = document.getElementById('certPrint');
+  if (!box){ box = document.createElement('div'); box.id = 'certPrint'; document.body.appendChild(box); }
+  var date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  box.innerHTML = names.map(function(n){ return certHTML(n, team, level, score, date); }).join('');
+  document.body.classList.add('printing-certs');
+  var done = function(){ document.body.classList.remove('printing-certs'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(function(){ try { window.print(); } catch(e){} }, 400);
+}
+/* blank write-in certificates, one page per level, for photocopying */
+function printBlankCerts(levels){
+  var box = document.getElementById('certPrint');
+  if (!box){ box = document.createElement('div'); box.id = 'certPrint'; document.body.appendChild(box); }
+  box.innerHTML = (levels || [0, 1, 2, 3]).map(function(lv){ return certHTML(null, '', lv, '', ''); }).join('');
+  document.body.classList.add('printing-certs');
+  var done = function(){ document.body.classList.remove('printing-certs'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(function(){ try { window.print(); } catch(e){} }, 400);
+}
+/* small dialog: type each teammate's name, one certificate page each */
+function certDialog(team, level, score){
+  var d = document.getElementById('certDlg');
+  if (!d){ d = document.createElement('dialog'); d.id = 'certDlg'; document.body.appendChild(d); }
+  var inputs = ''; for (var i = 1; i <= 6; i++) inputs += '<input class="cert-in" maxlength="40" autocomplete="off" placeholder="Teammate ' + i + '" aria-label="Teammate ' + i + ' name">';
+  d.innerHTML = '<form method="dialog" class="certform"><h3>Print certificates</h3>' +
+    '<p>Team <b>' + credEsc(team) + '</b> · Credential Level ' + level + ': ' + CREDS[level].title + '</p>' +
+    '<p class="certnote">Type each teammate’s name to get one page each. Leave them all blank for one team certificate.</p>' +
+    '<div class="certins">' + inputs + '</div><div class="certbtns"><button type="submit" class="certgo">Print</button><button type="button" class="certx">Cancel</button></div></form>';
+  d.querySelector('.certx').onclick = function(){ d.close(); };
+  d.querySelector('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var names = Array.prototype.map.call(d.querySelectorAll('.cert-in'), function(x){ return x.value.trim(); }).filter(Boolean);
+    d.close(); printCertificates(names.length ? names : [team], team, level, score);
+  });
+  try { d.showModal(); } catch(e){ d.setAttribute('open', ''); }
+  var f = d.querySelector('.cert-in'); if (f) f.focus();
 }
 
 /* ---------- game master panel: Ctrl+Shift+G ---------- */
