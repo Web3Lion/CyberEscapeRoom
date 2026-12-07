@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lion's Den Leaderboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Permanent+Marker&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a projector scoreboard for a game day
+   IDEA the splash page of a comic, each team a panel racing down the page
+   PICTURE the live standings themselves, rows that swap places with POW pops
+   COLOUR kelly green halftone ground, black ink, white panels, sun yellow + coral accents
+   TYPE Permanent Marker display + Lato text, JetBrains Mono for scores
+   LAYOUT header band (title left, round + status right), then full-width ranked rows; phone stacks */
+:root{color-scheme:light;--kelly:#009A44;--deep:#003D1C;--sun:#FFD23F;--coral:#FF4F4B;--mint:#C9F5D6;--ink:#000;--paper:#FFFDF4;--muted:#4A4636;
+  --dots:radial-gradient(rgba(0,0,0,.16) 28%,transparent 31%) 0 0/9px 9px;
+  --burst:polygon(50% 0%,61% 16%,79% 10%,78% 29%,96% 35%,85% 50%,96% 65%,78% 71%,79% 90%,61% 84%,50% 100%,39% 84%,21% 90%,22% 71%,4% 65%,15% 50%,4% 35%,22% 29%,21% 10%,39% 16%);
+  --marker:'Permanent Marker','Comic Sans MS',cursive;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;margin:0}
+body{background:var(--dots),repeating-conic-gradient(from 0deg at 70% 0%,rgba(255,255,255,.12) 0 4deg,transparent 4deg 11deg),radial-gradient(circle at 70% 0%,#19C463,#009A44 45%,#006A2F);background-attachment:fixed;color:var(--ink);font:17px/1.4 Lato,'Open Sans',Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1400px;margin:0 auto;padding-block:clamp(18px,3vw,36px) 60px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+h1{margin:0;font:400 clamp(40px,6vw,84px)/1 var(--marker);color:var(--sun);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000;transform:rotate(-2deg);transform-origin:left bottom}
+.sub{display:inline-block;margin-top:12px;background:var(--sun);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:4px 12px;font:400 18px var(--marker);transform:rotate(-1deg)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.chip{background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 14px;display:flex;flex-direction:column;justify-content:center}
+.chip b{font-size:12px;color:var(--muted)}
+.chip span{font:700 22px var(--mono)}
+.live{flex-direction:row;align-items:center;gap:10px;font-weight:900}
+.dot{width:14px;height:14px;border-radius:50%;background:#aaa;border:2px solid #000}
+.live.ok .dot{background:#18C964;animation:blink 1.6s infinite}
+.live.bad .dot{background:var(--coral)}
+.live.demo{background:var(--sun)}
+@keyframes blink{50%{opacity:.35}}
+.board{display:flex;flex-direction:column;gap:14px;position:relative}
+.row{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) auto minmax(150px,auto);align-items:center;gap:18px;background:var(--paper);border:4px solid #000;box-shadow:8px 8px 0 #000;padding:12px 20px 12px 12px;transition:background .3s}
+.row.done{background:var(--dots),var(--mint)}
+.row.flash{animation:flash .8s ease-out}
+@keyframes flash{0%{background:var(--sun)}100%{}}
+.rank{width:64px;height:64px;display:grid;place-items:center;background:#fff;border:3px solid #000;border-radius:50%;font:700 26px var(--mono)}
+.r1 .rank{background:var(--sun);clip-path:var(--burst);border:0;width:72px;height:72px;font-size:30px}
+.r2 .rank{background:#D9DEE2}
+.r3 .rank{background:#E9A465}
+.team{font:400 clamp(24px,2.6vw,36px)/1.1 var(--marker);overflow-wrap:anywhere}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.step{font-size:13px;font-weight:900;border:2px solid #000;padding:2px 9px;background:#fff;color:#8a8370;white-space:nowrap}
+.step.on{background:var(--kelly);color:#fff}
+.step.vault.on{background:var(--sun);color:#000}
+.pen{font-size:13px;color:var(--muted);margin-left:4px;align-self:center}
+.score{font:700 clamp(30px,3.4vw,48px)/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.status{text-align:right;white-space:nowrap}
+.time{font:700 24px var(--mono)}
+.time.low{color:var(--coral)}
+.lbl{display:block;font-size:13px;font-weight:900;color:var(--muted)}
+.lost{display:block;font-size:13px;font-weight:900;color:var(--coral)}
+.cracked{display:inline-block;background:var(--coral);color:#fff;font:400 26px var(--marker);padding:4px 14px;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:rotate(-6deg)}
+.pop{position:absolute;right:170px;top:-18px;width:96px;height:96px;display:grid;place-items:center;background:var(--sun);clip-path:var(--burst);font:400 22px/1 var(--marker);color:var(--coral);pointer-events:none;animation:pop 1.6s ease-out forwards;z-index:3;text-align:center}
+.pop.neg{background:var(--coral);color:#fff}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-20deg)}15%{opacity:1;transform:scale(1.15) rotate(6deg)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+.empty{background:var(--paper);border:4px solid #000;box-shadow:8px 8px 0 #000;padding:40px 24px;text-align:center}
+.empty p{margin:6px 0 0;color:var(--muted)}
+.empty strong{font:400 32px var(--marker)}
+.demo-note{margin:0 0 16px;background:#fff;border:3px dashed #000;padding:10px 14px;font-weight:700}
+footer{margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #000}
+button{font:inherit;cursor:pointer}
+.gear{background:#fff;color:#000;border:3px solid #000;box-shadow:3px 3px 0 #000;padding:6px 14px;font-weight:900;text-shadow:none}
+dialog{border:5px solid #000;box-shadow:12px 12px 0 #000;padding:24px;max-width:520px;width:calc(100% - 32px);background:var(--paper)}
+dialog::backdrop{background:rgba(0,30,12,.6)}
+dialog h2{margin:0 0 6px;font:400 30px var(--marker)}
+dialog label{display:block;font-weight:900;margin:14px 0 6px}
+dialog input{width:100%;font:16px var(--mono);padding:10px;border:3px solid #000;background:#fff}
+dialog p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{min-height:46px;padding:8px 18px;border:3px solid #000;background:var(--sun);font-weight:900;box-shadow:4px 4px 0 #000}
+.btn.green{background:var(--kelly);color:#fff}
+.btn.ghost{background:#fff}
+@media(max-width:720px){
+  .row{grid-template-columns:52px minmax(0,1fr) auto;gap:10px 12px;padding:10px 14px 10px 10px}
+  .rank,.r1 .rank{width:48px;height:48px;font-size:20px}
+  .status{grid-column:2/4;text-align:left}
+  .pop{right:20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div><h1>Live Leaderboard</h1><div class="sub">Operation Lion’s Den · SF Cybersecurity</div></div>
+    <div class="meta">
+      <div class="chip"><b>Game</b><span id="round">—</span></div>
+      <div class="chip"><b>Teams</b><span id="count">0</span></div>
+      <div class="chip"><b>Vaults cracked</b><span id="cracked">0</span></div>
+      <div class="chip live" id="live"><i class="dot"></i><span id="liveTxt">Connecting…</span></div>
+    </div>
+  </header>
+  <p class="demo-note" id="demoNote" hidden>Demo mode: these teams are made up so you can see the board move. Press <b>S</b> (or Settings) and paste your Apps Script URL to go live.</p>
+  <div class="board" id="board"></div>
+  <footer><span id="updated"></span><button class="gear" id="gear" type="button">Settings (S)</button></footer>
+</div>
+
+<dialog id="dlg">
+  <form id="setForm" method="dialog">
+    <h2>Scoreboard settings</h2>
+    <label for="setUrl">Apps Script web app URL</label>
+    <input id="setUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+    <label for="setRound">Game to show</label>
+    <input id="setRound" placeholder="Blank = follow the current game" autocomplete="off" spellcheck="false">
+    <p>Leave blank: the board switches by itself when you start a new game on the teacher page. Type an old game’s name to show its final standings.</p>
+    <div class="btns">
+      <button class="btn green" id="setSave" type="submit">Go live</button>
+      <button class="btn" id="setDemo" type="button">Run demo</button>
+      <button class="btn ghost" id="setCancel" type="button">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US');
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const STEPS = [['login','Login'],['mm','Mastermind'],['b2','Trash'],['b3','Browser'],['b4','Cipher'],['vault','Vault']];
+const store = { get(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+const qs = new URLSearchParams(location.search);
+const DEFAULT_URL = /github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec' : ''; // used on the live site only
+let url = qs.get('url') || store.get('ld-url') || DEFAULT_URL;
+let round = qs.get('round') || store.get('ld-round2') || '';   // blank = follow the current game
+let shownRound = '';
+let mode = url ? 'live' : 'demo';
+let rows = [], seen = {}, lastOk = 0, timer = null;
+
+function setLive(cls, txt){ const l = $('live'); l.className = 'chip live ' + cls; $('liveTxt').textContent = txt; }
+
+function render(){
+  const board = $('board');
+  const before = {};
+  board.querySelectorAll('.row').forEach(r => { before[r.dataset.id] = r.getBoundingClientRect().top; });
+  const sorted = rows.slice().sort((a, b) => b.score - a.score || (b.done - a.done) || (b.timeLeft - a.timeLeft) || String(a.team).localeCompare(b.team));
+  $('round').textContent = shownRound || round || 'Current'; $('count').textContent = sorted.length; $('cracked').textContent = sorted.filter(r => r.done).length;
+  if (!sorted.length){
+    board.innerHTML = '<div class="empty"><strong>Waiting for teams…</strong><p>Rows appear here as soon as a team starts the clock on its computer.</p></div>';
+    return;
+  }
+  const old = {}; board.querySelectorAll('.row').forEach(r => old[r.dataset.id] = r);
+  board.querySelector('.empty')?.remove();
+  sorted.forEach((t, i) => {
+    let r = old[t.id];
+    if (!r){ r = document.createElement('div'); r.className = 'row'; r.dataset.id = t.id; }
+    const prev = seen[t.id];
+    const now = Date.now();
+    if (!prev || prev.timeLeft !== t.timeLeft) seen[t.id] = { score: prev ? prev.score : t.score, timeLeft: t.timeLeft, at: now };
+    const est = t.done ? t.timeLeft : t.timeLeft - (now - seen[t.id].at) / 1000;
+    const stale = !t.done && t.updated && mode === 'live' && (Date.parse(t.updated) < now - 90000);
+    r.className = 'row r' + (i + 1) + (t.done ? ' done' : '');
+    r.innerHTML =
+      '<div class="rank">' + (i + 1) + '</div>' +
+      '<div><div class="team">' + esc(t.team) + '</div><div class="steps">' +
+        STEPS.map(s => '<span class="step ' + s[0] + (t[s[0]] ? ' on' : '') + '">' + s[1] + '</span>').join('') +
+        ((t.hints || t.violations) ? '<span class="pen">' + (t.hints ? t.hints + ' hint' + (t.hints > 1 ? 's' : '') : '') + (t.hints && t.violations ? ' · ' : '') + (t.violations ? t.violations + ' violation' + (t.violations > 1 ? 's' : '') : '') + '</span>' : '') +
+      '</div></div>' +
+      '<div class="score">' + fmt(t.score) + '</div>' +
+      '<div class="status">' + (t.done ? '<span class="cracked">Cracked!</span><span class="lbl">with ' + mmss(t.timeLeft) + ' to spare</span>'
+        : '<span class="lbl">Time left</span><span class="time' + (est < 300 ? ' low' : '') + '">' + mmss(est) + '</span>' + (stale ? '<span class="lost">signal lost</span>' : '')) + '</div>';
+    board.appendChild(r);
+    if (prev && t.score !== prev.score){
+      const d = t.score - prev.score, p = document.createElement('div');
+      p.className = 'pop' + (d < 0 ? ' neg' : '');
+      p.textContent = (d > 0 ? ['POW!', 'ZAP!', 'BAM!', 'WHAM!'][i % 4] : 'OOF!') + '\n' + (d > 0 ? '+' : '') + fmt(d);
+      p.style.whiteSpace = 'pre';
+      r.appendChild(p); setTimeout(() => p.remove(), 1700);
+      r.classList.add('flash');
+    }
+    seen[t.id].score = t.score;
+  });
+  Object.keys(old).forEach(id => { if (!sorted.some(t => t.id === id)) old[id].remove(); });
+  board.querySelectorAll('.row').forEach(r => {
+    const b = before[r.dataset.id]; if (b == null) return;
+    const dy = b - r.getBoundingClientRect().top; if (!dy) return;
+    r.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+}
+
+async function poll(){
+  try {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'round=' + encodeURIComponent(round || 'current'), { cache: 'no-store' });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'bad reply');
+    if (shownRound && data.round !== shownRound){ seen = {}; $('board').innerHTML = ''; }
+    shownRound = String(data.round || '');
+    rows = data.rows.map(r => ({ ...r, id: String(r.id), score: +r.score || 0, timeLeft: +r.timeLeft || 0, hints: +r.hints || 0, violations: +r.violations || 0 }));
+    lastOk = Date.now(); setLive('ok', 'Live'); render();
+  } catch (e){
+    setLive('bad', 'Can’t reach the scoreboard, retrying');
+  }
+}
+
+/* demo: made-up teams that progress on their own */
+function startDemo(){
+  const names = ['The Waffle Crackers', 'Byte Lions', 'Cipher Squad', 'Null Pointers', 'Mane Frame', 'Firewall Five'];
+  rows = names.map((n, i) => ({ id: 'd' + i, team: n, score: 1000 * (i % 3), login: i % 3 > 0, mm: i % 3 > 1, b2: false, b3: false, b4: false, vault: false, hints: 0, violations: 0, timeLeft: 2400 - i * 20, done: false }));
+  setLive('demo', 'Demo mode');
+  render();
+  timer = setInterval(() => {
+    const open = rows.filter(t => !t.done); if (!open.length) return;
+    const t = open[Math.floor(Math.random() * open.length)];
+    t.timeLeft -= 60;
+    if (Math.random() < .18){ t.hints++; t.score -= 100; }
+    else {
+      const next = STEPS.find(s => !t[s[0]]);
+      if (next[0] === 'vault'){ t.vault = true; t.done = true; t.score += Math.max(0, t.timeLeft); }
+      else { t[next[0]] = true; t.score += 1000; }
+    }
+    render();
+  }, 2200);
+}
+
+function start(){
+  clearInterval(timer); rows = []; seen = {};
+  $('demoNote').hidden = mode !== 'demo';
+  $('round').textContent = mode === 'demo' ? 'DEMO' : (round || 'Current');
+  if (mode === 'demo'){ startDemo(); return; }
+  setLive('', 'Connecting…'); render(); poll();
+  timer = setInterval(poll, 4000);
+}
+function tickTimes(){
+  const now = Date.now();
+  rows.forEach(t => {
+    if (t.done || !seen[t.id]) return;
+    const el = $('board').querySelector('.row[data-id="' + CSS.escape(t.id) + '"] .time');
+    if (!el) return;
+    const est = t.timeLeft - (now - seen[t.id].at) / 1000;
+    el.textContent = mmss(est); el.classList.toggle('low', est < 300);
+  });
+}
+setInterval(() => {
+  if (mode === 'live' && lastOk) $('updated').textContent = 'Updated ' + Math.round((Date.now() - lastOk) / 1000) + 's ago';
+  else $('updated').textContent = '';
+  tickTimes();
+}, 1000);
+
+function openSettings(){ $('setUrl').value = url; $('setRound').value = round; try { $('dlg').showModal(); } catch(e){ $('dlg').setAttribute('open', ''); } }
+$('gear').onclick = openSettings;
+document.addEventListener('keydown', e => { if ((e.key === 's' || e.key === 'S') && !$('dlg').open && !e.target.closest('input')) openSettings(); });
+$('setForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const u = $('setUrl').value.trim(), r = $('setRound').value.trim().toUpperCase();
+  round = r; shownRound = ''; store.set('ld-round2', r);
+  if (u){ url = u; store.set('ld-url', u); mode = 'live'; } else mode = 'demo';
+  $('dlg').close(); start();
+});
+$('setDemo').onclick = () => { mode = 'demo'; $('dlg').close(); start(); };
+$('setCancel').onclick = () => $('dlg').close();
+start();
+}
+</script>
+</body>
+</html>

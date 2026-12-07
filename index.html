@@ -61,6 +61,12 @@ input.t:focus{outline:4px solid var(--sun);}
 .btn.ghost{background:#fff;color:#000;}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:5px 5px 0 #000;}
 
+/* team name generator */
+.namegen{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;}
+#teamName{flex:1 1 220px;min-width:0;display:flex;align-items:center;font:400 clamp(22px,3.4vw,28px)/1.15 var(--marker);color:var(--kelly);background:#fff;border:3px solid #000;padding:10px 14px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.08);}
+#teamName.spinning{color:#8a8370;}
+.namenote{margin:8px 0 0;font-size:14px;color:#5A5546;}
+
 /* ---------- HUD ---------- */
 .hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:900;display:flex;gap:10px;align-items:stretch;}
 .hud .chip{background:#fff;color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:5px 14px;display:flex;flex-direction:column;justify-content:center;min-width:96px;}
@@ -277,8 +283,9 @@ body.on-desk .wall::after{display:none;}
     <div class="stamp">Top<br>secret!</div>
     <h1>Operation Lion’s Den</h1>
     <p class="sub">South Fayette has hired your team to test the security of Mr. Reasey’s computer. Get into the VAULT before the clock runs out. Stay inside your Rules of Engagement.</p>
-    <label class="f" for="teamName">Your team’s hacker name</label>
-    <input class="t" id="teamName" maxlength="28" placeholder="The Waffle Crackers" required>
+    <label class="f" id="nameLbl">Your team’s hacker name</label>
+    <div class="namegen"><output id="teamName" aria-labelledby="nameLbl" aria-live="polite"></output><button type="button" class="btn ghost" id="spin">New name</button></div>
+    <p class="namenote">Click New name until your whole team likes it.</p>
     <div style="margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
       <button class="btn green" type="submit">Start the 40-minute clock</button>
     </div>
@@ -395,6 +402,8 @@ var CONFIG = {
   lockbox: '7 - 14 - 22',         // placeholder lockbox combination
   cipherShift: 7,                 // Caesar shift for WHEEL.txt (key shown as A = H)
   wheelSpot: 'the Crypto Bench',  // where the paper cipher wheels are in the room
+  leaderboardUrl: 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec', // Apps Script web app (ends in /exec); blank = no leaderboard
+  eventKey: 'ROAR-2026',          // must match SECRET in the Apps Script
   pts: { challenge: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1 }
 };
 /* ============================================================ */
@@ -403,7 +412,48 @@ var KEY = 'lionsden-v1';
 var S = load();
 function fresh(){ return { phase:'start', team:'', start:0, extraMs:0, events:[], mm:false, vault:{}, hints:{}, viol:{}, done:null }; }
 function load(){ try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.phase) return s; } catch(e){} return fresh(); }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} queueSync(); }
+
+/* ---------- live leaderboard (Apps Script) ---------- */
+var ROUND_KEY = 'lionsden-round', syncT = null, lastSent = 0, lastSendOk = null;
+function queueSync(){ if (!CONFIG.leaderboardUrl || !S.start) return; clearTimeout(syncT); syncT = setTimeout(sendSync, 700); }
+function sendSync(){
+  if (!CONFIG.leaderboardUrl || !S.start) return;
+  var hints = 0; for (var h in S.hints) hints += S.hints[h];
+  var payload = {
+    key: CONFIG.eventKey, round: S.round || getRound(), id: S.id, team: S.team, score: score(),
+    login: S.phase === 'desk' || S.phase === 'done', mm: !!S.mm, b2: !!S.vault[2], b3: !!S.vault[3], b4: !!S.vault[4],
+    vault: !!S.done, done: !!S.done, hints: hints,
+    violations: S.events.filter(function(e){ return /violation/i.test(e.t); }).length,
+    timeLeft: Math.round(msLeft() / 1000)
+  };
+  lastSent = Date.now();
+  try {
+    fetch(CONFIG.leaderboardUrl, { method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+      .then(function(){ lastSendOk = true; }, function(){ lastSendOk = false; });
+  } catch(e){ lastSendOk = false; }
+}
+setInterval(function(){ if (S.start && !S.done) sendSync(); }, 20000);
+
+/* ---------- game control from the teacher page ---------- */
+var serverRound = null;
+function getRound(){ if (serverRound) return serverRound; try { return localStorage.getItem(ROUND_KEY) || 'ROUND1'; } catch(e){ return 'ROUND1'; } }
+function pollState(){
+  if (!CONFIG.leaderboardUrl) return;
+  fetch(CONFIG.leaderboardUrl + '?action=state', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(st){
+    if (!st || !st.ok) return;
+    serverRound = String(st.round); try { localStorage.setItem(ROUND_KEY, serverRound); } catch(e){}
+    if (!S.start) return;
+    var wasReset = !!(S.id && st.resets && st.resets[S.id]);
+    if (wasReset || S.round !== serverRound) remoteReset(wasReset ? 'team' : 'game');
+  }).catch(function(){});
+}
+function remoteReset(kind){
+  try { localStorage.removeItem(KEY); sessionStorage.setItem('lionsden-note', kind); } catch(e){}
+  location.reload();
+}
+setInterval(pollState, 8000);
 function $(id){ return document.getElementById(id); }
 function el(tag, attrs, html){ var e = document.createElement(tag); if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]); if (html != null) e.innerHTML = html; return e; }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -454,9 +504,33 @@ function show(phase){
   renderHud(); tick();
 }
 
+/* random lion + cyber team names: no typing, so every name is school-appropriate */
+var NAME_CYBER = ['Firewall', 'Encrypted', 'Binary', 'Phish-Proof', 'Zero-Day', 'Kernel', 'Packet', 'Cipher', 'Two-Factor', 'Byte-Sized', 'Root Access', 'Patched', 'Proxy', 'Hashed', 'Bitwise', 'Quantum', 'Debug', 'Pixel', 'Router', 'Mainframe', 'Malware-Busting', 'Locked-Down', 'Cloud', 'Glitch-Proof', 'Encoded', 'Logic', 'Turbo', 'Secure'];
+var NAME_LION = ['Lions', 'Cubs', 'Pride', 'Roarers', 'Manes', 'Prowlers', 'Pouncers', 'Claws', 'Paws', 'Kings', 'Queens', 'Hunters', 'Whiskers'];
+var NAME_PUNS = ['The Mane Frame', 'Cub-ersecurity', 'The Pride Protocol', 'Roar Access', 'Paw-ssword Crackers', 'The Fur-walls', 'Mane-in-the-Middle', 'The Lion Kernels', 'The Cyber Cubs', 'Hacker Pride', 'The Den Defenders', 'The Claw-gorithms', 'Pounce Protocol', 'Byte Club Lions', 'The Roar-ters', 'Encrypted Roar'];
+var teamName = '';
+function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+function makeName(){
+  var n;
+  do { n = Math.random() < .3 ? pick(NAME_PUNS) : (Math.random() < .4 ? 'The ' : '') + pick(NAME_CYBER) + ' ' + pick(NAME_LION); } while (n === teamName || n.length > 28);
+  return n;
+}
+function spinName(){
+  var out = $('teamName'), btn = $('spin'), n = 0, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.disabled = true; out.classList.add('spinning');
+  (function step(){
+    if (reduce || n++ > 7){ teamName = makeName(); out.textContent = teamName; out.classList.remove('spinning'); btn.disabled = false; return; }
+    out.textContent = makeName(); setTimeout(step, 60);
+  })();
+}
+$('spin').addEventListener('click', spinName);
+teamName = makeName(); $('teamName').textContent = teamName;
+
 $('startForm').addEventListener('submit', function(e){
-  e.preventDefault(); var n = $('teamName').value.trim(); if (!n) return;
-  S.team = n; S.start = Date.now(); save(); show('lock');
+  e.preventDefault(); var n = teamName; if (!n || $('spin').disabled) return;
+  S.team = n; S.start = Date.now(); S.round = getRound();
+  S.id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  save(); show('lock');
 });
 
 $('lockForm').addEventListener('submit', function(e){
@@ -955,14 +1029,23 @@ document.addEventListener('keydown', function(e){
   if (e.ctrlKey && e.shiftKey && (e.key === 'G' || e.key === 'g')){ e.preventDefault(); gmPanel(); }
 });
 function gmPanel(){
+  var lb = !CONFIG.leaderboardUrl ? 'not set up (no URL in settings)' :
+    lastSendOk === null ? 'set up, nothing sent yet' : (lastSendOk ? 'last update sent ' : 'last send FAILED ') + new Date(lastSent).toLocaleTimeString();
   modal('<h3>Game master</h3><p>Team: <b>' + esc(S.team || '(not started)') + '</b>, score ' + fmt(score()) + '</p>' +
+    '<p>Leaderboard: ' + esc(lb) + '</p>' +
+    '<p><a href="teacher/" target="_blank" rel="noopener" style="color:inherit;font-weight:900">Open the teacher page</a></p>' +
+    (CONFIG.leaderboardUrl ? '<p>Game: <b>' + esc(getRound()) + '</b> (set from the teacher page)</p>' : '') +
     '<div class="row"><button class="btn" id="gmV">Ethical violation (' + fmt(CONFIG.pts.violation) + ')</button>' +
     '<button class="btn ghost" id="gmT">Add 5 minutes</button>' +
     '<button class="btn ghost" id="gmR" style="border-color:var(--coral)">Reset for next team</button>' +
     '<button class="btn green" data-close>Close</button></div>', '', function(m, close){
     $('gmV').onclick = function(){ award('Ethical violation (game master)', CONFIG.pts.violation); close(); };
     $('gmT').onclick = function(){ S.extraMs += 5 * 60000; warnedTimeUp = false; save(); tick(); close(); };
-    $('gmR').onclick = function(){ if (confirm('Erase this team’s progress and start over?')){ try { localStorage.removeItem(KEY); } catch(e){} location.reload(); } };
+    var armed = false;
+    $('gmR').onclick = function(){
+      if (!armed){ armed = true; $('gmR').textContent = 'Click again to erase this team'; setTimeout(function(){ armed = false; if ($('gmR')) $('gmR').textContent = 'Reset for next team'; }, 4000); return; }
+      try { localStorage.removeItem(KEY); } catch(e){} location.reload();
+    };
   });
 }
 
@@ -970,6 +1053,11 @@ function gmPanel(){
 show(S.phase === 'done' ? 'done' : S.phase);
 if (S.phase === 'done') $('granted').hidden = true;
 setInterval(tick, 500);
+pollState();
+(function(){
+  var note = null; try { note = sessionStorage.getItem('lionsden-note'); sessionStorage.removeItem('lionsden-note'); } catch(e){}
+  if (note) modal('<h3>' + (note === 'team' ? 'Mission reset!' : 'New game!') + '</h3><p>' + (note === 'team' ? 'The game master reset this computer.' : 'The game master started a new game.') + ' Pick a team name to begin.</p><div class="row"><button class="btn green" data-close>OK</button></div>');
+})();
 </script>
 </body>
 </html>
