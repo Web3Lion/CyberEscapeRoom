@@ -188,7 +188,13 @@ input.t:focus{outline:4px solid var(--sun);}
 .ico .tile{width:58px;height:58px;display:grid;place-items:center;border:3px solid #000;box-shadow:4px 4px 0 #000;position:relative;border-radius:10px;transition:transform .1s;}
 .ico:hover .tile,.ico:focus-visible .tile{transform:rotate(-6deg) scale(1.08);}
 .ico .tile svg{width:30px;height:30px;}
-.ico span{font-size:12px;font-weight:900;line-height:1.15;text-align:center;background:#fff;border:2px solid #000;padding:2px 6px;}
+.ico span{position:relative;z-index:2;font-size:12px;font-weight:900;line-height:1.15;text-align:center;background:#fff;border:2px solid #000;padding:2px 6px;}
+.ico.vaulti .tile{animation:vaultPulse 1.6s ease-in-out infinite;}
+.ico.vaulti span{background:var(--sun);}
+@keyframes vaultPulse{0%,100%{transform:scale(1);box-shadow:4px 4px 0 #000,0 0 0 3px #FFF6C7,0 0 18px 6px rgba(255,230,110,.8);}
+  50%{transform:scale(1.16);box-shadow:4px 4px 0 #000,0 0 0 6px #FFF6C7,0 0 44px 20px rgba(255,240,150,1);}}
+.ico.vaulti:hover .tile,.ico.vaulti:focus-visible .tile{animation-play-state:paused;transform:rotate(-6deg) scale(1.14);}
+@media (prefers-reduced-motion:reduce){.ico.vaulti .tile{animation:none;box-shadow:4px 4px 0 #000,0 0 0 6px rgba(255,210,63,.45),0 0 24px 8px rgba(255,236,140,.9);}}
 .ico .badge{position:absolute;top:-10px;right:-12px;background:var(--coral);color:#fff;font-size:11px;font-weight:900;border:2px solid #000;border-radius:999px;padding:1px 6px;}
 .taskbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:4px solid #000;display:flex;align-items:center;gap:12px;padding:0 14px;z-index:800;}
 .taskbar .brand{font-family:var(--marker);color:var(--kelly);font-size:22px;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;}
@@ -1091,7 +1097,7 @@ var ICONS = [
 function buildIcons(){
   var box = $('icons'); box.innerHTML = '';
   ICONS.forEach(function(ic){
-    var b = el('button', { 'class': 'ico', type: 'button' });
+    var b = el('button', { 'class': 'ico' + (ic.id === 'vault' && !S.vaultOpen ? ' vaulti' : ''), type: 'button' });
     var badge = ic.id === 'bin' ? '<span class="badge">2</span>' : '';
     b.innerHTML = '<div class="tile" style="background:' + ic.color + '">' + ic.svg + badge + '</div><span>' + ic.name + '</span>';
     b.addEventListener('click', ic.open);
@@ -1482,6 +1488,7 @@ document.querySelectorAll('[data-hint]').forEach(function(b){ b.addEventListener
 /* ---------- unlock sequence ---------- */
 var audio;
 function unlockSequence(){
+  var vi = document.querySelector('.ico.vaulti'); if (vi) vi.classList.remove('vaulti');
   if (!allBoxes() || S.vaultOpen) return;
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
   S.vaultOpen = true; save();
@@ -1974,6 +1981,11 @@ var CREDS = [
   { lv: 3, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
 ];
 function credEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function certCase(s){
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if (s !== s.toLowerCase() && s !== s.toUpperCase()) return s;   /* mixed case: keep (DeShawn, McKenzie) */
+  return s.toLowerCase().replace(/(^|[\s\-'’])(\p{L})/gu, function(m, a, b){ return a + b.toUpperCase(); });
+}
 function credMedal(lv, earned){
   var c = CREDS[lv];
   return '<div class="medal-wrap' + (earned ? '' : ' locked') + '"><div class="medal lv' + lv + '"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + c.skill + '</i></div>';
@@ -1987,7 +1999,7 @@ function certMedal(lv, earned){
   return '<div class="cmed' + (earned ? '' : ' off') + '"><div class="cmed-c"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + (earned ? c.skill : 'Not yet earned') + '</i></div>';
 }
 function certHTML(name, team, level, score, date){
-  var c = CREDS[level] || CREDS[0], lines = '', meds = '', blank = name === null, nm = blank ? '' : String(name || team || ''), isTeam = !blank && nm === String(team || '');
+  var c = CREDS[level] || CREDS[0], lines = '', meds = '', blank = name === null, nm = blank ? '' : certCase(name || team || ''), isTeam = !blank && nm === certCase(team || '');
   for (var i = 1; i <= level; i++) lines += '<li><b>Level ' + i + ' · ' + CREDS[i].title + ':</b> ' + CREDS[i].how + '</li>';
   if (!level) lines = '<li>' + CREDS[0].how + '</li>';
   for (var m = 1; m <= 3; m++) meds += certMedal(m, level >= m);
@@ -1999,7 +2011,7 @@ function certHTML(name, team, level, score, date){
       '<h1>Certificate of Achievement</h1>' +
       '<p class="cthis">' + (isTeam ? 'This certifies that the team' : 'This certifies that') + '</p>' +
       '<div class="cname' + (blank ? ' cwrite' : '') + (nm.length > 26 ? ' xlong' : nm.length > 17 ? ' long' : '') + '">' + credEsc(nm) + '</div>' +
-      '<p class="cthis">' + (isTeam ? '' : blank ? 'of team <span class="cblank"></span> ' : 'of team <b>' + credEsc(team) + '</b> ') + 'has earned</p>' +
+      '<p class="cthis">' + (isTeam ? '' : blank ? 'of team <span class="cblank"></span> ' : 'of team <b>' + credEsc(certCase(team)) + '</b> ') + 'has earned</p>' +
       '<div class="clevel"><span class="clv">Credential Level ' + level + '</span><span class="ctitle">' + c.title + '</span></div>' +
       '<div class="cmeds">' + meds + '</div>' +
       '<ul class="chow">' + lines + '</ul>' +
