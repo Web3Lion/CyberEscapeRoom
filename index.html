@@ -244,6 +244,23 @@ input.t:focus{outline:4px solid var(--sun);}
 .facts{flex:1;min-width:220px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:16px;}
 .facts dt{font-weight:900;} .facts dd{margin:0;}
 .article{padding:20px 26px 28px;max-width:62ch;line-height:1.6;}
+.party-hero{background:var(--dots),linear-gradient(135deg,#FF8FC7,#8A4DFF);color:#fff;padding:20px 24px;border-bottom:3px solid #000;}
+.party-hero{text-align:center;position:relative;overflow:hidden;}
+.party-hero h2{font-family:var(--marker);font-weight:400;font-size:22px;line-height:1.1;margin:0;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000;}
+.party-hero .celebrate{display:block;font-size:clamp(46px,8vw,72px);line-height:1;color:var(--sun);letter-spacing:.02em;margin:4px 0 2px;transform:rotate(-3deg);text-shadow:5px 5px 0 #000;animation:celebPulse 1.4s ease-in-out infinite;}
+.party-hero .conf{position:absolute;font-size:28px;}
+@keyframes celebPulse{50%{transform:rotate(-3deg) scale(1.07);}}
+@media (prefers-reduced-motion:reduce){.party-hero .celebrate{animation:none;}}
+mark.celeb{background:var(--sun);color:#000;font-weight:900;padding:0 4px;border:2px solid #000;text-decoration:none;}
+.party-hero p{margin:4px 0 0;font-weight:900;}
+.party{padding:16px 24px 24px;line-height:1.55;}
+.party ol{margin:0 0 16px;padding-left:22px;} .party li{margin:0 0 6px;}
+.planner{border:3px solid #000;background:#FFF6FB;box-shadow:5px 5px 0 #000;padding:14px 16px;max-width:430px;}
+.planner h3{margin:0 0 10px;font-size:18px;}
+.planner label{display:block;font-weight:900;margin:8px 0 4px;}
+.planner .fake{display:flex;gap:8px;flex-wrap:wrap;}
+.planner .fake span{display:inline-block;min-width:70px;padding:7px 10px;border:2px solid #000;background:#FFF9C4;font-weight:700;}
+.planner .auto{margin:8px 0 0;font-size:13px;color:var(--muted);}
 .article h2{font-size:26px;line-height:1.2;margin:0 0 6px;}
 .article .by{color:var(--muted);font-size:13px;margin:0 0 14px;}
 
@@ -1206,6 +1223,7 @@ var HISTORY = [
     ['3:38 PM', 'v', '5 Reasons Your Pet’s Name Is a TERRIBLE Password', 'article', 'time on page: 4 seconds'],
     ['3:36 PM', 's', 'should I put Waffles’ birthday in my vault password'],
     ['3:31 PM', 'v', 'Happy Tails Doggy Daycare – Waffles’ profile', 'daycare'],
+    ['3:27 PM', 's', 'how to CELEBRATE your dog’s birthday!!', 'party'],
     ['2:15 PM', 's', 'goldendoodle haircut styles'],
     ['12:02 PM', 's', 'best waffle recipe'] ] },
   { day: 'Yesterday', items: [
@@ -1230,7 +1248,8 @@ function brGo(page){
     HISTORY.forEach(function(d){
       h += '<div class="day">' + d.day + '</div><ul class="hist" style="padding:0">';
       d.items.forEach(function(it){
-        var txt = it[3] ? '<a data-go="' + it[3] + '" tabindex="0" role="link">' + esc(it[2]) + '</a>' : esc(it[2]);
+        var lbl = esc(it[2]).replace('CELEBRATE', '<mark class="celeb">🎉 CELEBRATE</mark>');
+        var txt = it[3] ? '<a data-go="' + it[3] + '" tabindex="0" role="link">' + lbl + '</a>' : lbl;
         h += '<li><span class="tm">' + it[0] + '</span><span class="kind ' + it[1] + '">' + (it[1] === 's' ? 'Searched' : 'Visited') + '</span><span>' + txt + '</span>' + (it[4] ? '<span class="meta">' + it[4] + '</span>' : '') + '</li>';
       });
       h += '</ul>';
@@ -1247,6 +1266,14 @@ function brGo(page){
       '<dt>Breed</dt><dd>Goldendoodle</dd><dt>Owner</dt><dd>Leo Lion</dd><dt>Birthday</dt><dd>March 14</dd>' +
       '<dt>Weight</dt><dd>52 lbs</dd><dt>Favorite treat</dt><dd>Waffles (of course)</dd><dt>Favorite toy</dt><dd>Squeaky lion</dd>' +
       '<dt>Fun fact</dt><dd>Steals socks, then brings them back for a treat.</dd></dl></div></div>';
+  } else if (page === 'party'){
+    a.textContent = 'pawtypartyplanner.example/dog-birthday';
+    p.innerHTML = '<div class="site"><div class="party-hero"><span class="conf" style="left:14px;top:10px">🎉</span><span class="conf" style="right:16px;top:12px">🎂</span><span class="conf" style="left:8%;bottom:8px">🎈</span><span class="conf" style="right:9%;bottom:10px">🦴</span><h2>How to <span class="celebrate">CELEBRATE!</span> Your Dog’s Birthday</h2><p>Paw-ty Planner · 5 ways to celebrate</p></div><div class="party">' +
+      '<ol><li><b>Bake a pup-safe cake.</b> Peanut butter and banana, no chocolate!</li><li><b>Invite their best dog friends</b> for a playdate.</li>' +
+      '<li><b>Wrap a new toy</b> and let them tear the paper.</li><li><b>Take a walk somewhere new.</b></li><li><b>Snap a party photo</b>, but think before you post it.</li></ol>' +
+      '<div class="planner"><h3>🎉 Let’s CELEBRATE! Plan your paw-ty</h3><label>Dog’s name</label><div class="fake"><span>Waffles</span></div>' +
+      '<label>What is your dog’s birthday?</label><div class="fake"><span>March</span><span>14</span></div>' +
+      '<p class="auto">✏️ Filled in from your last visit.</p></div></div></div>';
   } else if (page === 'article'){
     a.textContent = 'pawsecurity.example/blog/pet-passwords';
     p.innerHTML = '<div class="article"><h2>5 Reasons Your Pet’s Name Is a TERRIBLE Password</h2><p class="by">PawSecurity Blog</p>' +
@@ -1264,7 +1291,7 @@ function brGo(page){
 var VBOX = [
   { n: 1, icon: SVG.mm2, color: 'var(--grape)', hint: '<b>Box 1:</b> the reward for cracking Mastermind' },
   { n: 2, icon: SVG.trash2, color: 'var(--sun)', hint: '<b>Box 2:</b> something Leo threw away' },
-  { n: 3, icon: SVG.web2, color: 'var(--sky)', hint: '<b>Box 3:</b> 4 digits, a day Leo always celebrates' },
+  { n: 3, icon: SVG.web2, color: 'var(--sky)', hint: '<b>Box 3:</b> 4 digits, a day Leo always <b>CELEBRATES</b> 🎉' },
   { n: 4, icon: SVG.wheel, color: 'var(--coral)', hint: '<b>Box 4:</b> a secret message, decoded' }
 ];
 function openVault(){
@@ -1417,7 +1444,7 @@ var HINTS = {
     big: 'Tape the strips back together. The edges and the lines of text line up. The fragment is across the middle.' },
   b3: { name: 'VAULT box 3 (browser)', solved: function(){ return S.vault[3]; },
     small: 'Check the browser history. What did Leo decide to put in his vault password?',
-    big: 'Open Waffles’ daycare profile. Box 3 wants her birthday as four digits: month then day.' },
+    big: 'Open Waffles’ daycare profile, or Leo’s dog-birthday search. Box 3 wants her birthday as four digits: month then day.' },
   b4: { name: 'VAULT box 4 (cipher)', solved: function(){ return S.vault[4]; },
     small: 'Open WHEEL.txt. The KEY tells you how far every letter was moved.',
     big: 'Open CipherLab, press + until it shows A = H, type in the message, and press Decode. (A paper wheel set the same way works too.)' },
