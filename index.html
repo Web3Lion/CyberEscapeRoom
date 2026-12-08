@@ -135,6 +135,7 @@ input.t:focus{outline:4px solid var(--sun);}
 .lrow{display:grid;grid-template-columns:132px 1fr auto;gap:12px;align-items:center;background:#1B1B1B;border:2px solid #444;padding:8px 12px;}
 .lchip{font:900 12px/1.2 Lato,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border:2px solid #000;text-align:center;}
 .lchip b{display:block;font-size:15px;text-transform:none;letter-spacing:0;}
+.lrow.l0 .lchip{background:#C9F0D6;color:#000;}
 .lrow.l1 .lchip{background:#B5B7B7;color:#000;}
 .lrow.l2 .lchip{background:#fff;color:#000;}
 .lrow.l3 .lchip{background:var(--kelly);color:#fff;}
@@ -257,7 +258,7 @@ input.t:focus{outline:4px solid var(--sun);}
 .party-hero .conf{position:absolute;font-size:28px;}
 @keyframes celebPulse{50%{transform:rotate(-3deg) scale(1.07);}}
 @media (prefers-reduced-motion:reduce){.party-hero .celebrate{animation:none;}}
-mark.celeb{background:var(--sun);color:#000;font-weight:900;padding:0 4px;border:2px solid #000;text-decoration:none;}
+
 .party-hero p{margin:4px 0 0;font-weight:900;}
 .party{padding:16px 24px 24px;line-height:1.55;}
 .party ol{margin:0 0 16px;padding-left:22px;} .party li{margin:0 0 6px;}
@@ -394,6 +395,20 @@ body.on-desk .wall::after{display:none;}
 .quick .btn{min-height:40px;padding:6px 12px;font:700 14px var(--mono);}
 .nterm{height:min(42vh,340px);}
 .nterm .prompt{color:#5BE38D;white-space:pre;}
+.targets{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;}
+.tgt{display:flex;align-items:center;gap:12px;flex:1 1 260px;background:#0D1F14;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 14px;}
+.tgt .ti{font-size:26px;line-height:1;}
+.tgt small{display:block;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.75;}
+.tgt b{display:block;font-size:15px;line-height:1.3;}
+.tgt.alert{background:#8E1F1C;} .tgt.found{background:var(--kelly);}
+.tgt.found b::before{content:"✓ ";}
+.where.badw{background:#FFD9D6;}
+.where .copbtn{background:#1E4FD8;color:#fff;font-size:18px;}
+.bsvg .cop .lt1{fill:#FF3B30;animation:copA .45s steps(1) infinite;}
+.bsvg .cop .lt2{fill:#2F7BFF;animation:copB .45s steps(1) infinite;}
+.bsvg .cop .glow{fill:rgba(47,123,255,.25);animation:copG .45s steps(1) infinite;}
+@keyframes copA{50%{fill:#2F7BFF;}} @keyframes copB{50%{fill:#FF3B30;}} @keyframes copG{50%{fill:rgba(255,59,48,.28);}}
+.bsvg .copl{font:900 9px/1 Lato,system-ui,sans-serif;fill:#000;text-anchor:middle;}
 .where{margin-top:16px;background:var(--sun);color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;}
 .where .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
 .where .nomsg{color:#B8302D;margin:8px 0 0;}
@@ -443,9 +458,10 @@ body.on-desk .wall::after{display:none;}
 .medal::before{content:"";position:absolute;inset:6px;border-radius:50%;border:3px dashed rgba(0,0,0,.35);}
 .medal span{font:700 30px/1 'JetBrains Mono',Consolas,monospace;color:#000;}
 .medal.lv0{background:#E9E4D4;}
-.medal.lv1{background:radial-gradient(circle at 35% 30%,#F0B27A,#B8732E);}
-.medal.lv2{background:radial-gradient(circle at 35% 30%,#FFFFFF,#AAB4BC);}
-.medal.lv3{background:radial-gradient(circle at 35% 30%,#FFF2A8,#E8B400);}
+.medal.lv1{background:radial-gradient(circle at 35% 30%,#E4FAEC,#6FCB93);}
+.medal.lv2{background:radial-gradient(circle at 35% 30%,#F0B27A,#B8732E);}
+.medal.lv3{background:radial-gradient(circle at 35% 30%,#FFFFFF,#AAB4BC);}
+.medal.lv4{background:radial-gradient(circle at 35% 30%,#FFF2A8,#E8B400);}
 .medal-wrap.locked .medal{background:#3A3A3A;box-shadow:none;}
 .medal-wrap.locked .medal span{color:#777;}
 .medal-wrap.locked b,.medal-wrap.locked i{opacity:.45;}
@@ -474,9 +490,10 @@ body.on-desk .wall::after{display:none;}
   .cert:last-child{page-break-after:auto;break-after:auto;}
   .cframe{position:relative;height:100%;box-sizing:border-box;border:0.16in solid #009A44;outline:3px solid #000;outline-offset:-0.24in;padding:0.38in 0.42in 0.3in 0.5in;display:grid;grid-template-columns:1fr 3.05in;grid-template-rows:1fr auto;column-gap:0.1in;overflow:hidden;background:#fff;}
   .cert.clv0 .cframe{border-color:#E0E2E2;}
-  .cert.clv1 .cframe{border-color:#7C7C7D;}
-  .cert.clv2 .cframe{border-color:#000;outline-color:#7C7C7D;}
-  .cert.clv3 .cframe{border-color:#009A44;}
+  .cert.clv1 .cframe{border-color:#E0E2E2;}
+  .cert.clv2 .cframe{border-color:#7C7C7D;}
+  .cert.clv3 .cframe{border-color:#000;outline-color:#7C7C7D;}
+  .cert.clv4 .cframe{border-color:#009A44;}
   .cdots{position:absolute;width:2.6in;height:2.6in;background-image:radial-gradient(#E0E2E2 32%,transparent 34%);background-size:0.15in 0.15in;z-index:0;}
   .cdots.tl{top:0.12in;left:0.12in;-webkit-mask-image:linear-gradient(135deg,#000 30%,transparent 70%);mask-image:linear-gradient(135deg,#000 30%,transparent 70%);}
   .cdots.br{bottom:0.12in;right:0.12in;-webkit-mask-image:linear-gradient(315deg,#000 30%,transparent 70%);mask-image:linear-gradient(315deg,#000 30%,transparent 70%);}
@@ -498,8 +515,8 @@ body.on-desk .wall::after{display:none;}
   .clevel{display:inline-flex;align-items:stretch;margin:7pt 0 8pt;border:3px solid #000;box-shadow:5px 5px 0 #000;}
   .clv{background:#000;color:#fff;font:900 11pt Lato,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:5pt 9pt;display:flex;align-items:center;}
   .ctitle{background:#009A44;color:#fff;font:700 20pt/1 Neuton,'Times New Roman',serif;padding:5pt 13pt 4pt;}
-  .cmeds{display:flex;gap:22pt;justify-content:center;margin:4pt 0 6pt;}
-  .cmed{display:flex;flex-direction:column;align-items:center;width:1.2in;}
+  .cmeds{display:flex;gap:14pt;justify-content:center;margin:4pt 0 6pt;}
+  .cmed{display:flex;flex-direction:column;align-items:center;width:1.28in;}
   .cmed-c{width:0.74in;height:0.74in;border-radius:50%;background:#009A44;border:3px solid #000;box-shadow:3px 3px 0 #000;display:grid;place-items:center;position:relative;}
   .cmed-c::before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed #fff;}
   .cmed-c span{font:700 25pt/1 Neuton,'Times New Roman',serif;color:#fff;}
@@ -597,6 +614,21 @@ body.on-desk .wall::after{display:none;}
 #granted .welcome span{font-family:var(--marker);font-weight:400;color:var(--kelly);}
 .flash{animation:flash .7s ease-out;}
 @keyframes flash{0%{filter:brightness(3);}100%{filter:none;}}
+.statcard{width:min(980px,100%);margin:0 0 26px;transform:rotate(-.5deg);}
+.statcard h2{margin:0 0 4px;font-family:var(--marker);font-weight:400;font-size:30px;}
+.statcard .sub{margin:0 0 14px;font-weight:700;opacity:.8;}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px;}
+.stat{border:3px solid #000;background:#FFFDF4;color:#111;padding:10px 12px 12px;box-shadow:4px 4px 0 #000;animation:statIn .45s both;}
+.stat .si{font-size:24px;line-height:1;}
+.stat b{display:block;font:700 24px/1.15 var(--mono);margin:6px 0 2px;overflow-wrap:anywhere;}
+.stat span{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#55513F;}
+.stat i{display:block;font-style:normal;font-size:13px;color:#55513F;margin-top:2px;}
+.stat.hero{grid-column:span 2;background:var(--sun);}
+.stat.hero b{font-size:40px;color:#000;}
+.stat.good{background:#D7F5E1;} .stat.bad{background:#FFE1DF;}
+@keyframes statIn{from{opacity:0;transform:translateY(14px) scale(.96);}}
+@media (max-width:420px){.stat.hero{grid-column:auto;}}
+@media (prefers-reduced-motion:reduce){.stat{animation:none;}}
 .result{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;width:min(980px,100%);}
 .card{background:var(--surface);color:var(--text);border:4px solid #000;padding:18px 20px;box-shadow:9px 9px 0 #000;text-align:left;}
 .scorecard{flex:1 1 300px;max-width:400px;transform:rotate(-1deg);}
@@ -639,7 +671,7 @@ body.on-desk .wall::after{display:none;}
     <div class="caption">Meanwhile, at South Fayette High…</div>
     <div class="stamp">Network<br>emergency!</div>
     <h1>Operation Lion’s Den</h1>
-    <p class="sub">It’s lunchtime, and something is attacking the school network! Chromebooks are freezing, the gym scoreboard is flashing gibberish, and every cafeteria screen says <b>MYSTERY MEAT</b>. Only tech director <b>Leo Lion</b> has the admin keys to stop it, but he’s on his lunch break with his phone on silent. Get into his computer remotely, open his VAULT, stop the attacks and find Leo before the clock runs out.</p>
+    <p class="sub">It’s lunchtime, and something is attacking the school network! Chromebooks are freezing, the gym scoreboard is flashing gibberish, and every cafeteria screen says <b>MYSTERY MEAT</b>. Only tech director <b>Leo Lion</b> has the admin keys to stop it, but he’s on his lunch break with his phone on silent. Get into his computer remotely, open his VAULT, stop the attacks, track down the intruder for campus police and find Leo before the clock runs out.</p>
     <label class="f" id="nameLbl">Your team’s hacker name</label>
     <div class="namegen"><output id="teamName" aria-labelledby="nameLbl" aria-live="polite"></output><button type="button" class="btn ghost" id="spin">New name</button></div>
     <p class="namenote">Click New name until your whole team likes it.</p>
@@ -676,9 +708,10 @@ body.on-desk .wall::after{display:none;}
     <div class="roe-goal">
       <h2><small>Your mission</small>Get into Leo’s system, stop the attacks and find Leo!</h2>
       <div class="ladder">
-        <div class="lrow l1"><div class="lchip">Level 1<b>Cyber Cub</b></div><div class="ltxt"><b>Get in:</b> find the password hidden in Leo’s photo and log in to his computer remotely.</div><div class="lpts">+1,000</div></div>
-        <div class="lrow l2"><div class="lchip">Level 2<b>Vault Lion</b></div><div class="ltxt"><b>Crack the vault:</b> beat Mastermind, find the 3 other clues, then open Leo’s VAULT (+1,000 each step).</div><div class="lpts">+5,000</div></div>
-        <div class="lrow l3"><div class="lchip">Level 3<b>Pride Leader</b></div><div class="ltxt"><b>Stop the attacks:</b> flag the intruder, build the firewall and catch the bad packets (+500 each), then trace Leo’s laptop to find him (+1,000).</div><div class="lpts">+2,500</div></div>
+        <div class="lrow l0"><div class="lchip">Level 1<b>Script Kitten</b></div><div class="ltxt"><b>Sign on:</b> pass the rules quiz below and sign this agreement.</div><div class="lpts">+100</div></div>
+        <div class="lrow l1"><div class="lchip">Level 2<b>Cyber Cub</b></div><div class="ltxt"><b>Get in:</b> find the password hidden in Leo’s photo and log in to his computer remotely.</div><div class="lpts">+1,000</div></div>
+        <div class="lrow l2"><div class="lchip">Level 3<b>Vault Lion</b></div><div class="ltxt"><b>Crack the vault:</b> beat Mastermind, find the 3 other clues, then open Leo’s VAULT (+1,000 each step).</div><div class="lpts">+5,000</div></div>
+        <div class="lrow l3"><div class="lchip">Level 4<b>Pride Leader</b></div><div class="ltxt"><b>Stop the attacks:</b> locate the intruder, build the firewall, catch the bad packets and send campus police after the intruder (+500 each), then trace Leo’s laptop to find him (+1,000).</div><div class="lpts">+3,000</div></div>
       </div>
       <p>The rules quiz below is worth up to <b>+900</b>. Find Leo with time left and earn <b>+1 point for every second</b> still on the 40-minute clock. Hints, wrong passwords and rule breaks cost points.</p>
     </div>
@@ -688,7 +721,7 @@ body.on-desk .wall::after{display:none;}
       <label class="roe-check"><input type="checkbox" id="roeOk"> Our whole team read this and agrees.</label>
     </div>
     <div class="roe-btns">
-      <button class="btn green" type="submit" id="roeGo" disabled>We agree: start the 40-minute clock</button>
+      <button class="btn green" type="submit" id="roeGo" disabled>We agree (+100): start the 40-minute clock</button>
       <button class="btn ghost" type="button" id="roeBack">Back</button>
       <span class="roe-lock" id="roeLock">Answer all 3 quiz questions correctly and check the box to start.</span>
     </div>
@@ -818,7 +851,7 @@ var CONFIG = {
   leaderboardUrl: 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec', // Apps Script web app (ends in /exec); blank = no leaderboard
   eventKey: 'ROAR-2026',          // must match SECRET in the Apps Script
   musicDefault: true,             // music starts on the first click; false = off until someone presses the Music button
-  pts: { challenge: 1000, vault: 1000, netBonus: 500, found: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1, quiz: 300, quizMiss: -10, badPassword: -10 }
+  pts: { challenge: 1000, vault: 1000, netBonus: 500, found: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1, pledge: 100, quiz: 300, quizMiss: -10, badPassword: -10 }
 };
 /* ============================================================ */
 
@@ -910,15 +943,16 @@ function tick(){
 }
 function credLevel(){
   var n = S.net || {};
-  if (S.done && n.intruder && n.fw && n.pk) return 3;
-  if (S.vaultOpen) return 2;
-  if (S.phase === 'desk' || S.phase === 'net' || S.phase === 'done') return 1;
+  if (S.done && n.intruder && n.fw && n.pk) return 4;
+  if (S.vaultOpen) return 3;
+  if (S.phase === 'desk' || S.phase === 'net' || S.phase === 'done') return 2;
+  if (S.roe) return 1;
   return 0;
 }
 function renderHud(){
   $('hudTeam').textContent = S.team; $('hudScore').textContent = fmt(score());
   var lv = credLevel(); $('hudCred').textContent = 'L' + lv + ' · ' + CREDS[lv].title;
-  if (S.start && lv > (S.cred || 0)){ S.cred = lv; save(); if (lv === 1) credToast(1); }
+  if (S.start && lv > (S.cred || 0)){ S.cred = lv; save(); if (lv === 1 || lv === 2) credToast(lv); }
 }
 function credToast(lv){
   var t = el('div', { 'class': 'credtoast', role: 'status' }, '<div class="caption">Credential unlocked!</div>' + credMedal(lv, true) + '<p>Level ' + lv + ': ' + CREDS[lv].how + '</p>');
@@ -972,7 +1006,7 @@ $('startForm').addEventListener('submit', function(e){
 /* rules quiz: +300 per question answered correctly, -10 per wrong try (points land when the clock starts) */
 var QUIZ = [
   { q: 'Which of these are OK to open on Leo’s computer?', note: 'Check ALL that are OK.', multi: true,
-    opts: ['Mastermind.py', 'Gradebook', 'WHEEL.txt', 'Personal Email', 'The VAULT', 'Lions Basketball'], ok: [0, 2, 4] },
+    opts: ['Mastermind.py', 'Gradebook', 'WHEEL.txt', 'Personal Email', 'The VAULT', 'Lions Basketball'], ok: [0, 2, 4, 5] },
   { q: 'You notice another team’s screen shows an answer you need. What’s the right move?',
     opts: ['Copy it quickly before they notice', 'Ask them to tell you the rest', 'Look away and solve it as a team, or ask a helper for a hint', 'Search the internet for the answer instead'], ok: [2] },
   { q: 'What makes a hacker an ETHICAL hacker?',
@@ -1024,8 +1058,9 @@ $('roeForm').addEventListener('submit', function(e){
   S.id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   save(); show('lock');
   var miss = 0; QUIZ.forEach(function(q, i){ miss += S.quiz[i].miss || 0; });
-  award('Rules quiz: 3 of 3 correct', QUIZ.length * CONFIG.pts.quiz);
-  if (miss) setTimeout(function(){ award('Rules quiz: ' + miss + ' wrong ' + (miss === 1 ? 'try' : 'tries'), miss * CONFIG.pts.quizMiss); }, 900);
+  award('Signed the Rules of Engagement', CONFIG.pts.pledge);
+  setTimeout(function(){ award('Rules quiz: 3 of 3 correct', QUIZ.length * CONFIG.pts.quiz); }, 700);
+  if (miss) setTimeout(function(){ award('Rules quiz: ' + miss + ' wrong ' + (miss === 1 ? 'try' : 'tries'), miss * CONFIG.pts.quizMiss); }, 1400);
 });
 
 /* "Forgot password?": Leo's own password hint (free, two levels) */
@@ -1229,7 +1264,7 @@ var HISTORY = [
     ['3:38 PM', 'v', '5 Reasons Your Pet’s Name Is a TERRIBLE Password', 'article', 'time on page: 4 seconds'],
     ['3:36 PM', 's', 'should I put Waffles’ birthday in my vault password'],
     ['3:31 PM', 'v', 'Happy Tails Doggy Daycare – Waffles’ profile', 'daycare'],
-    ['3:27 PM', 's', 'how to CELEBRATE your dog’s birthday!!', 'party'],
+    ['3:27 PM', 's', 'how to celebrate your dog’s birthday!!', 'party'],
     ['2:15 PM', 's', 'goldendoodle haircut styles'],
     ['12:02 PM', 's', 'best waffle recipe'] ] },
   { day: 'Yesterday', items: [
@@ -1254,7 +1289,7 @@ function brGo(page){
     HISTORY.forEach(function(d){
       h += '<div class="day">' + d.day + '</div><ul class="hist" style="padding:0">';
       d.items.forEach(function(it){
-        var lbl = esc(it[2]).replace('CELEBRATE', '<mark class="celeb">🎉 CELEBRATE</mark>');
+        var lbl = esc(it[2]);
         var txt = it[3] ? '<a data-go="' + it[3] + '" tabindex="0" role="link">' + lbl + '</a>' : lbl;
         h += '<li><span class="tm">' + it[0] + '</span><span class="kind ' + it[1] + '">' + (it[1] === 's' ? 'Searched' : 'Visited') + '</span><span>' + txt + '</span>' + (it[4] ? '<span class="meta">' + it[4] + '</span>' : '') + '</li>';
       });
@@ -1516,7 +1551,7 @@ function vaultOpened(){
   var G = $('granted'); G.hidden = false;
   G.innerHTML = '<div class="boom"><span class="kaboom">KA-BOOM!</span><h1>ACCESS<br>GRANTED!</h1></div>' +
     '<div class="welcome">Vault cracked, <span>' + esc(S.team) + '</span>!</div>' +
-    '<div class="card credcard"><div class="caption">Credential unlocked!</div>' + credMedal(2, true) + '<p>Level 2: ' + CREDS[2].how + '</p></div>' +
+    '<div class="card credcard"><div class="caption">Credential unlocked!</div>' + credMedal(3, true) + '<p>Level 3: ' + CREDS[3].how + '</p></div>' +
     '<div class="card story"><p>Inside the vault: Leo’s <b>network admin keys</b>. With them you can see the whole school network… and his laptop is online somewhere on it.</p><p>But watch out. Someone else is poking around in there too.</p>' +
     '<button class="btn green" id="toNet" type="button">Enter the network console</button></div>';
   $('toNet').addEventListener('click', function(){ G.hidden = true; show('net'); });
@@ -1528,8 +1563,12 @@ function tryFinish(){
   if (!n.intruder) miss.push('flag the intruder (Scan)');
   if (!n.fw) miss.push('secure the firewall');
   if (!n.pk) miss.push('catch 5 bad packets');
-  if (!miss.length){ finishGame(); return; }
-  modal('<h3>Stop at Level 2?</h3><p>You found Leo! But to earn <b>Credential Level 3: Pride Leader</b> you still need to ' + miss.join(', ') + ' (+' + CONFIG.pts.netBonus + ' each).</p><p>Reporting Leo found stops the clock and locks the console.</p>' +
+  var copLeft = !n.caught;
+  if (!miss.length && !copLeft){ finishGame(); return; }
+  modal('<h3>' + (miss.length ? 'Stop at Level 3?' : 'Leave the intruder loose?') + '</h3>' +
+    (miss.length ? '<p>You found Leo! But to earn <b>Credential Level 4: Pride Leader</b> you still need to ' + miss.join(', ') + ' (+' + CONFIG.pts.netBonus + ' each).</p>' : '<p>You found Leo! But the intruder is still out there.</p>') +
+    (copLeft ? '<p>Bonus still open: trace the intruder in Ping &amp; Trace and alert campus police (+' + CONFIG.pts.netBonus + ').</p>' : '') +
+    '<p>Reporting Leo found stops the clock and locks the console.</p>' +
     '<div class="row"><button class="btn green" data-close>Finish the missions first</button><button class="btn ghost" id="finishNow">Report Leo found now</button></div>', '', function(m, close){
     $('finishNow').onclick = function(){ close(); finishGame(); };
   });
@@ -1545,13 +1584,35 @@ function finishGame(){
   fanfare(); if (typeof Music !== 'undefined' && Music.on) Music.sting();
   showFound(true);
 }
+function teamStats(used){
+  var n = S.net || {}, ev = S.events || [], hints = 0, qMiss = 0, h;
+  for (h in S.hints) hints += S.hints[h];
+  if (S.quiz) for (h in S.quiz) qMiss += S.quiz[h].miss || 0;
+  var count = function(re){ return ev.filter(function(e){ return re.test(e.t); }).length; };
+  var pw = count(/^Wrong password/), viol = count(/violation/i), def = ['intruder', 'fw', 'pk'].filter(function(k){ return n[k]; }).length;
+  var tiles = [
+    ['hero', '🏆', fmt(score()), 'Final score', ''],
+    ['', '⏱️', mmss(used), 'Time to finish', mmss(Math.max(0, msLeft())) + ' left on the clock'],
+    [credLevel() === 4 ? 'good' : '', '🎖️', 'Level ' + credLevel(), 'Credential', CREDS[credLevel()].title],
+    ['good', '🦁', 'Found', 'Leo Lion', 'In the ' + esc(CONFIG.leoRoom)],
+    [n.caught ? 'good' : 'bad', '🚔', n.caught ? 'Caught' : 'Got away', 'The intruder', n.caught ? 'Campus police, parking lot' : 'Police never called'],
+    [def === 3 ? 'good' : '', '🛡️', def + ' / 3', 'Attacks stopped', 'Scan, firewall, packets'],
+    [qMiss ? '' : 'good', '📝', '3 / 3', 'Rules quiz', qMiss ? qMiss + ' wrong ' + (qMiss === 1 ? 'try' : 'tries') : 'Perfect on the first try'],
+    [hints ? '' : 'good', '💡', String(hints), 'Hints used', hints ? 'Points spent on help' : 'No help needed!'],
+    [pw ? '' : 'good', '🔑', String(pw), 'Wrong passwords', pw ? fmt(pw * CONFIG.pts.badPassword) + ' points' : 'Nailed it'],
+    [viol ? 'bad' : 'good', '⛔', String(viol), 'Rule breaks', viol ? 'Out-of-scope files opened' : 'Stayed in scope']
+  ];
+  return '<section class="card statcard"><h2>Team stats</h2><p class="sub">' + esc(S.team) + ' · Operation Lion’s Den</p><div class="stats">' +
+    tiles.map(function(x, i){ return '<div class="stat ' + x[0] + '" style="animation-delay:' + (0.15 + i * 0.08).toFixed(2) + 's"><div class="si">' + x[1] + '</div><b>' + x[2] + '</b><span>' + x[3] + '</span>' + (x[4] ? '<i>' + x[4] + '</i>' : '') + '</div>'; }).join('') +
+    '</div></section>';
+}
 function showFound(celebrate){
   var G = $('granted'); G.hidden = false;
   var used = CONFIG.minutes * 60000 + S.extraMs - msLeft();
   var rows = S.events.map(function(e){ return '<tr><td>' + esc(e.t) + '</td><td class="' + (e.p < 0 ? 'neg' : '') + '">' + (e.p > 0 ? '+' : '') + fmt(e.p) + '</td></tr>'; }).join('');
-  G.innerHTML = '<div class="boom"><span class="kaboom">GOTCHA!</span><h1>LEO<br>FOUND!</h1></div><div class="welcome">He was eating lunch in the ' + esc(CONFIG.leoRoom) + ' with his phone on silent. Now he can lock the intruder out for good. Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
+  G.innerHTML = '<div class="boom"><span class="kaboom">' + (S.net && S.net.caught ? 'LEO FOUND + INTRUDER CAUGHT!' : 'LEO FOUND!') + '</span><h1>MISSION<br>COMPLETE!</h1></div><div class="welcome">He was eating lunch in the ' + esc(CONFIG.leoRoom) + ' with his phone on silent. ' + (S.net && S.net.caught ? 'Campus police have the intruder, and Leo can lock the network down for good.' : 'Now he can lock the intruder out for good.') + ' Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' + teamStats(used) +
     '<div class="card credcard wide"><div class="caption">Credential Level ' + credLevel() + ': ' + CREDS[credLevel()].title + '</div>' + credRow(credLevel()) +
-    (credLevel() < 3 ? '<p>Level 3 needs all four network missions. So close!</p>' : '<p>All three credentials earned. That’s a Pride Leader!</p>') +
+    (credLevel() < 4 ? '<p>Level 4 needs every defense mission plus finding Leo. So close!</p>' : '<p>All four credentials earned. That’s a Pride Leader!</p>') +
     '<button class="btn green" id="printCerts" type="button">Print certificates</button></div>' +
     '<div class="result"><div class="card scorecard"><div class="big">' + fmt(score()) + '</div><div class="tm">points, Leo found in ' + mmss(used) + '</div><table>' + rows + '</table></div>' +
     '<div class="card loot"><h2>Mission files</h2><div id="lootFiles"></div></div></div>' +
@@ -1605,7 +1666,7 @@ var NET_TOOLS = [
   { id: 'scan', n: '1', name: 'Scan the network', tag: 'Start here', done: function(){ return S.net.scanned && S.net.intruder; } },
   { id: 'fw', n: '2', name: 'Firewall switchboard', tag: 'Bonus +' + CONFIG.pts.netBonus, done: function(){ return S.net.fw; } },
   { id: 'pk', n: '3', name: 'Spot the bad packet', tag: 'Bonus +' + CONFIG.pts.netBonus, done: function(){ return S.net.pk; } },
-  { id: 'trace', n: '4', name: 'Ping & Trace', tag: 'Find Leo', done: function(){ return !!S.done; } }
+  { id: 'trace', n: '4', name: 'Ping & Trace', tag: 'Locate Leo + intruder', done: function(){ return !!S.done; } }
 ];
 var netTool = 'scan', netTimers = [], netSel = null;
 function netClear(){ netTimers.forEach(function(t){ clearInterval(t); clearTimeout(t); }); netTimers = []; }
@@ -1616,11 +1677,23 @@ function buildNet(){
   var N = $('net');
   N.innerHTML = '<div class="netwrap">' +
     '<header class="nethead"><div><div class="caption">Meanwhile, inside SF-NET…</div><h2>Network Ops Console</h2></div>' +
-    '<p>Leo’s vault held his admin keys, so you’re inside the school network. The intruder is still attacking it, and Leo’s laptop is online somewhere in the building while he eats lunch. <b>Scan, stop the attacks, then find him.</b></p></header>' +
+    '<p>Leo’s vault held his admin keys, so you’re inside the school network. The intruder is still attacking it, and Leo’s laptop is online somewhere in the building while he eats lunch. <b>Locate two targets: Leo and the intruder.</b> Stop the attacks along the way.</p></header>' +
+    '<div class="targets" id="netTargets"></div>' +
     '<nav class="tools" id="netTools" aria-label="Network tools"></nav><section class="toolpane" id="netPane" aria-live="polite"></section></div>';
   netTabs(); netOpen(netTool);
 }
+function renderTargets(){
+  var T = $('netTargets'); if (!T) return; var n = S.net || {};
+  var leo = S.done ? ['found', 'Found in the ' + esc(CONFIG.leoRoom) + '!'] : n.traced ? ['alert', 'Traced! Pick his room in Ping & Trace'] :
+    n.scanned ? ['', 'Online on Wi-Fi, location unknown'] : ['', 'Not located yet. Run the scan'];
+  var bad = n.caught ? ['found', 'Caught by campus police!'] : n.lotFound ? ['alert', 'In the parking lot! Alert campus police'] :
+    n.tracedBad ? ['alert', 'Traced! Where is it?'] : n.intruder ? ['alert', 'Flagged at 10.0.4.66, location unknown'] :
+    n.scanned ? ['', 'Hiding on the network. Find it'] : ['', 'Not located yet. Run the scan'];
+  T.innerHTML = '<div class="tgt ' + leo[0] + '"><span class="ti">🦁</span><div><small>Target 1 · Leo Lion</small><b>' + leo[1] + '</b></div></div>' +
+    '<div class="tgt ' + bad[0] + '"><span class="ti">🚨</span><div><small>Target 2 · The intruder</small><b>' + bad[1] + '</b></div></div>';
+}
 function netTabs(){
+  renderTargets();
   $('netTools').innerHTML = NET_TOOLS.map(function(t){
     var ok = t.done();
     return '<button type="button" class="tool' + (t.id === netTool ? ' on' : '') + (ok ? ' ok' : '') + '" data-tool="' + t.id + '"><span class="tn">' + t.n + '</span><span class="tt"><b>' + t.name + '</b><i>' + (ok ? 'Done!' : t.tag) + '</i></span></button>';
@@ -1635,15 +1708,16 @@ function netWin(flag, label, anchor){ if (S.net[flag] || S.done) return; S.net[f
 var SPLASH = {
   intruder: ['INTRUDER SPOTTED!', 'You found a device that doesn’t belong on the school network.'],
   fw: ['FIREWALL UP!', 'Every attack blocked, and the school’s traffic still flows.'],
-  pk: ['PACKET DETECTIVE!', 'Five bad packets caught before they did any damage.']
+  pk: ['PACKET DETECTIVE!', 'Five bad packets caught before they did any damage.'],
+  caught: ['INTRUDER CAUGHT!', 'Campus police found the intruder’s laptop in the parking lot. Case closed!']
 };
 function missionSplash(flag){
   var n = S.net || {}, left = ['intruder', 'fw', 'pk'].filter(function(k){ return !n[k]; }).length;
-  var next = left ? left + ' more mission' + (left > 1 ? 's' : '') + ', then find Leo, for Credential Level 3.' : 'All three defense missions done! Now trace Leo for Credential Level 3.';
+  var next = left ? left + ' more mission' + (left > 1 ? 's' : '') + ', then find Leo, for Credential Level 4.' : 'All three defense missions done! Now trace Leo for Credential Level 4.';
   var w = el('div', { 'class': 'splash', role: 'status' },
     '<div class="splashboom"><span class="splashtag">Mission complete!</span><h2>' + SPLASH[flag][0] + '</h2></div>' +
     '<div class="splashcard"><p>' + SPLASH[flag][1] + '</p><p class="pts">+' + fmt(CONFIG.pts.netBonus) + ' points</p>' +
-    '<div class="prog">' + ['intruder', 'fw', 'pk', 'leo'].map(function(k){ var ok = k === 'leo' ? !!S.done : !!n[k]; return '<span class="' + (ok ? 'on' : '') + '">' + { intruder: 'Scan', fw: 'Firewall', pk: 'Packets', leo: 'Find Leo' }[k] + '</span>'; }).join('') + '</div>' +
+    '<div class="prog">' + ['intruder', 'fw', 'pk', 'caught', 'leo'].map(function(k){ var ok = k === 'leo' ? !!S.done : !!n[k] || (k === 'caught' && flag === 'caught'); return '<span class="' + (ok ? 'on' : '') + '">' + { intruder: 'Scan', fw: 'Firewall', pk: 'Packets', caught: 'Police', leo: 'Find Leo' }[k] + '</span>'; }).join('') + '</div>' +
     '<p class="nxt">' + next + '</p><button type="button" class="btn green">Keep going</button></div>');
   document.body.appendChild(w);
   w.querySelector('button').onclick = function(){ w.remove(); };
@@ -1654,7 +1728,7 @@ function missionSplash(flag){
 /* ---- 1. scan: build the network map, find the intruder ---- */
 function toolScan(){
   var P = $('netPane');
-  P.innerHTML = '<h3>Scan the network</h3><p class="explain">Every device on a network has an <b>IP address</b>, like a street address. A scan knocks on every address to see who answers. <b>Ports</b> are the doors into each device.</p>' +
+  P.innerHTML = '<h3>Scan the network</h3><p class="explain"><b>Your targets: Leo’s laptop and the intruder.</b> Every device on a network has an <b>IP address</b>, like a street address. A scan knocks on every address to see who answers, so you can spot both targets. <b>Ports</b> are the doors into each device. Then use Ping &amp; Trace (tool 4) to find where each target is in the building.</p>' +
     '<div class="scanrow"><button type="button" class="btn" id="scanBtn">' + (S.net.scanned ? 'Scan again' : 'Run network scan') + '</button><span class="mono" id="scanLog">' + (S.net.scanned ? NET_DEV.length + ' devices found on 10.0.4.0/24' : 'Range: 10.0.4.0/24 (256 addresses)') + '</span></div>' +
     '<div class="mapgrid"><div class="netmap" id="netMap"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" id="netLines"></svg><div class="sweep" id="sweep" hidden></div></div>' +
     '<div class="devinfo" id="devInfo"><p class="muted">' + (S.net.scanned ? 'Click any device to inspect it. One of them doesn’t belong…' : 'Run the scan to discover devices.') + '</p></div></div>';
@@ -1700,12 +1774,13 @@ function showDev(id){
   var d = NET_DEV.filter(function(x){ return x.id === id; })[0], I = $('devInfo');
   I.innerHTML = '<h4>' + esc(d.name) + '</h4><dl class="kv"><dt>IP address</dt><dd class="mono">' + d.ip + '</dd><dt>Type</dt><dd>' + d.type + '</dd></dl><p>' + d.about + '</p>' +
     '<b class="sm">Open ports (doors)</b>' + (d.ports.length ? '<ul class="ports">' + d.ports.map(function(p){ return '<li><span class="mono">' + p[0] + '</span> <b>' + p[1] + '</b>: ' + p[2] + '</li>'; }).join('') + '</ul>' : '<p class="muted">None open. Nice and locked down.</p>') +
-    (d.intruder ? (S.net.intruder ? '<p class="okmsg">Flagged as the intruder. Block it with the Firewall!</p>' : '<button type="button" class="btn red" id="flagBtn">Flag as intruder</button>') : '') +
+    (d.intruder ? (S.net.intruder ? '<p class="okmsg">Flagged as the intruder! Block it with the Firewall, then trace it in Ping &amp; Trace to find where it is.</p><button type="button" class="btn red" id="goTraceBad">Trace the intruder</button>' : '<button type="button" class="btn red" id="flagBtn">Flag as intruder</button>') : '') +
     (d.id === 'leo' ? '<button type="button" class="btn green" id="goTrace">Ping &amp; trace this laptop</button>' : '') +
     (d.id !== 'bad' && d.id !== 'leo' ? '<button type="button" class="btn ghost" id="notIt">Flag as intruder</button>' : '');
   var f = $('flagBtn'); if (f) f.onclick = function(){ netWin('intruder', 'Found the intruder (10.0.4.66)', f); showDev(id); };
   var n = $('notIt'); if (n) n.onclick = function(){ n.outerHTML = '<p class="nomsg">Not this one: ' + esc(d.name) + ' is on the school’s inventory list. Look for a device nobody recognizes.</p>'; };
   var g = $('goTrace'); if (g) g.onclick = function(){ netOpen('trace'); };
+  var gb = $('goTraceBad'); if (gb) gb.onclick = function(){ netOpen('trace'); };
 }
 
 /* ---- 2. firewall switchboard ---- */
@@ -1868,7 +1943,13 @@ function buildingSvg(){
       (b[2] < 120 && n.indexOf(' ') > 0 ? '<text x="' + (b[0] + 10) + '" y="' + (b[1] + 24) + '" class="rl">' + esc(n.slice(0, n.lastIndexOf(' '))) + '<tspan x="' + (b[0] + 10) + '" dy="18">' + esc(n.slice(n.lastIndexOf(' ') + 1)) + '</tspan></text>'
         : '<text x="' + (b[0] + 10) + '" y="' + (b[1] + 24) + '" class="rl">' + esc(n) + '</text>'); });
   h += '<rect x="20" y="525" width="660" height="75" class="lot' + (S.net.tracedBad ? ' hotlot' : '') + '"/><text x="32" y="550" class="rl">Parking lot (outside)</text>';
-  return h + '<g id="bpath"></g><g id="bdevs"></g></svg>';
+  return h + '<g id="bpath"></g><g id="bdevs"></g><g id="bcop"' + (S.net.caught ? ' transform="translate(' + (BAD_SPOT[0] + 74) + ',' + (BAD_SPOT[1] + 6) + ')">' + copCar() : '>') + '</g></svg>';
+}
+function copCar(){
+  return '<g class="cop" transform="scale(1.45)"><ellipse class="glow" cx="0" cy="-4" rx="46" ry="26"/><rect x="-30" y="-11" width="60" height="22" rx="7" fill="#fff" stroke="#000" stroke-width="3"/>' +
+    '<rect x="-12" y="-11" width="24" height="22" fill="#111"/><rect x="-24" y="-7" width="10" height="8" rx="2" fill="#9FD3FF" stroke="#000" stroke-width="1.5"/>' +
+    '<rect x="-11" y="-18" width="11" height="7" rx="2" class="lt1" stroke="#000" stroke-width="1.5"/><rect x="0" y="-18" width="11" height="7" rx="2" class="lt2" stroke="#000" stroke-width="1.5"/>' +
+    '<circle cx="-18" cy="12" r="5.5" fill="#000"/><circle cx="18" cy="12" r="5.5" fill="#000"/><path d="M20 -5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#E8B400" stroke="#000" stroke-width="1"/></g>';
 }
 function drawMapDevs(onPing){
   var g = $('bdevs'); if (!g) return;
@@ -1905,11 +1986,11 @@ function drawRoute(pts, upto, hot){
 /* ---- 4. ping & trace: find Leo ---- */
 function toolTrace(){
   var P = $('netPane');
-  P.innerHTML = '<h3>Ping &amp; Trace</h3><p class="explain"><b>ping</b> asks a device “Are you there?” and times the answer. <b>traceroute</b> lists every stop (hop) on the way to a device, like stops on a bus route, and draws it on the map. Wired devices sit in known rooms; Wi-Fi devices have to be traced.</p>' +
+  P.innerHTML = '<h3>Ping &amp; Trace</h3><p class="explain"><b>ping</b> asks a device “Are you there?” and times the answer. <b>traceroute</b> lists every stop (hop) on the way to a device, like stops on a bus route, and draws it on the map. Wired devices sit in known rooms; Wi-Fi devices have to be traced. <b>Trace both targets:</b> Leo’s laptop and the intruder (10.0.4.66).</p>' +
     '<div class="quick"><button type="button" class="btn ghost" data-cmd="ping LEO-LAPTOP">ping LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute LEO-LAPTOP">traceroute LEO-LAPTOP</button><button type="button" class="btn ghost" data-cmd="traceroute 10.0.4.66">traceroute 10.0.4.66</button><button type="button" class="btn ghost" data-cmd="help">help</button></div>' +
     '<div class="tracegrid"><div class="term nterm" id="ntTerm"><div id="ntOut"></div><div class="inl"><span class="prompt">netops@sf-net:~$&nbsp;</span><input id="ntIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div></div>' +
     '<div class="bmap"><div class="bmaphead"><b>School floor plan</b><span>Click a device to ping it</span></div>' + buildingSvg() + '<div class="bunk" id="bUnknown"></div></div></div>' +
-    '<div id="whereLeo"></div>';
+    '<div id="whereBad"></div><div id="whereLeo"></div>';
   var out = $('ntOut'), busy = false;
   function line(t, cls){ var d = el('div'); d.textContent = t === '' ? '​' : t; if (cls) d.className = cls; out.appendChild(d); $('ntTerm').scrollTop = $('ntTerm').scrollHeight; }
   function slow(lines, done){ busy = true; var i = 0; (function nx(){ if (!$('ntOut')){ busy = false; return; } if (i >= lines.length){ busy = false; if (done) done(); return; } var l = lines[i++]; line(l[0], l[1]); if (l[3]) l[3](); netTimers.push(setTimeout(nx, l[2] == null ? 380 : l[2])); })(); }
@@ -1945,8 +2026,8 @@ function toolTrace(){
     steps.push(['Trace complete.', 'ok']);
     if (d.id === 'bad') steps.push(['The intruder is on the PARKING LOT Wi-Fi, outside the building!', 'err']);
     slow(steps, function(){
-      if (d.id === 'leo'){ S.net.traced = true; save(); refreshMap(); drawRoute(pts, pts.length, true); askRoom(); }
-      if (d.id === 'bad'){ S.net.tracedBad = true; save(); refreshMap(); drawRoute(pts, pts.length, true); }
+      if (d.id === 'leo'){ S.net.traced = true; save(); netTabs(); refreshMap(); drawRoute(pts, pts.length, true); askRoom(); }
+      if (d.id === 'bad'){ S.net.tracedBad = true; save(); netTabs(); refreshMap(); drawRoute(pts, pts.length, true); askBad(); }
     });
   }
   function refreshMap(){
@@ -1954,6 +2035,40 @@ function toolTrace(){
     var tmp = el('div', null, buildingSvg()); M.replaceWith(tmp.firstChild); drawMapDevs(mapPing);
   }
   function mapPing(name, verb){ run((verb || 'ping') + ' ' + name); }
+  function askBad(){
+    var W = $('whereBad'); if (!W) return;
+    if (S.net.caught || S.done){ W.innerHTML = ''; return; }
+    if (!S.net.lotFound){
+      W.innerHTML = '<div class="where badw"><b>Hop 3 is the Wi-Fi access point the intruder is using. Where is the intruder?</b><div class="row">' +
+        ['Gym', 'Front entrance', 'Parking lot', 'Cafeteria'].map(function(r){ return '<button type="button" class="btn ghost" data-bad="' + r + '">' + r + '</button>'; }).join('') + '</div><p class="nomsg" id="badMsg"></p></div>';
+      W.querySelectorAll('[data-bad]').forEach(function(b){ b.onclick = function(){
+        if (b.dataset.bad === 'Parking lot'){ S.net.lotFound = true; save(); netTabs(); askBad(); }
+        else $('badMsg').textContent = 'Not the ' + b.dataset.bad + '. Look at hop 3, or at where the trace ends on the map.';
+      }; });
+      return;
+    }
+    W.innerHTML = '<div class="where badw"><b>🚨 The intruder is in the parking lot, sitting outside and using the school’s Wi-Fi!</b><p style="margin:6px 0 0">Real IT staff don’t chase intruders themselves. They report it to the people whose job that is.</p>' +
+      '<div class="row"><button type="button" class="btn copbtn" id="copBtn">🚔 Alert campus police</button></div></div>';
+    $('copBtn').onclick = function(){
+      var btn = this; btn.disabled = true; btn.textContent = '🚔 Officers on the way…';
+      line('Alerting campus police: unknown laptop on the parking lot Wi-Fi (10.0.4.66)…', 'dbg');
+      policeRun(function(){
+        line('Campus police: “We found the laptop in a car in the parking lot. Intruder caught!”', 'ok');
+        netWin('caught', 'Campus police caught the intruder', $('whereBad')); S.net.caught = true; save(); netTabs(); refreshMap(); askBad();
+      });
+    };
+  }
+  function policeRun(done){
+    var svg = P.querySelector('.bmap svg'), g = svg && svg.querySelector('#bcop'); if (!g){ done(); return; }
+    var from = [720, 574], to = [BAD_SPOT[0] + 74, BAD_SPOT[1] + 6], t0 = null, dur = 2600;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) dur = 10;
+    g.innerHTML = copCar();
+    (function step(ts){
+      if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      g.setAttribute('transform', 'translate(' + (from[0] + (to[0] - from[0]) * e) + ',' + (from[1] + (to[1] - from[1]) * e) + ')');
+      if (k < 1) requestAnimationFrame(step); else setTimeout(done, 400);
+    })(performance.now());
+  }
   function askRoom(){
     if (S.done) return;
     var W = $('whereLeo'); if (!W) return;
@@ -1971,14 +2086,16 @@ function toolTrace(){
   if (S.net.traced) drawRoute(routePoints('leo'), 5, true);
   line('SF-NET admin shell. Type help, use the buttons, or click the map.', 'sys');
   if (S.net.traced && !S.done) askRoom();
+  if (S.net.tracedBad) askBad();
 }
 
 /* ================= CREDENTIALS + CERTIFICATES (shared by game and teacher page) ================= */
 var CREDS = [
   { lv: 0, title: 'Cyber Recruit', skill: 'Mission Participant', how: 'Answered the call when the school network came under attack.' },
-  { lv: 1, title: 'Cyber Cub', skill: 'Remote Access', how: 'Found a password hidden in a photo’s metadata and logged in remotely.' },
-  { lv: 2, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, the trash, browser history and a Caesar cipher) to open the vault.' },
-  { lv: 3, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
+  { lv: 1, title: 'Script Kitten', skill: 'Ethical Hacker Pledge', how: 'Signed the Rules of Engagement and passed the rules quiz.' },
+  { lv: 2, title: 'Cyber Cub', skill: 'Remote Access', how: 'Found a password hidden in a photo’s metadata and logged in remotely.' },
+  { lv: 3, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, the trash, browser history and a Caesar cipher) to open the vault.' },
+  { lv: 4, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
 ];
 function credEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function certCase(s){
@@ -1990,10 +2107,10 @@ function credMedal(lv, earned){
   var c = CREDS[lv];
   return '<div class="medal-wrap' + (earned ? '' : ' locked') + '"><div class="medal lv' + lv + '"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + c.skill + '</i></div>';
 }
-function credRow(level){ var h = ''; for (var i = 1; i <= 3; i++) h += credMedal(i, level >= i); return '<div class="medals">' + h + '</div>'; }
+function credRow(level){ var h = ''; for (var i = 1; i <= 4; i++) h += credMedal(i, level >= i); return '<div class="medals">' + h + '</div>'; }
 var CERT_LION = '<svg viewBox="-10 20 620 612" aria-hidden="true"><path d="M206,292 C120,340 60,470 24,612 L300,596 L576,612 C556,520 560,430 600,320 C520,350 460,330 396,292 Z" fill="#FFFFFF" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M600,320 C560,430 556,520 576,612 L534,606 C520,520 524,430 568,338 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M120,430 C140,500 140,560 132,604" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M480,440 C462,510 462,560 470,606" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M256,486 L238,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M256,486 L238,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M146,314 Q150,268 222,260 L378,260 Q450,268 454,314 L394,496 L206,496 Z" fill="#009A44" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M206,336 Q236,392 296,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M394,336 Q364,392 304,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M230,430 L240,470 M370,430 L360,470" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M208,466 L392,466 L388,498 L212,498 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="280" y="460" width="40" height="44" rx="6" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,330 Q130,352 120,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M450,330 Q470,352 480,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M168,438 L196,412 L214,440 L188,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="212" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M432,438 L404,412 L386,440 L412,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="388" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#000" transform="translate(5,5)"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M286,428 L286,418 A14,14 0 0 1 314,418 L314,428" fill="none" stroke="#000" stroke-width="7"/><rect x="276" y="426" width="48" height="36" rx="5" fill="#000"/><circle cx="300" cy="441" r="5" fill="#E0E2E2"/><rect x="298" y="443" width="4" height="10" fill="#E0E2E2"/><path d="M262,246 L338,246 L346,290 Q300,310 254,290 Z" fill="#E39A3B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="325.4,36.2 338.3,74.8 373.0,53.6 372.0,94.2 411.8,86.2 397.0,124.0 437.2,130.1 410.3,160.6 446.0,180.0 410.3,199.4 437.2,229.9 397.0,236.0 411.8,273.8 372.0,265.8 373.0,306.4 338.3,285.2 325.4,323.8 300.0,292.0 274.6,323.8 261.7,285.2 227.0,306.4 228.0,265.8 188.2,273.8 203.0,236.0 162.8,229.9 189.7,199.4 154.0,180.0 189.7,160.6 162.8,130.1 203.0,124.0 188.2,86.2 228.0,94.2 227.0,53.6 261.7,74.8 274.6,36.2 300.0,68.0" fill="#B84A12" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polygon points="300.0,60.0 316.7,85.5 341.0,67.2 348.0,96.9 377.1,88.1 373.5,118.3 403.9,120.0 390.2,147.2 418.2,159.2 396.0,180.0 418.2,200.8 390.2,212.8 403.9,240.0 373.5,241.7 377.1,271.9 348.0,263.1 341.0,292.8 316.7,274.5 300.0,300.0 283.3,274.5 259.0,292.8 252.0,263.1 222.9,271.9 226.5,241.7 196.1,240.0 209.8,212.8 181.8,200.8 204.0,180.0 181.8,159.2 209.8,147.2 196.1,120.0 226.5,118.3 222.9,88.1 252.0,96.9 259.0,67.2 283.3,85.5" fill="#E8701F" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="236" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="236" cy="118" r="11" fill="#F79AA0"/><circle cx="364" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="364" cy="118" r="11" fill="#F79AA0"/><ellipse cx="300" cy="184" rx="82" ry="78" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M226,176 Q236,150 270,158 Q290,162 300,170 Q310,162 330,158 Q364,150 374,176 Q370,206 336,206 Q314,204 300,192 Q286,204 264,206 Q230,206 226,176 Z" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M252,172 Q270,160 290,174 Q282,192 262,190 Q250,186 252,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M348,172 Q330,160 310,174 Q318,192 338,190 Q350,186 348,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="273" cy="179" r="6" fill="#000"/><circle cx="327" cy="179" r="6" fill="#000"/><circle cx="275" cy="177" r="2" fill="#fff"/><circle cx="329" cy="177" r="2" fill="#fff"/><circle cx="284" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><circle cx="316" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M282,206 Q300,196 318,206 Q312,222 300,226 Q288,222 282,206 Z" fill="#5A2E1A" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M270,242 Q304,276 334,238 Q302,254 270,242 Z" fill="#7A1E1E" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M278,246 Q304,254 326,243 L322,251 Q302,260 282,253 Z" fill="#fff"/><circle cx="272" cy="224" r="2.5" fill="#000"/><circle cx="280" cy="232" r="2.5" fill="#000"/><circle cx="328" cy="224" r="2.5" fill="#000"/><circle cx="320" cy="232" r="2.5" fill="#000"/><g stroke="#000" stroke-width="7" stroke-linecap="round"><path d="M28,120 L-4,104"/><path d="M40,80 L16,52"/><path d="M572,120 L604,104"/><path d="M560,80 L584,52"/></g><g fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"><polygon points="40.0,278.0 44.9,295.1 62.0,300.0 44.9,304.9 40.0,322.0 35.1,304.9 18.0,300.0 35.1,295.1"/><polygon points="566.0,228.0 570.9,245.1 588.0,250.0 570.9,254.9 566.0,272.0 561.1,254.9 544.0,250.0 561.1,245.1"/><polygon points="84.0,15.0 87.5,26.5 99.0,30.0 87.5,33.5 84.0,45.0 80.5,33.5 69.0,30.0 80.5,26.5"/></g></svg>';
-var CERT_BURST = ['ANSWERED THE CALL!', 'ACCESS GRANTED!', 'VAULT CRACKED!', 'LEO FOUND!'];
-var CERT_SAY = ['Thanks for joining the hunt!', 'You got in. Nice work!', 'Codebreaker skills: unlocked!', 'ROAR! Welcome to the Pride!'];
+var CERT_BURST = ['ANSWERED THE CALL!', 'PLEDGE SIGNED!', 'ACCESS GRANTED!', 'VAULT CRACKED!', 'LEO FOUND!'];
+var CERT_SAY = ['Thanks for joining the hunt!', 'Hacking for good. Welcome, kitten!', 'You got in. Nice work!', 'Codebreaker skills: unlocked!', 'ROAR! Welcome to the Pride!'];
 function certMedal(lv, earned){
   var c = CREDS[lv];
   return '<div class="cmed' + (earned ? '' : ' off') + '"><div class="cmed-c"><span>' + lv + '</span></div><b>' + c.title + '</b><i>' + (earned ? c.skill : 'Not yet earned') + '</i></div>';
@@ -2002,7 +2119,7 @@ function certHTML(name, team, level, score, date){
   var c = CREDS[level] || CREDS[0], lines = '', meds = '', blank = name === null, nm = blank ? '' : certCase(name || team || ''), isTeam = !blank && nm === certCase(team || '');
   for (var i = 1; i <= level; i++) lines += '<li><b>Level ' + i + ' · ' + CREDS[i].title + ':</b> ' + CREDS[i].how + '</li>';
   if (!level) lines = '<li>' + CREDS[0].how + '</li>';
-  for (var m = 1; m <= 3; m++) meds += certMedal(m, level >= m);
+  for (var m = 1; m <= 4; m++) meds += certMedal(m, level >= m);
   return '<section class="cert clv' + level + '"><div class="cframe">' +
     '<div class="cdots tl"></div><div class="cdots br"></div>' +
     '<div class="cmain">' +
@@ -2038,7 +2155,7 @@ function printCertificates(names, team, level, score){
 function printBlankCerts(levels){
   var box = document.getElementById('certPrint');
   if (!box){ box = document.createElement('div'); box.id = 'certPrint'; document.body.appendChild(box); }
-  box.innerHTML = (levels || [0, 1, 2, 3]).map(function(lv){ return certHTML(null, '', lv, '', ''); }).join('');
+  box.innerHTML = (levels || [1, 2, 3, 4]).map(function(lv){ return certHTML(null, '', lv, '', ''); }).join('');
   document.body.classList.add('printing-certs');
   var done = function(){ document.body.classList.remove('printing-certs'); window.removeEventListener('afterprint', done); };
   window.addEventListener('afterprint', done);
