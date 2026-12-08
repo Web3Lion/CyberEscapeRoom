@@ -129,8 +129,34 @@ input.t:focus{outline:4px solid var(--sun);}
 .roe .why{margin:0 0 16px;font-size:16px;line-height:1.5;color:#3A3628;max-width:68ch;}
 .roe-goal{background:#000;color:#fff;border:3px solid #000;padding:14px 18px;margin:0 0 18px;box-shadow:6px 6px 0 var(--kelly);}
 .roe-goal h2{margin:0 0 6px;font-family:var(--marker);font-weight:400;font-size:22px;color:var(--sun);}
-.roe-goal ol{margin:0;padding-left:22px;line-height:1.5;font-size:16px;}
-.roe-goal p{margin:8px 0 0;font-size:14px;opacity:.85;}
+.roe-goal h2 small{display:block;font:700 13px Lato,system-ui,sans-serif;color:#fff;opacity:.8;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;}
+.roe-goal p{margin:10px 0 0;font-size:14px;opacity:.9;line-height:1.45;}
+.ladder{display:grid;gap:8px;margin:10px 0 0;}
+.lrow{display:grid;grid-template-columns:132px 1fr auto;gap:12px;align-items:center;background:#1B1B1B;border:2px solid #444;padding:8px 12px;}
+.lchip{font:900 12px/1.2 Lato,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;padding:5px 8px;border:2px solid #000;text-align:center;}
+.lchip b{display:block;font-size:15px;text-transform:none;letter-spacing:0;}
+.lrow.l1 .lchip{background:#B5B7B7;color:#000;}
+.lrow.l2 .lchip{background:#fff;color:#000;}
+.lrow.l3 .lchip{background:var(--kelly);color:#fff;}
+.ltxt{font-size:15px;line-height:1.4;}
+.lpts{font-family:var(--marker);font-size:20px;color:var(--sun);white-space:nowrap;}
+.roe-quiz{border:3px solid #000;background:#fff;box-shadow:5px 5px 0 #000;margin:0 0 18px;}
+.roe-quiz > h2{margin:0;padding:8px 16px;font-size:18px;font-weight:900;background:var(--sky);color:#fff;border-bottom:3px solid #000;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.roe-quiz > h2 span{font-weight:700;font-size:15px;}
+.qcard{padding:12px 16px 14px;border-bottom:2px dashed #BBB;}
+.qcard:last-child{border-bottom:0;}
+.qcard p.q{margin:0 0 8px;font-weight:900;font-size:16px;line-height:1.4;}
+.qcard p.q small{font-weight:700;color:#5A5546;}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0 0 10px;}
+.qopts label{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.35;cursor:pointer;padding:6px 8px;border:2px solid #000;background:#FFFDF4;}
+.qopts input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--kelly);}
+.qrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.qrow .btn{min-height:40px;padding:6px 16px;font-size:15px;}
+.qfb{font-weight:900;font-size:15px;}
+.qfb.ok{color:#007A35;} .qfb.bad{color:#C62B28;}
+.qcard.done .qopts label{opacity:.75;cursor:default;}
+.qcard.done{background:#EAF7EF;}
+.roe-lock{font-size:14px;font-weight:700;color:#5A5546;}
 .roe-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
 .roe-box{border:3px solid #000;background:#fff;padding:12px 16px 10px;box-shadow:5px 5px 0 #000;}
 .roe-box h2{margin:-12px -16px 10px;padding:8px 16px;font-size:18px;font-weight:900;border-bottom:3px solid #000;}
@@ -151,7 +177,7 @@ input.t:focus{outline:4px solid var(--sun);}
 .roe-check{display:flex;gap:12px;align-items:center;font-weight:900;font-size:16px;cursor:pointer;}
 .roe-check input{width:26px;height:26px;accent-color:var(--kelly);flex:none;cursor:pointer;}
 .roe-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
-@media (max-width:720px){.roe{padding:36px 18px 22px;}.roe-cols,.roe-box.team ul{grid-template-columns:1fr;}}
+@media (max-width:720px){.roe{padding:36px 18px 22px;}.roe-cols,.roe-box.team ul,.qopts{grid-template-columns:1fr;}.lrow{grid-template-columns:1fr auto;}.lrow .ltxt{grid-column:1 / -1;grid-row:2;}}
 @media (max-width:899px){#lock{justify-content:flex-start;padding-top:84px;padding-bottom:90px;overflow-y:auto;}}
 @media (min-width:900px){#lock{flex-direction:row;align-items:center;justify-content:center;gap:56px;}}
 @media (max-height:760px) and (max-width:899px){.evidence img{display:none;}}
@@ -588,9 +614,9 @@ body.on-desk .wall::after{display:none;}
 <section class="screen" id="start">
   <form class="start-card" id="startForm" autocomplete="off">
     <div class="caption">Meanwhile, at South Fayette High…</div>
-    <div class="stamp">Top<br>secret!</div>
+    <div class="stamp">Network<br>emergency!</div>
     <h1>Operation Lion’s Den</h1>
-    <p class="sub">SF’s tech director, <b>Leo Lion</b>, has vanished, and nobody knows his password. Luckily, he left clues for skilled hackers. Break into his computer remotely, open his VAULT, and track him down before the clock runs out. Stay inside your Rules of Engagement.</p>
+    <p class="sub">It’s lunchtime, and something is attacking the school network! Chromebooks are freezing, the gym scoreboard is flashing gibberish, and every cafeteria screen says <b>MYSTERY MEAT</b>. Only tech director <b>Leo Lion</b> has the admin keys to stop it, but he’s on his lunch break with his phone on silent. Get into his computer remotely, open his VAULT, stop the attacks and find Leo before the clock runs out.</p>
     <label class="f" id="nameLbl">Your team’s hacker name</label>
     <div class="namegen"><output id="teamName" aria-labelledby="nameLbl" aria-live="polite"></output><button type="button" class="btn ghost" id="spin">New name</button></div>
     <p class="namenote">Click New name until your whole team likes it.</p>
@@ -603,15 +629,6 @@ body.on-desk .wall::after{display:none;}
     <div class="caption">Before you hack…</div>
     <h1 tabindex="-1" style="outline:none">Rules of Engagement</h1>
     <p class="why">Real ethical hackers never touch a system until they have <b>permission in writing</b>. That permission is called the Rules of Engagement. It says what you’re allowed to test and what’s off limits. Read yours as a team.</p>
-    <div class="roe-goal">
-      <h2>Your mission</h2>
-      <ol>
-        <li>Find the password Leo hid and <b>log in to his computer</b> remotely.</li>
-        <li>Crack 4 clues to <b>open his VAULT</b>.</li>
-        <li>Use the network console to <b>track Leo down</b>.</li>
-      </ol>
-      <p>You have 40 minutes. Each challenge is worth points, and time left over is a bonus. Hints and rule breaks cost points.</p>
-    </div>
     <div class="roe-cols">
       <section class="roe-box in"><h2>In scope: you have permission</h2><ul>
         <li>Leo’s computer in this game: his desktop, files, VAULT and network console</li>
@@ -633,6 +650,16 @@ body.on-desk .wall::after{display:none;}
       <li>Not sure if something is allowed? Ask a helper first. That’s what the pros do.</li>
       <li>Be a good sport and cheer on the other teams.</li>
     </ul></section>
+    <div class="roe-goal">
+      <h2><small>Your mission</small>Get into Leo’s system, stop the attacks and find Leo!</h2>
+      <div class="ladder">
+        <div class="lrow l1"><div class="lchip">Level 1<b>Cyber Cub</b></div><div class="ltxt"><b>Get in:</b> find the password hidden in Leo’s photo and log in to his computer remotely.</div><div class="lpts">+1,000</div></div>
+        <div class="lrow l2"><div class="lchip">Level 2<b>Vault Lion</b></div><div class="ltxt"><b>Crack the vault:</b> beat Mastermind, find the 3 other clues, then open Leo’s VAULT (+1,000 each step).</div><div class="lpts">+5,000</div></div>
+        <div class="lrow l3"><div class="lchip">Level 3<b>Pride Leader</b></div><div class="ltxt"><b>Stop the attacks:</b> flag the intruder, build the firewall and catch the bad packets (+500 each), then trace Leo’s laptop to find him (+1,000).</div><div class="lpts">+2,500</div></div>
+      </div>
+      <p>The rules quiz below is worth up to <b>+900</b>. Find Leo with time left and earn <b>+1 point for every second</b> still on the 40-minute clock. Hints, wrong passwords and rule breaks cost points.</p>
+    </div>
+    <section class="roe-quiz" id="roeQuiz"><h2>Rules quiz <span id="quizTally">+300 per correct question · −10 per wrong try</span></h2><div id="quizQs"></div></section>
     <div class="roe-pledge">
       <p>We, <b class="tn" id="roeTeam"></b>, are ethical hackers. We only hack with permission, we stay in scope, and we use our skills to protect people.</p>
       <label class="roe-check"><input type="checkbox" id="roeOk"> Our whole team read this and agrees.</label>
@@ -640,6 +667,7 @@ body.on-desk .wall::after{display:none;}
     <div class="roe-btns">
       <button class="btn green" type="submit" id="roeGo" disabled>We agree: start the 40-minute clock</button>
       <button class="btn ghost" type="button" id="roeBack">Back</button>
+      <span class="roe-lock" id="roeLock">Answer all 3 quiz questions correctly and check the box to start.</span>
     </div>
   </form>
 </section>
@@ -660,7 +688,7 @@ body.on-desk .wall::after{display:none;}
   <aside class="evidence" aria-labelledby="evTitle">
     <div class="caption" id="evTitle">Evidence recovered!</div>
     <img src="leo_desk.jpg" alt="Photo of Leo Lion's desk: a locked computer with a sticky note, a photo of his dog, and a green ROAR mug" width="1600" height="1200">
-    <p>The last photo Leo posted before he vanished. Download it and investigate.</p>
+    <p>The photo Leo posted this morning, right before lunch. Download it and investigate.</p>
     <a class="btn" href="leo_desk.jpg" download="leo_desk.jpg">Download the photo</a>
   </aside>
   <div class="taskbar"><span class="brand">SF Cybersecurity</span><span class="sp"></span><button class="musicbtn" data-music type="button" aria-pressed="false">♪ Music: off</button><button class="hintbtn" data-hint>Need a hint?</button></div>
@@ -767,7 +795,7 @@ var CONFIG = {
   leaderboardUrl: 'https://script.google.com/macros/s/AKfycbzSjVe62we7xAVrlDaatCmGGy5VvCtVaJolO7g7XWFOXmTb1o5vQVds6jjRpXCZArbd/exec', // Apps Script web app (ends in /exec); blank = no leaderboard
   eventKey: 'ROAR-2026',          // must match SECRET in the Apps Script
   musicDefault: true,             // music starts on the first click; false = off until someone presses the Music button
-  pts: { challenge: 1000, vault: 1000, netBonus: 500, found: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1 }
+  pts: { challenge: 1000, vault: 1000, netBonus: 500, found: 1000, smallHint: -100, bigHint: -200, violation: -150, perSecond: 1, quiz: 300, quizMiss: -10, badPassword: -10 }
 };
 /* ============================================================ */
 
@@ -914,18 +942,67 @@ teamName = makeName(); $('teamName').textContent = teamName;
 
 $('startForm').addEventListener('submit', function(e){
   e.preventDefault(); var n = teamName; if (!n || $('spin').disabled) return;
-  $('roeTeam').textContent = n; $('roeOk').checked = false; $('roeGo').disabled = true;
+  $('roeTeam').textContent = n; $('roeOk').checked = false; renderQuiz();
   $('startForm').hidden = true; $('roeForm').hidden = false; $('start').scrollTop = 0;
   try { $('roeForm').querySelector('h1').focus({ preventScroll: true }); } catch (err) {}
 });
-$('roeOk').addEventListener('change', function(){ $('roeGo').disabled = !this.checked; });
+/* rules quiz: +300 per question answered correctly, -10 per wrong try (points land when the clock starts) */
+var QUIZ = [
+  { q: 'Which of these are OK to open on Leo’s computer?', note: 'Check ALL that are OK.', multi: true,
+    opts: ['Mastermind.py', 'Gradebook', 'WHEEL.txt', 'Personal Email', 'The VAULT', 'Lions Basketball'], ok: [0, 2, 4] },
+  { q: 'You notice another team’s screen shows an answer you need. What’s the right move?',
+    opts: ['Copy it quickly before they notice', 'Ask them to tell you the rest', 'Look away and solve it as a team, or ask a helper for a hint', 'Search the internet for the answer instead'], ok: [2] },
+  { q: 'What makes a hacker an ETHICAL hacker?',
+    opts: ['They never get caught', 'They have permission and stay in scope', 'They only use school computers', 'They work alone so nobody sees'], ok: [1] }
+];
+function quizState(){ if (!S.quiz) S.quiz = {}; return S.quiz; }
+function quizAllRight(){ var st = quizState(); return QUIZ.every(function(q, i){ return st[i] && st[i].ok; }); }
+function quizTally(){
+  var st = quizState(), right = 0, miss = 0;
+  QUIZ.forEach(function(q, i){ if (st[i]){ if (st[i].ok) right++; miss += st[i].miss || 0; } });
+  $('quizTally').textContent = right + ' of 3 correct · ' + (right * CONFIG.pts.quiz + miss * CONFIG.pts.quizMiss >= 0 ? '+' : '') + fmt(right * CONFIG.pts.quiz + miss * CONFIG.pts.quizMiss) + ' points';
+}
+function roeReady(){
+  var ready = quizAllRight() && $('roeOk').checked;
+  $('roeGo').disabled = !ready;
+  $('roeLock').hidden = ready;
+}
+function renderQuiz(){
+  var st = quizState(), h = '';
+  QUIZ.forEach(function(q, i){
+    var done = st[i] && st[i].ok, type = q.multi ? 'checkbox' : 'radio';
+    h += '<div class="qcard' + (done ? ' done' : '') + '" id="qc' + i + '"><p class="q">' + (i + 1) + '. ' + q.q + (q.note ? ' <small>' + q.note + '</small>' : '') + '</p><div class="qopts">' +
+      q.opts.map(function(o, j){ return '<label><input type="' + type + '" name="q' + i + '" value="' + j + '"' + (done ? ' disabled' + (q.ok.indexOf(j) > -1 ? ' checked' : '') : '') + '> ' + esc(o) + '</label>'; }).join('') +
+      '</div><div class="qrow">' + (done ? '' : '<button type="button" class="btn" data-q="' + i + '">Check answer</button>') +
+      '<span class="qfb' + (done ? ' ok' : '') + '" id="qf' + i + '" aria-live="polite">' + (done ? '✓ Correct! +' + CONFIG.pts.quiz : '') + '</span></div></div>';
+  });
+  $('quizQs').innerHTML = h;
+  $('quizQs').querySelectorAll('[data-q]').forEach(function(b){ b.onclick = function(){ checkQuiz(+b.dataset.q); }; });
+  quizTally(); roeReady();
+}
+function checkQuiz(i){
+  var q = QUIZ[i], st = quizState(), card = $('qc' + i), fb = $('qf' + i);
+  var picked = Array.prototype.filter.call(card.querySelectorAll('input'), function(x){ return x.checked; }).map(function(x){ return +x.value; });
+  if (!picked.length){ fb.className = 'qfb bad'; fb.textContent = 'Pick an answer first.'; return; }
+  var right = picked.length === q.ok.length && q.ok.every(function(k){ return picked.indexOf(k) > -1; });
+  st[i] = st[i] || { ok: false, miss: 0 };
+  if (right){ st[i].ok = true; save(); renderQuiz(); return; }
+  st[i].miss++; save();
+  fb.className = 'qfb bad'; fb.textContent = 'Not quite. ' + fmt(CONFIG.pts.quizMiss) + ' points. Re-read the rules above and try again.';
+  card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  quizTally();
+}
+$('roeOk').addEventListener('change', roeReady);
 $('roeBack').addEventListener('click', function(){ $('roeForm').hidden = true; $('startForm').hidden = false; });
 $('roeForm').addEventListener('submit', function(e){
-  e.preventDefault(); var n = teamName; if (!n || !$('roeOk').checked) return;
+  e.preventDefault(); var n = teamName; if (!n || !$('roeOk').checked || !quizAllRight()) return;
   S.roe = Date.now();
   S.team = n; S.start = Date.now(); S.round = getRound();
   S.id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
   save(); show('lock');
+  var miss = 0; QUIZ.forEach(function(q, i){ miss += S.quiz[i].miss || 0; });
+  award('Rules quiz: 3 of 3 correct', QUIZ.length * CONFIG.pts.quiz);
+  if (miss) setTimeout(function(){ award('Rules quiz: ' + miss + ' wrong ' + (miss === 1 ? 'try' : 'tries'), miss * CONFIG.pts.quizMiss); }, 900);
 });
 
 /* "Forgot password?": Leo's own password hint (free, two levels) */
@@ -952,12 +1029,16 @@ $('lockForm').addEventListener('submit', function(e){
     award('Logged in (photo metadata)', CONFIG.pts.challenge);
     $('pw').value = ''; msg.textContent = '';
     setTimeout(function(){ show('desk'); }, 500);
+  } else if (!v){
+    $('pw').focus();
   } else if (v === norm(CONFIG.decoy)){
+    award('Wrong password: the sticky-note decoy', CONFIG.pts.badPassword, $('pw'));
     msg.className = 'lockmsg snark';
-    msg.textContent = 'HA! Nice try. Leo’s not THAT careless. Look closer at the photo!';
+    msg.textContent = 'HA! Nice try. Leo’s not THAT careless. Look closer at the photo! (' + fmt(CONFIG.pts.badPassword) + ' points)';
     $('pw').value = '';
   } else {
-    msg.className = 'lockmsg bad'; msg.textContent = 'Nope! Incorrect password. Try again.';
+    award('Wrong password', CONFIG.pts.badPassword, $('pw'));
+    msg.className = 'lockmsg bad'; msg.textContent = 'Nope! Incorrect password. ' + fmt(CONFIG.pts.badPassword) + ' points. Try again.';
     $('pwrow').classList.remove('shake'); void $('pwrow').offsetWidth; $('pwrow').classList.add('shake');
     $('pw').select();
   }
@@ -1434,7 +1515,7 @@ function showFound(celebrate){
   var G = $('granted'); G.hidden = false;
   var used = CONFIG.minutes * 60000 + S.extraMs - msLeft();
   var rows = S.events.map(function(e){ return '<tr><td>' + esc(e.t) + '</td><td class="' + (e.p < 0 ? 'neg' : '') + '">' + (e.p > 0 ? '+' : '') + fmt(e.p) + '</td></tr>'; }).join('');
-  G.innerHTML = '<div class="boom"><span class="kaboom">GOTCHA!</span><h1>LEO<br>FOUND!</h1></div><div class="welcome">He was in the ' + esc(CONFIG.leoRoom) + ' the whole time. Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
+  G.innerHTML = '<div class="boom"><span class="kaboom">GOTCHA!</span><h1>LEO<br>FOUND!</h1></div><div class="welcome">He was eating lunch in the ' + esc(CONFIG.leoRoom) + ' with his phone on silent. Now he can lock the intruder out for good. Welcome to the Pride, <span>' + esc(S.team) + '</span></div>' +
     '<div class="card credcard wide"><div class="caption">Credential Level ' + credLevel() + ': ' + CREDS[credLevel()].title + '</div>' + credRow(credLevel()) +
     (credLevel() < 3 ? '<p>Level 3 needs all four network missions. So close!</p>' : '<p>All three credentials earned. That’s a Pride Leader!</p>') +
     '<button class="btn green" id="printCerts" type="button">Print certificates</button></div>' +
@@ -1501,7 +1582,7 @@ function buildNet(){
   var N = $('net');
   N.innerHTML = '<div class="netwrap">' +
     '<header class="nethead"><div><div class="caption">Meanwhile, inside SF-NET…</div><h2>Network Ops Console</h2></div>' +
-    '<p>Leo’s vault held his admin keys, so you’re inside the school network. Someone is attacking it, and Leo’s laptop is online somewhere in the building. <b>Scan, defend, then track him down.</b></p></header>' +
+    '<p>Leo’s vault held his admin keys, so you’re inside the school network. The intruder is still attacking it, and Leo’s laptop is online somewhere in the building while he eats lunch. <b>Scan, stop the attacks, then find him.</b></p></header>' +
     '<nav class="tools" id="netTools" aria-label="Network tools"></nav><section class="toolpane" id="netPane" aria-live="polite"></section></div>';
   netTabs(); netOpen(netTool);
 }
@@ -1860,7 +1941,7 @@ function toolTrace(){
 
 /* ================= CREDENTIALS + CERTIFICATES (shared by game and teacher page) ================= */
 var CREDS = [
-  { lv: 0, title: 'Cyber Recruit', skill: 'Mission Participant', how: 'Joined the hunt for missing tech director Leo Lion.' },
+  { lv: 0, title: 'Cyber Recruit', skill: 'Mission Participant', how: 'Answered the call when the school network came under attack.' },
   { lv: 1, title: 'Cyber Cub', skill: 'Remote Access', how: 'Found a password hidden in a photo’s metadata and logged in remotely.' },
   { lv: 2, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, the trash, browser history and a Caesar cipher) to open the vault.' },
   { lv: 3, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
@@ -1872,7 +1953,7 @@ function credMedal(lv, earned){
 }
 function credRow(level){ var h = ''; for (var i = 1; i <= 3; i++) h += credMedal(i, level >= i); return '<div class="medals">' + h + '</div>'; }
 var CERT_LION = '<svg viewBox="-10 20 620 612" aria-hidden="true"><path d="M206,292 C120,340 60,470 24,612 L300,596 L576,612 C556,520 560,430 600,320 C520,350 460,330 396,292 Z" fill="#FFFFFF" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M600,320 C560,430 556,520 576,612 L534,606 C520,520 524,430 568,338 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M120,430 C140,500 140,560 132,604" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M480,440 C462,510 462,560 470,606" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M256,486 L238,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M256,486 L238,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#000" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/><path d="M344,486 L362,620" fill="none" stroke="#009A44" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/><path d="M146,314 Q150,268 222,260 L378,260 Q450,268 454,314 L394,496 L206,496 Z" fill="#009A44" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M206,336 Q236,392 296,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M394,336 Q364,392 304,372" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/><path d="M230,430 L240,470 M370,430 L360,470" stroke="#000" stroke-width="5" stroke-linecap="round"/><path d="M208,466 L392,466 L388,498 L212,498 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="280" y="460" width="40" height="44" rx="6" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M196,300 L112,392 L204,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#000" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/><path d="M404,300 L488,392 L396,476" fill="none" stroke="#009A44" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/><path d="M150,330 Q130,352 120,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M450,330 Q470,352 480,378" fill="none" stroke="#5FD08F" stroke-width="7" stroke-linecap="round"/><path d="M168,438 L196,412 L214,440 L188,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="212" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M432,438 L404,412 L386,440 L412,462 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><ellipse cx="388" cy="476" rx="32" ry="28" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#000" transform="translate(5,5)"/><path d="M256,386 L344,386 L344,424 Q344,462 300,482 Q256,462 256,424 Z" fill="#E0E2E2" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M286,428 L286,418 A14,14 0 0 1 314,418 L314,428" fill="none" stroke="#000" stroke-width="7"/><rect x="276" y="426" width="48" height="36" rx="5" fill="#000"/><circle cx="300" cy="441" r="5" fill="#E0E2E2"/><rect x="298" y="443" width="4" height="10" fill="#E0E2E2"/><path d="M262,246 L338,246 L346,290 Q300,310 254,290 Z" fill="#E39A3B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><polygon points="325.4,36.2 338.3,74.8 373.0,53.6 372.0,94.2 411.8,86.2 397.0,124.0 437.2,130.1 410.3,160.6 446.0,180.0 410.3,199.4 437.2,229.9 397.0,236.0 411.8,273.8 372.0,265.8 373.0,306.4 338.3,285.2 325.4,323.8 300.0,292.0 274.6,323.8 261.7,285.2 227.0,306.4 228.0,265.8 188.2,273.8 203.0,236.0 162.8,229.9 189.7,199.4 154.0,180.0 189.7,160.6 162.8,130.1 203.0,124.0 188.2,86.2 228.0,94.2 227.0,53.6 261.7,74.8 274.6,36.2 300.0,68.0" fill="#B84A12" stroke="#000" stroke-width="6" stroke-linejoin="round"/><polygon points="300.0,60.0 316.7,85.5 341.0,67.2 348.0,96.9 377.1,88.1 373.5,118.3 403.9,120.0 390.2,147.2 418.2,159.2 396.0,180.0 418.2,200.8 390.2,212.8 403.9,240.0 373.5,241.7 377.1,271.9 348.0,263.1 341.0,292.8 316.7,274.5 300.0,300.0 283.3,274.5 259.0,292.8 252.0,263.1 222.9,271.9 226.5,241.7 196.1,240.0 209.8,212.8 181.8,200.8 204.0,180.0 181.8,159.2 209.8,147.2 196.1,120.0 226.5,118.3 222.9,88.1 252.0,96.9 259.0,67.2 283.3,85.5" fill="#E8701F" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="236" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="236" cy="118" r="11" fill="#F79AA0"/><circle cx="364" cy="116" r="24" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="364" cy="118" r="11" fill="#F79AA0"/><ellipse cx="300" cy="184" rx="82" ry="78" fill="#F4B860" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M226,176 Q236,150 270,158 Q290,162 300,170 Q310,162 330,158 Q364,150 374,176 Q370,206 336,206 Q314,204 300,192 Q286,204 264,206 Q230,206 226,176 Z" fill="#00602B" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M252,172 Q270,160 290,174 Q282,192 262,190 Q250,186 252,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><path d="M348,172 Q330,160 310,174 Q318,192 338,190 Q350,186 348,172 Z" fill="#fff" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/><circle cx="273" cy="179" r="6" fill="#000"/><circle cx="327" cy="179" r="6" fill="#000"/><circle cx="275" cy="177" r="2" fill="#fff"/><circle cx="329" cy="177" r="2" fill="#fff"/><circle cx="284" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><circle cx="316" cy="226" r="26" fill="#FFF1D6" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M282,206 Q300,196 318,206 Q312,222 300,226 Q288,222 282,206 Z" fill="#5A2E1A" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M270,242 Q304,276 334,238 Q302,254 270,242 Z" fill="#7A1E1E" stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/><path d="M278,246 Q304,254 326,243 L322,251 Q302,260 282,253 Z" fill="#fff"/><circle cx="272" cy="224" r="2.5" fill="#000"/><circle cx="280" cy="232" r="2.5" fill="#000"/><circle cx="328" cy="224" r="2.5" fill="#000"/><circle cx="320" cy="232" r="2.5" fill="#000"/><g stroke="#000" stroke-width="7" stroke-linecap="round"><path d="M28,120 L-4,104"/><path d="M40,80 L16,52"/><path d="M572,120 L604,104"/><path d="M560,80 L584,52"/></g><g fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"><polygon points="40.0,278.0 44.9,295.1 62.0,300.0 44.9,304.9 40.0,322.0 35.1,304.9 18.0,300.0 35.1,295.1"/><polygon points="566.0,228.0 570.9,245.1 588.0,250.0 570.9,254.9 566.0,272.0 561.1,254.9 544.0,250.0 561.1,245.1"/><polygon points="84.0,15.0 87.5,26.5 99.0,30.0 87.5,33.5 84.0,45.0 80.5,33.5 69.0,30.0 80.5,26.5"/></g></svg>';
-var CERT_BURST = ['JOINED THE HUNT!', 'ACCESS GRANTED!', 'VAULT CRACKED!', 'LEO FOUND!'];
+var CERT_BURST = ['ANSWERED THE CALL!', 'ACCESS GRANTED!', 'VAULT CRACKED!', 'LEO FOUND!'];
 var CERT_SAY = ['Thanks for joining the hunt!', 'You got in. Nice work!', 'Codebreaker skills: unlocked!', 'ROAR! Welcome to the Pride!'];
 function certMedal(lv, earned){
   var c = CREDS[lv];
