@@ -651,6 +651,10 @@ body.on-desk .wall::after{display:none;}
 #granted .welcome span{font-family:var(--marker);font-weight:400;color:var(--kelly);}
 .flash{animation:flash .7s ease-out;}
 @keyframes flash{0%{filter:brightness(3);}100%{filter:none;}}
+.endlist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;}
+.endlist li{border:2px solid #000;background:#FFF1F0;padding:6px 10px;font-weight:700;}
+.endlist li span{color:#C62B28;font-weight:900;margin-right:8px;}
+.endlist li i{font-style:normal;font-size:12px;font-weight:900;background:#000;color:#fff;padding:1px 6px;margin-left:4px;}
 .statcard{width:min(980px,100%);margin:0 0 26px;transform:rotate(-.5deg);}
 .statcard h2{margin:0 0 4px;font-family:var(--marker);font-weight:400;font-size:30px;}
 .statcard .sub{margin:0 0 14px;font-weight:700;opacity:.8;}
@@ -911,7 +915,7 @@ function sendSync(){
   var payload = {
     key: CONFIG.eventKey, round: S.round || getRound(), id: S.id, team: S.team, score: score(),
     login: S.phase === 'desk' || S.phase === 'done', mm: !!S.mm, b2: !!S.vault[2], b3: !!S.vault[3], b4: !!S.vault[4],
-    vault: !!S.vaultOpen, done: !!S.done, cred: credLevel(), hints: hints,
+    vault: !!S.vaultOpen, done: !!S.done, caught: !!(S.net && S.net.caught), cred: credLevel(), hints: hints,
     violations: S.events.filter(function(e){ return /violation/i.test(e.t); }).length,
     timeLeft: Math.round(msLeft() / 1000)
   };
@@ -1502,7 +1506,7 @@ function openHoops(){ openWin('hoops', 'Lions Basketball', 'kelly', fileGrid([
 ]), 480); }
 function openBin(){
   var g = fileGrid([
-    { name: 'note-to-self.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'TODO before the open house:\n- remove DEBUG MODE from Mastermind!!\n  (right now typing  debug  as a guess shows the answer)\n- buy more waffles' },
+    { name: 'note-to-self.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'TODO before the open house:\n- remove DEBUG MODE from Mastermind!!\n  (to turn it on: type  debug  as a guess)\n- buy more waffles' },
     { name: 'vault-reminder.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'vault box 3 = Waffles’ birthday\n(month + day, 4 digits)\ndon’t forget!!' },
     { name: 'shredded_note.jpg', ext: 'JPG', c: '#FFF7A8', open: openShred }
   ]);
@@ -1659,12 +1663,21 @@ function tryFinish(){
   if (!n.pk) miss.push('catch 5 bad packets');
   var copLeft = !n.caught;
   if (!miss.length && !copLeft){ finishGame(); return; }
-  modal('<h3>' + (miss.length ? 'Stop at Level 3?' : 'Leave the intruder loose?') + '</h3>' +
-    (miss.length ? '<p>You found Leo! But to earn <b>Credential Level 4: Pride Leader</b> you still need to ' + miss.join(', ') + ' (+' + CONFIG.pts.netBonus + ' each).</p>' : '<p>You found Leo! But the intruder is still out there.</p>') +
-    (copLeft ? '<p>Bonus still open: trace the intruder in Ping &amp; Trace and alert campus police (+' + CONFIG.pts.netBonus + ').</p>' : '') +
-    '<p>Reporting Leo found stops the clock and locks the console.</p>' +
-    '<div class="row"><button class="btn green" data-close>Finish the missions first</button><button class="btn ghost" id="finishNow">Report Leo found now</button></div>', '', function(m, close){
-    $('finishNow').onclick = function(){ close(); finishGame(); };
+  var todo = [];
+  if (!n.intruder) todo.push(['Flag the intruder in the Scan', CONFIG.pts.netBonus, true]);
+  if (!n.fw) todo.push(['Secure the firewall', CONFIG.pts.netBonus, true]);
+  if (!n.pk) todo.push(['Catch 5 bad packets', CONFIG.pts.netBonus, true]);
+  if (copLeft) todo.push(['Send campus police after the intruder', CONFIG.pts.netBonus, false]);
+  modal('<h3>End your mission early?</h3>' +
+    '<p>You found Leo! Reporting him found <b>ends your mission</b>: the clock stops, the console locks and you can’t earn any more points.</p>' +
+    '<p><b>Still unfinished:</b></p><ul class="endlist">' + todo.map(function(x){ return '<li><span>✗</span>' + x[0] + ' <b>+' + fmt(x[1]) + '</b>' + (x[2] ? ' <i>needed for Level 4</i>' : '') + '</li>'; }).join('') + '</ul>' +
+    (miss.length ? '<p>Without these you’ll finish at <b>Credential Level 3: Vault Lion</b> instead of Level 4: Pride Leader.</p>' : '') +
+    '<div class="row"><button class="btn green" data-close>Keep playing</button><button class="btn red" id="finishNow" type="button">End our mission</button></div>', '', function(m, close){
+    var armed = false;
+    $('finishNow').onclick = function(){
+      if (!armed){ armed = true; this.textContent = 'Are you sure? Click again to end'; return; }
+      close(); finishGame();
+    };
   });
 }
 function finishGame(){
