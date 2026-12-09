@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!-- Vocab Bingo — stand-alone export. © 2026 Robert Reasey, South Fayette School District. Licensed CC BY-NC 4.0. -->
+<html lang="en">
+<head>
+<script>(function(){try{var t=localStorage.getItem('bingo-theme')||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocab Bingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Neuton:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* South Fayette branding: Neuton headings, Lato body, green #008539 on white (web), black and grays as accents. */
+:root{--bg:#f2f3f3;--panel:#ffffff;--panel2:#f7f8f8;--tint:#e8f3ec;--border:#e0e2e2;--border3:#c9cccc;--text:#222222;--bright:#000000;--muted:#444546;--dim:#5c5c5d;--faint:#666667;
+  --green:#008539;--green2:#006b2e;--green3:#00612a;--onGreen:#ffffff;--accent:#008539;--gray:#e0e2e2;--free:#e0e2e2;--freeInk:#000000;--good:#008539;}
+:root[data-theme="dark"]{--bg:#0f1a14;--panel:#16241c;--panel2:#1c2e24;--tint:#1f3a2a;--border:#2a3f33;--border3:#3c5a48;--text:#e6efe9;--bright:#ffffff;--muted:#c3d1c8;--dim:#a3b5aa;--faint:#93a69a;
+  --accent:#5fd08e;--gray:#2a3f33;--free:#e0e2e2;--freeInk:#000000;--good:#5fd08e;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Lato','Open Sans',sans-serif;}
+a{color:var(--accent);} a:hover{color:var(--bright);}
+.wrap{max-width:1140px;margin:0 auto;padding:68px 20px 48px;}
+.hero{text-align:center;margin-bottom:22px;}
+.hero .kick{display:inline-flex;align-items:center;gap:8px;font:700 11px 'Lato',sans-serif;letter-spacing:2px;color:var(--accent);}
+.hero .kick img{width:26px;height:26px;object-fit:contain;}
+.hero h1{font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.5px;margin:6px 0 0;color:var(--bright);}
+.hero h1 span{color:var(--accent);}
+.hero p{margin:12px auto 0;max-width:620px;font-size:16px;line-height:1.55;color:var(--muted);text-wrap:pretty;}
+.oBtn{white-space:nowrap;font:700 12px 'Lato',sans-serif;letter-spacing:1px;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--border3);background:var(--panel);color:var(--accent);cursor:pointer;}
+.oBtn:hover{border-color:var(--accent);background:var(--tint);}
+.oBtn:focus-visible,.bgGo:focus-visible,#bgCall:focus-visible,.bgsSq:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.themebtn,.backbtn{white-space:nowrap;position:fixed;top:14px;z-index:10000;display:inline-flex;align-items:center;min-height:36px;font:700 12px 'Lato',sans-serif;letter-spacing:1px;padding:8px 14px;border-radius:999px;border:1px solid var(--border3);background:var(--panel);color:var(--accent);text-decoration:none;cursor:pointer;}
+.themebtn{right:14px;} .backbtn{left:14px;}
+#bgStudent{display:none;}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+#bgo{max-width:1100px;width:100%;margin:0 auto;text-align:left;}
+.bgPanel{border:1px solid var(--border);border-top:5px solid var(--green);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:16px;}
+.bgPanel h2,#bgSetup summary{display:flex;align-items:center;gap:10px;font:700 11px 'Lato',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:0 0 10px;}
+#bgSetup summary{cursor:pointer;margin:0;}
+#bgSetup[open] summary{margin-bottom:10px;}
+.bgPanel p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty;}
+.bgPanel p b{color:var(--bright);}
+.bgRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.bgRow label{display:flex;align-items:center;gap:8px;font:700 13px 'Lato',sans-serif;color:var(--muted);}
+#bgList{display:block;width:100%;min-height:220px;font:13px/1.5 'Lato',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--border3);background:var(--panel2);color:var(--bright);resize:vertical;margin:10px 0;}
+#bgCount{font:700 12px 'Lato',sans-serif;color:var(--dim);margin-right:auto;}
+#bgSheet{flex:1;min-width:220px;}
+.bgNote{padding:10px 12px;border:1px solid var(--border);border-left:4px solid var(--green);border-radius:10px;background:var(--tint);}
+a.oBtn{display:inline-flex;align-items:center;text-decoration:none;}
+#bgSheetMsg{font:700 13px 'Lato',sans-serif;min-height:16px;margin:8px 0 0;}
+#bgVocab,#bgSheet,#bgPrintN,#bgCheckN{font:14px 'Lato',sans-serif;padding:8px 10px;min-height:40px;border-radius:8px;border:1px solid var(--border3);background:var(--panel);color:var(--bright);}
+#bgPrintN,#bgCheckN{width:110px;}
+.bgGo,.bgAward{font:900 14px 'Lato',sans-serif;letter-spacing:1px;padding:10px 22px;min-height:44px;border-radius:8px;border:none;background:var(--green);color:var(--onGreen);cursor:pointer;}
+.bgGo:hover{background:var(--green2);}
+.bgAward{margin-top:12px;}
+.bgAward:disabled{opacity:.6;cursor:default;}
+#bgo:not(.live) #bgCaller, #bgo:not(.live) .bgCols, #bgo:not(.live) #bgCalledWrap{display:none;}
+/* Caller = theater marquee: green frame with chasing bulbs, black letterboard sign, term spelled out in letter tiles */
+#bgCaller{position:relative;isolation:isolate;padding:32px 32px 24px;border-radius:22px;background:#008539;color:#ffffff;text-align:center;margin-bottom:16px;box-shadow:0 18px 44px -22px rgba(0,0,0,.55),inset 0 0 0 3px #00612a;}
+#bgCaller > *:not(.mqBulbs){position:relative;z-index:1;}
+.mqBulbs{position:absolute;inset:12px;pointer-events:none;z-index:0;}
+.mqBulbs .b{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff7d1;box-shadow:0 0 6px 2px rgba(255,236,160,.85);animation:mqChase var(--dur,.9s) linear infinite;animation-delay:calc(var(--d,0) * var(--step,.3s));}
+.mqBulbs .c1{--d:1;} .mqBulbs .c2{--d:2;}
+#bgCaller.flash .mqBulbs .b{--dur:.3s;--step:.1s;}
+@keyframes mqChase{0%,30%{opacity:1;}34%,96%{opacity:.22;box-shadow:none;}100%{opacity:1;}}
+.mqSign{background:#000000;border-radius:14px;padding:16px 20px 20px;border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 0 34px rgba(0,133,57,.45),0 6px 0 #00612a;}
+.mqTitle{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 2px;font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:clamp(16px,2vw,22px);letter-spacing:6px;color:#ffffff;}
+.mqTitle::before,.mqTitle::after{content:'';flex:0 1 70px;height:2px;background:linear-gradient(90deg,transparent,#ffffff);}
+.mqTitle::after{transform:scaleX(-1);}
+.bgTop{display:flex;justify-content:space-between;gap:10px;font:700 11px 'Lato',sans-serif;letter-spacing:1.5px;color:#e0e2e2;}
+#bgDef{margin:12px auto 10px;max-width:920px;min-height:2.6em;font-size:clamp(22px,3.2vw,40px);font-weight:700;line-height:1.3;text-wrap:balance;color:#ffffff;}
+#bgDef.pop{animation:bgPop .45s cubic-bezier(.2,.9,.3,1.3);}
+@keyframes bgPop{from{transform:scale(.94);opacity:.15;}to{transform:none;opacity:1;}}
+#bgTerm{min-height:52px;display:flex;justify-content:center;}
+#bgTerm .tw{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;}
+#bgTerm .w{display:inline-flex;gap:4px;}
+#bgTerm .t{display:inline-flex;align-items:center;justify-content:center;min-width:1.05em;height:1.45em;padding:0 .14em;background:#ffffff;color:#000000;border-radius:5px;font:700 clamp(20px,2.8vw,34px)/1 'Neuton','Times New Roman',serif;box-shadow:0 3px 0 #7c7c7d;animation:mqTile .42s cubic-bezier(.2,.9,.3,1.25) both;animation-delay:calc(var(--i) * 40ms);}
+@keyframes mqTile{from{transform:perspective(300px) rotateX(90deg);opacity:0;}to{transform:none;opacity:1;}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+@media (prefers-reduced-motion: reduce){#bgDef.pop,#bgTerm .t,.mqBulbs .b{animation:none;}}
+#bgCaller .bgRow{justify-content:center;margin-top:16px;}
+#bgCall{font:900 18px 'Lato',sans-serif;letter-spacing:1.5px;padding:14px 34px;min-height:56px;border-radius:999px;border:none;background:#ffffff;color:#00612a;cursor:pointer;box-shadow:0 4px 0 #00612a;}
+#bgCall:hover{background:#e8f3ec;}
+#bgCall:active{transform:translateY(2px);box-shadow:0 2px 0 #00612a;}
+#bgCall:disabled{opacity:.5;cursor:not-allowed;}
+#bgCaller .oBtn{color:#ffffff;border-color:rgba(255,255,255,.75);background:transparent;}
+#bgCaller .oBtn:hover{background:rgba(255,255,255,.14);border-color:#ffffff;}
+#bgCaller .oBtn:focus-visible,#bgCall:focus-visible{outline-color:#ffffff;}
+#bgCaller .bgEnd{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);}
+#bgCaller .bgEnd .oBtn{font-size:11px;min-height:36px;padding:6px 12px;}
+.bgsClear{margin-top:14px;font:700 12px 'Lato',sans-serif;letter-spacing:1px;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--border3);background:var(--panel);color:var(--accent);cursor:pointer;}
+.bgCols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-bottom:16px;}
+.bgCols .bgPanel{margin-bottom:0;}
+.bgTog{margin-left:auto;display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-weight:700;color:var(--muted);cursor:pointer;}
+.bgTog input{accent-color:var(--green);}
+#bgCalledList{margin:0;padding-left:28px;display:grid;gap:6px;font-size:15px;line-height:1.45;color:var(--text);max-height:340px;overflow:auto;}
+#bgCalledList b{color:var(--accent);}
+.verdict{margin-top:12px;font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:22px;line-height:1.25;}
+.verdict.good{color:var(--good);} .verdict.bad{color:var(--muted);font:700 14px 'Lato',sans-serif;}
+.bgMini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:12px;max-width:440px;}
+.bgMini span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;font-size:9px;line-height:1.15;border-radius:4px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);overflow:hidden;overflow-wrap:anywhere;}
+.bgMini span.hit{background:var(--tint);color:var(--bright);border-color:var(--green);}
+.bgMini span.line{background:var(--green);color:#ffffff;font-weight:900;border-color:var(--green);}
+body[data-view="student"] > *:not(#bgStudent):not(script):not(.themebtn){display:none !important;}
+body[data-view="student"] #bgStudent{display:block;}
+#bgStudent{min-height:100vh;padding:24px 12px 40px;background:var(--bg);color:var(--text);text-align:center;}
+.bgsHead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;max-width:640px;margin:44px auto 14px;}
+.bgsLogo{display:flex;align-items:center;gap:8px;font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:clamp(28px,7vw,42px);line-height:1;color:var(--bright);}
+.bgsLogo img{width:34px;height:34px;object-fit:contain;}
+.bgsCard{font:700 12px 'Lato',sans-serif;letter-spacing:1.5px;color:var(--dim);}
+.bgsCard b{font-size:26px;color:var(--accent);}
+#bgsGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:640px;margin:0 auto;padding:10px;border-radius:16px;background:#008539;}
+.bgsHdr{font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:clamp(24px,6vw,38px);line-height:1.1;color:#ffffff;}
+.bgsSq{aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:4px;border:none;border-radius:8px;background:#ffffff;color:#000000;font-family:'Lato',sans-serif;font-weight:700;font-size:clamp(9px,2.5vw,14px);line-height:1.15;cursor:pointer;overflow:hidden;overflow-wrap:anywhere;hyphens:auto;}
+.bgsSq.on{background:#00612a;color:#ffffff;box-shadow:inset 0 0 0 3px #ffffff;}
+.bgsSq.free{background:#e0e2e2;color:#000000;font-family:'Neuton','Times New Roman',serif;font-size:clamp(13px,3vw,20px);cursor:default;}
+#bgsWin{min-height:40px;margin-top:16px;font-family:'Neuton','Times New Roman',serif;font-weight:700;font-size:clamp(24px,5vw,34px);color:var(--accent);}
+.bgsNote{max-width:560px;margin:8px auto 0;font-size:15px;line-height:1.5;color:var(--muted);text-wrap:pretty;}
+</style>
+</head>
+<body>
+<a class="backbtn" href="index.html">← GAME CARD</a>
+<button id="themeToggle" class="themebtn" onclick="__toggleTheme()">LIGHT</button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bgStudent">
+  <div class="bgsHead"><div class="bgsLogo"><img src="assets/logo/sf-lion-green.png?v=40.4.0" alt="">Vocab Bingo</div><div class="bgsCard"><span id="bgsGame"></span> · CARD <b id="bgsNum"></b></div></div>
+  <div id="bgsGrid"></div>
+  <div id="bgsWin" aria-live="polite"></div>
+  <button class="bgsClear" id="bgsClear" type="button">CLEAR MY CARD</button>
+  <p class="bgsNote">Tap a term when your teacher reads its definition. Five in a row across, down, or corner to corner is BINGO. Then tell your teacher your card number.</p>
+</div>
+<main class="wrap">
+  <div class="hero"><div class="kick"><img src="assets/logo/sf-lion-green.png?v=40.4.0" alt="">SOUTH FAYETTE LIONS · CLASSROOM GAMES</div><h1>Vocab <span>Bingo</span></h1><p>Students play on their own devices or on printed cards. You read the definitions, and the first student with five in a row wins.</p></div>
+  <div id="bgo">
+    <div id="bgCaller">
+      <div class="mqSign">
+        <div class="bgTop"><span id="bgCalledN"></span><span id="bgGameId"></span></div>
+        <div class="mqTitle">NOW CALLING</div>
+        <div id="bgDef" aria-live="polite"></div>
+        <div id="bgTerm"></div>
+      </div>
+      <div class="bgRow"><button id="bgCall" onclick="BG.call()">CALL NEXT</button><button class="oBtn" id="bgReveal" onclick="BG.reveal()">SHOW TERM</button></div>
+      <div class="bgRow bgEnd"><button class="oBtn" onclick="BG.again(true)" title="Clear the called list and play again. Everyone keeps the same card.">PLAY AGAIN · SAME CARDS</button><button class="oBtn" onclick="BG.again(false)" title="Same terms, but every card changes. Share the new student link and reprint paper cards.">PLAY AGAIN · NEW CARDS</button><button class="oBtn" onclick="BG.end()">END GAME</button></div>
+    </div>
+    <details id="bgSetup" class="bgPanel" open>
+      <summary>Word list</summary>
+      <p>One term per line: <b>term | definition</b>. You need at least 24 terms. Student cards show the terms; you read the definitions.</p>
+      <div class="bgRow"><label>Add course vocab <select id="bgVocab"><option value="">Choose a unit…</option><optgroup label="Cyber 1"><option value="c1:all">Cyber 1 · all units</option><option value="c1:1">Cyber 1 · Unit 1: What is Cybersecurity?</option><option value="c1:2">Cyber 1 · Unit 2: Digital Footprint &amp; Cyber Hygiene</option><option value="c1:3">Cyber 1 · Unit 3: Social Engineering</option><option value="c1:4">Cyber 1 · Unit 4: Computer Number Systems</option><option value="c1:5">Cyber 1 · Unit 5: OS Basics &amp; Command Lines</option><option value="c1:6">Cyber 1 · Unit 6: Network Basics</option><option value="c1:7">Cyber 1 · Unit 7: Cyber Threats</option><option value="c1:8">Cyber 1 · Unit 8: Intro to Security Controls</option><option value="c1:9">Cyber 1 · Unit 9: Cryptology</option><option value="c1:10">Cyber 1 · Unit 10: Cyber Competitions</option><option value="c1:11">Cyber 1 · Unit 11: Intro to Cyber Frameworks</option></optgroup><optgroup label="Cyber 2"><option value="c2:all">Cyber 2 · all units</option><option value="c2:1">Cyber 2 · Unit 1: Introduction to Modern Cybersecurity</option><option value="c2:2">Cyber 2 · Unit 2: Social Engineering</option><option value="c2:3">Cyber 2 · Unit 3: Organizational Security</option><option value="c2:4">Cyber 2 · Unit 4: Cybersecurity in Physical Spaces</option><option value="c2:5">Cyber 2 · Unit 5: Network Attacks and Vulnerabilities</option><option value="c2:6">Cyber 2 · Unit 6: Protecting Networks</option><option value="c2:7">Cyber 2 · Unit 7: Device and Password Vulnerabilities and Attacks</option><option value="c2:8">Cyber 2 · Unit 8: Protecting Devices</option><option value="c2:9">Cyber 2 · Unit 9: Cyber Competitions</option><option value="c2:10">Cyber 2 · Unit 10: Application and Data Attacks and Vulnerabilities</option><option value="c2:11">Cyber 2 · Unit 11: Protecting Applications and Data</option><option value="c2:12">Cyber 2 · Unit 12: Cryptography</option><option value="c2:13">Cyber 2 · Unit 13: Preparing for Your Future</option></optgroup></select></label></div>
+      <div class="bgRow" style="margin-top:12px;"><label for="bgSheet">Google Sheet link</label></div>
+      <div class="bgRow" style="margin-top:6px;"><input id="bgSheet" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" spellcheck="false"><button class="oBtn" onclick="BG.importSheet()">IMPORT</button><a class="oBtn" id="bgCopyEx" target="_blank" rel="noopener">COPY EXAMPLE SHEET</a><label class="oBtn" style="cursor:pointer;">UPLOAD CSV<input type="file" accept=".csv,.tsv,.txt" onchange="BG.uploadCsv(this)" style="position:absolute;width:1px;height:1px;opacity:0;"></label></div>
+      <p class="bgNote" style="margin-top:10px;">The sheet needs two columns, <b>Term</b> and <b>Definition</b>, with at least 24 rows. Before you import, share it: <b>Share → General access → Anyone with the link · Viewer</b>. Sheets shared only with South Fayette won't load.</p>
+      <div id="bgSheetMsg" aria-live="polite"></div>
+      <textarea id="bgList" spellcheck="false" aria-label="Bingo word list"></textarea>
+      <div class="bgRow"><span id="bgCount"></span><button class="oBtn" onclick="BG.sample()">USE SAMPLE LIST</button><button class="oBtn" onclick="BG.clear()">CLEAR</button><button class="bgGo" onclick="BG.newGame()">START NEW GAME</button></div>
+    </details>
+    <div class="bgCols">
+      <div class="bgPanel"><h2>Students join</h2><p>Share the link in Classroom, Canvas, or email. Every student gets a different card, numbered 201 to 999.</p><div class="bgRow"><button class="oBtn" onclick="BG.copyLink(this)">COPY STUDENT LINK</button></div><p style="margin-top:14px;">No devices? Print paper cards, numbered from 1.</p><div class="bgRow"><input id="bgPrintN" type="number" min="1" max="200" value="30" aria-label="Number of cards to print"><button class="oBtn" onclick="BG.print()">PRINT CARDS</button></div></div>
+      <div class="bgPanel"><h2>Check a bingo</h2><p>Type the winner's card number. The page checks it against the called list.</p><div class="bgRow"><input id="bgCheckN" type="number" min="1" max="999" placeholder="Card #" aria-label="Card number"><button class="oBtn" onclick="BG.check()">CHECK CARD</button></div><div id="bgCheckOut"></div></div>
+    </div>
+    <div class="bgPanel" id="bgCalledWrap"><h2>Called so far <label class="bgTog"><input type="checkbox" id="bgShowAns" onchange="BG.renderCalled()"> show terms</label></h2><ol id="bgCalledList"></ol></div>
+  </div>
+</main>
+<script>
+var RM = function(){ try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){ return false; } };
+var AC = null;
+function tone(freq, dur, type, vol, delay){
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    var t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .08, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + dur + .02); } catch(e){}
+}
+function sndWin(){ [523, 659, 784, 1047].forEach(function(f, i){ tone(f, .35, 'triangle', .1, i * .13); }); }
+function fireConfetti(){
+  if (RM()) return; var cv = document.getElementById('fx'), x = cv.getContext('2d'), W = cv.width = innerWidth, H = cv.height = innerHeight, P = [], C = ['#008539','#00612a','#5fd08e','#000000','#7c7c7d','#e0e2e2'];
+  for (var i = 0; i < 160; i++){ var a = Math.random() * 6.28, s = 4 + Math.random() * 10; P.push({x: W / 2, y: H * .35, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, s: 6 + Math.random() * 8, c: C[i % C.length], l: 1}); }
+  (function f(){ x.clearRect(0, 0, W, H); var on = 0;
+    P.forEach(function(p){ if (p.l <= 0) return; on++; p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= .007;
+      x.globalAlpha = Math.max(0, Math.min(1, p.l * 1.5)); x.fillStyle = p.c; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    if (on) requestAnimationFrame(f); else x.clearRect(0, 0, W, H); })();
+}
+window.BG = (function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = 'bingo-game-v1', LKEY = 'bingo-list-v1', G = null;
+  var DEFAULT = [
+    'Sun | The star at the center of our solar system',
+    'Moon | It circles the Earth and lights up the night sky',
+    'Ocean | A very large body of salt water',
+    'Desert | A dry place that gets very little rain',
+    'Volcano | A mountain that can erupt with hot lava',
+    'Rainbow | An arc of colors in the sky after rain',
+    'Winter | The coldest season of the year',
+    'Thunder | The loud boom you hear during a storm',
+    'Breakfast | The first meal of the day',
+    'Pizza | A round, flat food topped with sauce and cheese and cut into slices',
+    'Refrigerator | A kitchen appliance that keeps food cold',
+    'Toothbrush | What you use to clean your teeth',
+    'Umbrella | You open it to stay dry in the rain',
+    'Clock | It tells you what time it is',
+    'Calendar | A chart that shows the days and months of the year',
+    'Thermometer | A tool that measures temperature',
+    'Map | A drawing that shows where places are',
+    'Dictionary | A book that tells you what words mean',
+    'Library | A place where you can borrow books',
+    'Teacher | A person who helps students learn',
+    'Doctor | A person who helps you when you are sick',
+    'Firefighter | A person who puts out fires',
+    'Hospital | A building where sick or injured people get care',
+    'Airplane | A machine with wings that flies people through the sky',
+    'Bicycle | A two-wheeled ride you power with pedals',
+    'Piano | A musical instrument with black and white keys',
+    'Birthday | The day each year you celebrate being born',
+    'Snowman | A figure built out of snow with a carrot nose',
+    'Triangle | A shape with three sides',
+    'Penguin | A black-and-white bird that swims but cannot fly',
+    'Elephant | The largest land animal with a long trunk',
+    'Spider | A small creature with eight legs that spins webs',
+    'Lion | A big cat known as the King of the Jungle, and the South Fayette mascot'
+  ].join('\n');
+  var EXAMPLE_SHEET = '10fmniuiFqslBqY_vlLcyvk1rkb4SXH8a_NFnxP3x0qM', SKEY = 'bingo-sheet-v1';
+  function csvRows(txt){   // RFC 4180: quoted cells may hold commas, quotes ("") and line breaks
+    var rows = [], row = [], cell = '', q = false, s = String(txt || '').replace(/^﻿/, '');
+    for (var i = 0; i < s.length; i++){ var ch = s[i];
+      if (q){ if (ch === '"'){ if (s[i + 1] === '"'){ cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+      if (ch === '"') q = true; else if (ch === ',' || ch === '\t') { row.push(cell); cell = ''; }
+      else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && s[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += ch; }
+    if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function csvToList(txt){   // Term, Definition columns (a header row is skipped) -> "term | definition" lines
+    var out = [];
+    csvRows(txt).forEach(function(r, i){ var c = r.map(function(x){ return String(x).replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (c.length < 2) return; if (i === 0 && /^terms?$/i.test(c[0])) return; out.push(c[0].replace(/\|/g, '/') + ' | ' + c.slice(1).join(', ')); });
+    return out;
+  }
+  function sheetUrls(u){
+    u = String(u || '').trim(); var g = (u.match(/[#&?]gid=(\d+)/) || [])[1], m = u.match(/\/spreadsheets\/d\/e\/([\w-]+)/);
+    if (m) return ['https://docs.google.com/spreadsheets/d/e/' + m[1] + '/pub?output=csv' + (g ? '&gid=' + g : '')];
+    m = u.match(/\/spreadsheets\/d\/([\w-]+)/); if (!m) return null;
+    return ['https://docs.google.com/spreadsheets/d/' + m[1] + '/export?format=csv&gid=' + (g || '0'), 'https://docs.google.com/spreadsheets/d/' + m[1] + '/gviz/tq?tqx=out:csv&headers=0&gid=' + (g || '0')];
+  }
+  function say(msg, bad){ var el = $('bgSheetMsg'); el.textContent = msg; el.style.color = bad ? '#ff4d6d' : 'var(--dim)'; }
+  function useList(lines, from){
+    if (!lines.length){ say('No terms found in ' + from + '. Use two columns: Term, Definition.', true); return; }
+    if ($('bgList').value.trim() && !confirm('Replace the word list with the ' + lines.length + ' terms from ' + from + '?')) { say(''); return; }
+    $('bgList').value = lines.join('\n'); store(LKEY, $('bgList').value); var n = count();
+    say('Imported ' + lines.length + ' terms from ' + from + '.' + (n < 24 ? ' Bingo needs at least 24.' : ' Press START NEW GAME when ready.'), n < 24);
+  }
+  function importSheet(){
+    var u = $('bgSheet').value.trim(), urls = sheetUrls(u); store(SKEY, u);
+    if (!urls){ say('That doesn’t look like a Google Sheets link. Copy it from the address bar of the sheet.', true); return; }
+    say('Loading the sheet…');
+    (function next(i){
+      if (i >= urls.length){ say('Couldn’t read the sheet. In Google Sheets click Share → General access → Anyone with the link (Viewer), then press IMPORT again.', true); return; }
+      fetch(urls[i], { cache: 'no-store' }).then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+        if (t && !/^\s*<(!doctype|html)/i.test(t)) useList(csvToList(t), 'the sheet'); else next(i + 1); }).catch(function(){ next(i + 1); });
+    })(0);
+  }
+  function uploadCsv(inp){
+    var f = inp.files && inp.files[0]; if (!f) return; var rd = new FileReader();
+    rd.onload = function(){ useList(csvToList(rd.result), f.name); inp.value = ''; }; rd.readAsText(f);
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function store(k, v){ try{ localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); }catch(e){} }
+  function parse(txt){
+    var seen = {}, out = [];
+    String(txt || '').split(/\r?\n/).forEach(function(line){
+      var m = line.match(/^\s*(.+?)\s*(?:\||\t|\s[\u2014\u2013-]\s)\s*(.+?)\s*$/);
+      if (!m) return; var k = m[1].toLowerCase(); if (seen[k]) return; seen[k] = 1; out.push({t:m[1], d:m[2]});
+    });
+    return out;
+  }
+  function seedOf(str){ var h = 1779033703 ^ str.length; for (var i = 0; i < str.length; i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return (h ^= h >>> 16) >>> 0; }
+  function rng(str){ var a = seedOf(str); return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0)/4294967296; }; }
+  function cardFor(id, n, count){
+    var r = rng(id + ':' + n), idx = []; for (var i = 0; i < count; i++) idx.push(i);
+    for (var j = idx.length - 1; j > 0; j--){ var k = Math.floor(r()*(j + 1)), tmp = idx[j]; idx[j] = idx[k]; idx[k] = tmp; }
+    var c = idx.slice(0, 24); c.splice(12, 0, -1); return c;
+  }
+  var LINES = (function(){ var L = []; for (var i = 0; i < 5; i++){ L.push([0,1,2,3,4].map(function(c){ return i*5 + c; })); L.push([0,1,2,3,4].map(function(r){ return r*5 + i; })); } L.push([0,6,12,18,24]); L.push([4,8,12,16,20]); return L; })();
+  function wins(hit){ return LINES.filter(function(l){ return l.every(function(p){ return hit[p]; }); }); }
+  function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function dec(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  try{ G = JSON.parse(read(KEY) || 'null'); }catch(e){ G = null; }
+  function count(){ var n = parse($('bgList').value).length, el = $('bgCount'); el.textContent = n + ' term' + (n === 1 ? '' : 's') + (n < 24 ? ' · need at least 24' : ''); el.style.color = n < 24 ? '#ff4d6d' : ''; return n; }
+  function tiles(t){   // marquee letter tiles for the revealed term (re-animates only when the term changes)
+    var el = $('bgTerm'); if (el.getAttribute('data-t') === t) return; el.setAttribute('data-t', t);
+    var i = 0; el.innerHTML = t ? '<span class="sr">' + esc(t) + '</span><span class="tw" aria-hidden="true">' + t.split(/\s+/).filter(Boolean).map(function(w){
+      return '<span class="w">' + Array.from(w).map(function(ch){ return '<span class="t" style="--i:' + (i++) + '">' + esc(ch) + '</span>'; }).join('') + '</span>'; }).join('') + '</span>' : '';
+  }
+  function render(){
+    $('bgo').classList.toggle('live', !!G); if (!G) return;
+    $('bgCalledN').textContent = G.called.length + ' / ' + G.terms.length + ' CALLED';
+    $('bgGameId').textContent = 'GAME ' + G.id;
+    $('bgDef').textContent = G.cur >= 0 ? G.terms[G.cur].d : 'Press CALL NEXT (or Space) to read the first definition.';
+    tiles(G.shown && G.cur >= 0 ? G.terms[G.cur].t : '');
+    $('bgReveal').textContent = G.shown ? 'HIDE TERM' : 'SHOW TERM'; $('bgReveal').disabled = G.cur < 0;
+    $('bgCall').disabled = G.called.length >= G.terms.length;
+    renderCalled();
+  }
+  function renderCalled(){
+    if (!G) return; var ans = $('bgShowAns').checked;
+    $('bgCalledList').innerHTML = G.called.length ? G.called.map(function(i){ var x = G.terms[i]; return '<li>' + (ans ? '<b>' + esc(x.t) + '</b> · ' : '') + esc(x.d) + '</li>'; }).join('') : '<li style="list-style:none;margin-left:-28px;color:var(--faint);">Nothing called yet.</li>';
+  }
+  function newGame(){
+    var list = parse($('bgList').value);
+    if (list.length < 24){ alert('Bingo needs at least 24 terms (you have ' + list.length + ').'); return; }
+    if (G && G.called.length && !confirm('Start a new game? The called list resets and old student cards will no longer match.')) return;
+    var id = ''; for (var i = 0; i < 5; i++) id += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)];
+    G = {id:id, terms:list, called:[], cur:-1, shown:false, awarded:[]}; store(KEY, G);
+    $('bgSetup').open = false; $('bgCheckOut').innerHTML = ''; render(); tone(660, .1, 'triangle', .08);
+  }
+  function newId(){ var id = ''; for (var i = 0; i < 5; i++) id += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]; return id; }
+  function again(same){   // replay with the game's own terms (not whatever is in the word list box)
+    if (!G) return;
+    if (same && !confirm('Play again with the same cards?\n\nThe called list clears. Students keep their cards and tap CLEAR MY CARD. Paper cards still work (hand out fresh copies or have students erase their marks).')) return;
+    if (!same && !confirm('Play again with new cards?\n\nSame terms, but every card changes. Copy the new student link for students and reprint any paper cards.')) return;
+    G = {id: same ? G.id : newId(), terms: G.terms, called: [], cur: -1, shown: false, awarded: []}; store(KEY, G);
+    $('bgCheckOut').innerHTML = ''; $('bgCheckN').value = ''; render(); tone(660, .1, 'triangle', .08);
+  }
+  function end(){
+    if (!G) return;
+    if (!confirm('End game ' + G.id + '?\n\nThe called list clears and the caller closes. Your word list stays, so you can start a new game from it.')) return;
+    if (!$('bgList').value.trim()){ $('bgList').value = G.terms.map(function(x){ return x.t + ' | ' + x.d; }).join('\n'); store(LKEY, $('bgList').value); }
+    G = null; store(KEY, 'null');
+    $('bgCheckOut').innerHTML = ''; $('bgSetup').open = true; count(); render(); window.scrollTo(0, 0);
+  }
+  function call(){
+    if (!G) return; var left = []; for (var i = 0; i < G.terms.length; i++) if (G.called.indexOf(i) < 0) left.push(i);
+    if (!left.length){ $('bgDef').textContent = 'Every term has been called.'; return; }
+    var pick = left[Math.floor(Math.random()*left.length)]; G.called.push(pick); G.cur = pick; G.shown = false; store(KEY, G);
+    render(); var d = $('bgDef'); d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
+    var cl = $('bgCaller'); cl.classList.remove('flash'); void cl.offsetWidth; cl.classList.add('flash'); clearTimeout(call.ft); call.ft = setTimeout(function(){ cl.classList.remove('flash'); }, 1500);
+    tone(784, .12, 'triangle', .1); tone(1175, .2, 'triangle', .08, .1);
+  }
+  function reveal(){ if (!G || G.cur < 0) return; G.shown = !G.shown; store(KEY, G); render(); }
+  function link(){ return location.href.split('#')[0].split('?')[0] + '#bingo-play=' + enc({i:G.id, t:G.terms.map(function(x){ return x.t; })}); }
+  function copyLink(btn){
+    if (!G) return; var url = link(), done = function(){ btn.textContent = 'COPIED ✓'; setTimeout(function(){ btn.textContent = 'COPY STUDENT LINK'; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function(){ prompt('Copy this link for your students:', url); });
+    else prompt('Copy this link for your students:', url);
+  }
+  function print(){
+    if (!G) return; var n = Math.max(1, Math.min(200, parseInt($('bgPrintN').value, 10) || 30)), w = window.open('', '_blank');
+    if (!w){ alert('Allow pop-ups for this page to print cards.'); return; }
+    var cards = '';
+    for (var k = 1; k <= n; k++){
+      var c = cardFor(G.id, k, G.terms.length);
+      cards += '<div class="card"><div class="hd"><b>VOCAB BINGO</b><span>Game ' + G.id + ' · Card #' + k + '</span></div><table><tr>' + 'BINGO'.split('').map(function(L){ return '<th>' + L + '</th>'; }).join('') + '</tr>';
+      for (var r = 0; r < 5; r++){ cards += '<tr>'; for (var cc = 0; cc < 5; cc++){ var i = c[r*5 + cc]; cards += '<td' + (i < 0 ? ' class="free"' : '') + '>' + (i < 0 ? 'FREE' : esc(G.terms[i].t)) + '</td>'; } cards += '</tr>'; }
+      cards += '</table></div>';
+    }
+    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bingo cards · Game ' + G.id + '</title><style>body{font-family:Arial,sans-serif;margin:0;padding:.4in;color:#000}.card{page-break-inside:avoid;margin:0 auto .45in;max-width:6.5in}.card:nth-child(2n){page-break-after:always}.hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.hd b{font-size:20pt;letter-spacing:2px}.hd span{font-size:11pt}table{width:100%;border-collapse:collapse;table-layout:fixed}th{font-size:18pt;padding:3px;border:2px solid #000;background:#eee}td{height:.72in;border:2px solid #000;text-align:center;vertical-align:middle;font-size:10pt;font-weight:bold;padding:3px;word-wrap:break-word}td.free{background:#ddd;font-size:13pt}</style></head><body>' + cards + '<scr' + 'ipt>window.onload=function(){window.print();};</scr' + 'ipt></body></html>');
+    w.document.close();
+  }
+  function check(){
+    if (!G) return; var n = parseInt($('bgCheckN').value, 10), out = $('bgCheckOut');
+    if (!(n >= 1 && n <= 999)){ out.innerHTML = '<div class="verdict bad">Enter a card number from 1 to 999.</div>'; return; }
+    var c = cardFor(G.id, n, G.terms.length), hit = c.map(function(i){ return i < 0 || G.called.indexOf(i) >= 0; }), w = wins(hit), onLine = {};
+    w.forEach(function(l){ l.forEach(function(p){ onLine[p] = 1; }); });
+    var mini = '<div class="bgMini">' + c.map(function(i, p){ return '<span class="' + (onLine[p] ? 'line' : hit[p] ? 'hit' : '') + '">' + (i < 0 ? 'FREE' : esc(G.terms[i].t)) + '</span>'; }).join('') + '</div>';
+    var marked = hit.filter(Boolean).length - 1;
+    if (w.length){
+      out.innerHTML = '<div class="verdict good">BINGO! Card #' + n + ' is a winner.</div>' + mini;
+      sndWin(); fireConfetti();
+    } else out.innerHTML = '<div class="verdict bad">Not yet. Card #' + n + ' has ' + marked + ' called square' + (marked === 1 ? '' : 's') + ' and no full line.</div>' + mini;
+  }
+  function loadVocab(c, cb){ var g = c === 'c1' ? 'CY1_VOCAB' : 'CY2_VOCAB'; if (window[g]) return cb(window[g]); var sc = document.createElement('script'); sc.src = (c === 'c1' ? 'vocab-cyber1.js' : 'vocab-cyber2.js'); sc.onload = function(){ cb(window[g]); }; sc.onerror = function(){ alert('Could not load the course vocabulary.'); }; document.head.appendChild(sc); }
+  function enter(){
+    if (!enter.done){
+      enter.done = true; var saved = read(LKEY);
+      $('bgList').value = saved != null ? saved : (G ? G.terms.map(function(x){ return x.t + ' | ' + x.d; }).join('\n') : DEFAULT);
+      $('bgList').addEventListener('input', function(){ store(LKEY, $('bgList').value); count(); });
+      $('bgCheckN').addEventListener('keydown', function(e){ if (e.key === 'Enter') check(); });
+      $('bgSheet').value = read(SKEY) || ''; $('bgSheet').addEventListener('keydown', function(e){ if (e.key === 'Enter') importSheet(); });
+      $('bgCopyEx').href = 'https://docs.google.com/spreadsheets/d/' + EXAMPLE_SHEET + '/copy';
+      var s = $('bgVocab');
+      if (s) s.addEventListener('change', function(){
+        var pv = s.value.split(':'), v = pv[1]; if (!v) return;
+        loadVocab(pv[0], function(V){
+          if (!V) return; var seen = {};
+          parse($('bgList').value).forEach(function(x){ seen[x.t.toLowerCase()] = 1; });
+          var add = V.terms.filter(function(t){ return (v === 'all' || String(t.m) === v) && !seen[t.t.toLowerCase()]; }).map(function(t){ return t.t + ' | ' + t.d; });
+          var cur = $('bgList').value.replace(/\s+$/, ''); $('bgList').value = (cur ? cur + '\n' : '') + add.join('\n');
+          store(LKEY, $('bgList').value); count(); s.value = '';
+        });
+      });
+      if (G) $('bgSetup').open = false;
+    }
+    count(); render();
+  }
+  function student(payload){
+    var data = null; try{ data = dec(payload); }catch(e){}
+    document.body.setAttribute('data-view', 'student');
+    if (!data || !data.i || !data.t || data.t.length < 24){ $('bgsWin').textContent = 'This bingo link is broken. Ask your teacher for a new one.'; return; }
+    var k = 'bingo-card-' + data.i, num = parseInt(read(k), 10);
+    if (!(num >= 201 && num <= 999)){ num = 201 + Math.floor(Math.random()*799); store(k, String(num)); }
+    var marks = {}; try{ marks = JSON.parse(read(k + '-m') || '{}'); }catch(e){}
+    var c = cardFor(data.i, num, data.t.length);
+    $('bgsNum').textContent = '#' + num; $('bgsGame').textContent = 'GAME ' + data.i;
+    $('bgsGrid').innerHTML = 'BINGO'.split('').map(function(L){ return '<div class="bgsHdr">' + L + '</div>'; }).join('') +
+      c.map(function(i, p){ return i < 0 ? '<div class="bgsSq free">FREE</div>' : '<button class="bgsSq' + (marks[p] ? ' on' : '') + '" data-p="' + p + '" aria-pressed="' + (!!marks[p]) + '">' + esc(data.t[i]) + '</button>'; }).join('');
+    var won = false;
+    function judge(){
+      var hit = c.map(function(i, p){ return i < 0 || !!marks[p]; }), w = wins(hit);
+      $('bgsWin').textContent = w.length ? 'BINGO! Tell your teacher: card #' + num : '';
+      if (w.length && !won){ won = true; if (typeof fireConfetti === 'function') fireConfetti(true); tone(784, .15, 'triangle', .1); tone(1047, .3, 'triangle', .1, .12); }
+      if (!w.length) won = false;
+    }
+    $('bgsGrid').addEventListener('click', function(e){
+      var b = e.target.closest('.bgsSq[data-p]'); if (!b) return; var p = b.getAttribute('data-p');
+      if (marks[p]) delete marks[p]; else marks[p] = 1;
+      b.classList.toggle('on', !!marks[p]); b.setAttribute('aria-pressed', !!marks[p]); store(k + '-m', marks);
+      tone(marks[p] ? 900 : 500, .04, 'square', .04); judge();
+    });
+    $('bgsClear').addEventListener('click', function(){
+      if (!Object.keys(marks).length || !confirm('Clear every mark on your card?')) return;
+      marks = {}; store(k + '-m', marks);
+      Array.prototype.forEach.call(document.querySelectorAll('.bgsSq[data-p]'), function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      judge();
+    });
+    judge();
+  }
+  document.addEventListener('keydown', function(e){
+    if (document.body.getAttribute('data-mode') !== 'bingo' || document.body.getAttribute('data-view') !== 'game') return;
+    var tg = e.target.tagName; if (tg === 'SELECT' || tg === 'INPUT' || tg === 'BUTTON' || tg === 'TEXTAREA' || tg === 'SUMMARY') return;
+    if (e.code === 'Space'){ e.preventDefault(); if (!e.repeat) call(); }
+  });
+  if ((location.hash || '').indexOf('#bingo-play=') === 0) student(location.hash.slice(12));
+  return {enter:enter, again:again, end:end, importSheet:importSheet, uploadCsv:uploadCsv, call:call, reveal:reveal, newGame:newGame, copyLink:copyLink, print:print, check:check, renderCalled:renderCalled,
+    sample:function(){ if ($('bgList').value.trim() && !confirm('Replace the word list with the sample list?')) return; $('bgList').value = DEFAULT; store(LKEY, DEFAULT); count(); },
+    clear:function(){ if ($('bgList').value.trim() && !confirm('Clear the word list?')) return; $('bgList').value = ''; store(LKEY, ''); count(); }};
+})();
+
+/* Marquee bulbs around the caller: rebuilt to fit whenever the caller changes size. */
+(function(){
+  var cl = document.getElementById('bgCaller'); if (!cl) return;
+  var box = document.createElement('div'); box.className = 'mqBulbs'; box.setAttribute('aria-hidden', 'true'); cl.insertBefore(box, cl.firstChild);
+  var lastW = 0, lastH = 0;
+  function build(){
+    var w = box.clientWidth, h = box.clientHeight; if (!w || !h || (w === lastW && h === lastH)) return; lastW = w; lastH = h;
+    var gap = 26, nx = Math.max(2, Math.round(w / gap)), ny = Math.max(2, Math.round(h / gap)), pts = [], i;
+    for (i = 0; i < nx; i++) pts.push([i * w / nx, 0]);
+    for (i = 0; i < ny; i++) pts.push([w, i * h / ny]);
+    for (i = 0; i < nx; i++) pts.push([w - i * w / nx, h]);
+    for (i = 0; i < ny; i++) pts.push([0, h - i * h / ny]);
+    box.innerHTML = pts.map(function(p, k){ return '<span class="b c' + (k % 3) + '" style="left:' + p[0].toFixed(1) + 'px;top:' + p[1].toFixed(1) + 'px"></span>'; }).join('');
+  }
+  if (window.ResizeObserver) new ResizeObserver(build).observe(cl); else window.addEventListener('resize', build);
+  build();
+})();
+
+/* registry used by setMode */
+window.EXTRA_MODES = {
+  lockers:{title:'Mystery Lockers', lead:'Pick a locker and open it. The color inside shows the prize tier.', verb:'Pick for', enter:function(){ LK.enter(); }, leave:function(){}},
+  claw:{title:'Claw Machine', lead:'Steer the claw, drop it, and grab a capsule. If it slips, drop again.', verb:'Grab for', enter:function(){ CL.enter(); }, leave:function(){ CL.stop(); }}
+};
+if (document.body.getAttribute('data-view') !== 'student'){ document.body.setAttribute('data-mode', 'bingo'); document.body.setAttribute('data-view', 'game'); BG.enter(); }
+</script>
+<script>(function(){var K='bingo-theme',r=document.documentElement,b=document.getElementById('themeToggle');function lbl(){if(b)b.textContent=r.getAttribute('data-theme')==='light'?'◐ DARK':'◑ LIGHT';}window.__toggleTheme=function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem(K,t);}catch(e){}lbl();};lbl();})();</script>
+</body>
+</html>

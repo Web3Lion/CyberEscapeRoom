@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/games",
+      "destination": "/games/",
+      "permanent": true
+    }
+  ]
+}
