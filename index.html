@@ -196,6 +196,43 @@ input.t:focus{outline:4px solid var(--sun);}
   50%{transform:scale(1.16);box-shadow:4px 4px 0 #000,0 0 0 6px #FFF6C7,0 0 44px 20px rgba(255,240,150,1);}}
 .ico.vaulti:hover .tile,.ico.vaulti:focus-visible .tile{animation-play-state:paused;transform:rotate(-6deg) scale(1.14);}
 @media (prefers-reduced-motion:reduce){.ico.vaulti .tile{animation:none;box-shadow:4px 4px 0 #000,0 0 0 6px rgba(255,210,63,.45),0 0 24px 8px rgba(255,236,140,.9);}}
+.shr-help{margin:0 0 10px;color:var(--muted);font-size:15px;}
+.shr-step{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font-weight:900;}
+.shr-step em{font-style:normal;background:var(--kelly);color:#fff;border:2px solid #000;padding:1px 8px;font-size:13px;white-space:nowrap;}
+.shr-step.off{opacity:.45;}
+.shr-box{overflow-x:auto;padding:12px 4px 18px;}
+.shr{display:flex;gap:6px;justify-content:center;width:max-content;margin:0 auto;transition:gap .3s;}
+.shr-strip{position:relative;width:56px;height:220px;overflow:hidden;padding:0;border:0;background:none;cursor:pointer;color:#111;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.55));transition:transform .2s;}
+.shr-strip:disabled{cursor:default;opacity:1;color:#111;}
+.shr-strip:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+.shr-strip.sel{transform:translateY(-12px)!important;filter:drop-shadow(0 0 6px var(--sky)) drop-shadow(3px 4px 0 #000);}
+.shr-note{position:absolute;top:0;width:336px;height:220px;color:#111;background:#FFF7A8;background-image:repeating-linear-gradient(transparent 0 27px,rgba(47,123,255,.18) 27px 28px);padding:16px 18px;text-align:center;pointer-events:none;}
+.shr-note .hand{font:400 18px/1.2 var(--marker);margin:0;}
+.shr-note .bin{font:700 21px/1.35 var(--mono);letter-spacing:.32em;margin-top:12px;}
+.shr.done{gap:0;filter:drop-shadow(4px 5px 0 #000);}
+.shr.done .shr-strip{transform:none!important;filter:none;}
+.sb-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;}
+.sb-sw{display:flex;flex-direction:column;align-items:center;gap:6px;background:#1B1B1B;color:#fff;border:3px solid #000;padding:8px 2px 6px;cursor:pointer;font:inherit;min-height:116px;}
+.sb-sw small{font:700 12px var(--mono);color:#CFCFCF;}
+.sb-lv{width:24px;height:50px;border-radius:14px;background:#444;border:2px solid #000;position:relative;}
+.sb-lv::after{content:"";position:absolute;left:2px;right:2px;height:21px;bottom:2px;border-radius:10px;background:#BDBDBD;transition:bottom .15s,background .15s;}
+.sb-sw.on .sb-lv{background:var(--kelly);}
+.sb-sw.on .sb-lv::after{bottom:25px;background:#fff;}
+.sb-bit{font:700 19px var(--mono);}
+.sb-sw.on .sb-bit{color:var(--sun);}
+.sb-sw:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+.sb-read{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 10px;}
+.sb-lamp{display:grid;place-items:center;width:70px;height:70px;background:#000;color:var(--sun);font:700 42px var(--mono);box-shadow:4px 4px 0 var(--kelly);}
+.sb-sum{font-weight:900;}
+.sb-sum span{font-family:var(--mono);}
+.sb-slots{display:flex;gap:8px;}
+.sb-slot{width:50px;height:56px;display:grid;place-items:center;border:3px dashed #000;background:#fff;font:400 30px var(--marker);color:#000;}
+.sb-slot.got{border-style:solid;background:var(--sun);animation:sbpop .35s;}
+@keyframes sbpop{50%{transform:scale(1.18);}}
+.sb-chart{font-size:13px;color:var(--muted);margin:10px 0 0;}
+.sb-win{margin:12px 0 0;background:var(--kelly);color:#fff;border:3px solid #000;padding:8px 12px;font-weight:900;}
+@media (max-width:480px){.sb-board{gap:3px;}.sb-sw{min-height:100px;}.sb-slot{width:42px;height:48px;}}
+@media (prefers-reduced-motion:reduce){.sb-slot.got{animation:none;}.shr,.shr-strip{transition:none;}}
 .ico .badge{position:absolute;top:-10px;right:-12px;background:var(--coral);color:#fff;font-size:11px;font-weight:900;border:2px solid #000;border-radius:999px;padding:1px 6px;}
 .taskbar{position:absolute;left:0;right:0;bottom:0;height:62px;background:#fff;border-top:4px solid #000;display:flex;align-items:center;gap:12px;padding:0 14px;z-index:800;}
 .taskbar .brand{font-family:var(--marker);color:var(--kelly);font-size:22px;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;}
@@ -687,7 +724,7 @@ body.on-desk .wall::after{display:none;}
     <div class="roe-cols">
       <section class="roe-box in"><h2>In scope: you have permission</h2><ul>
         <li>Leo’s computer in this game: his desktop, files, VAULT and network console</li>
-        <li>Clue items in the room, like the trash box and the cipher wheel</li>
+        <li>Clue items in the room, like the cipher wheel</li>
         <li>Websites the game sends you to, like the metadata viewer and CipherLab</li>
         <li>Asking a helper for a hint (it costs a few points)</li>
       </ul></section>
@@ -1133,7 +1170,7 @@ function buildIcons(){
   var box = $('icons'); box.innerHTML = '';
   ICONS.forEach(function(ic){
     var b = el('button', { 'class': 'ico' + (ic.id === 'vault' && !S.vaultOpen ? ' vaulti' : ''), type: 'button' });
-    var badge = ic.id === 'bin' ? '<span class="badge">2</span>' : '';
+    var badge = ic.id === 'bin' ? '<span class="badge">3</span>' : '';
     b.innerHTML = '<div class="tile" style="background:' + ic.color + '">' + ic.svg + badge + '</div><span>' + ic.name + '</span>';
     b.addEventListener('click', ic.open);
     box.appendChild(b);
@@ -1444,6 +1481,7 @@ function fileGrid(files, inModal){
   files.forEach(function(f){
     var b = el('button', { 'class': 'file', type: 'button' }, '<span class="doc" style="background:' + f.c + '">' + f.ext + '</span>' + esc(f.name));
     b.addEventListener('click', function(){
+      if (f.open){ f.open(); return; }
       var body = '<div class="paper' + (f.mono ? ' mono' : '') + '" style="padding:0;margin-bottom:14px">' + f.body + '</div>';
       if (inModal) modal('<h3>' + esc(f.name) + '</h3>' + body + '<div class="row"><button class="btn green" data-close>Close</button></div>');
       else openWin('f-' + f.name, f.name, 'slate', '<div class="paper' + (f.mono ? ' mono' : '') + '">' + f.body + '</div>', 520);
@@ -1465,11 +1503,67 @@ function openHoops(){ openWin('hoops', 'Lions Basketball', 'kelly', fileGrid([
 function openBin(){
   var g = fileGrid([
     { name: 'note-to-self.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'TODO before the open house:\n- remove DEBUG MODE from Mastermind!!\n  (right now typing  debug  as a guess shows the answer)\n- buy more waffles' },
-    { name: 'vault-reminder.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'vault box 3 = Waffles’ birthday\n(month + day, 4 digits)\ndon’t forget!!' }
+    { name: 'vault-reminder.txt', ext: 'TXT', c: '#E8E8E8', mono: true, body: 'vault box 3 = Waffles’ birthday\n(month + day, 4 digits)\ndon’t forget!!' },
+    { name: 'shredded_note.jpg', ext: 'JPG', c: '#FFF7A8', open: openShred }
   ]);
   var w = el('div'); w.appendChild(g);
   w.appendChild(el('p', { style: 'margin:0;padding:0 16px 16px;color:var(--muted);font-size:14px;' }, 'Deleted files aren’t really gone until the bin is emptied.'));
   openWin('bin', 'Recycle Bin', 'slate', w, 460);
+}
+
+/* ---------- box 2: shredded note + binary switchboard ---------- */
+var SHRED_SCRAMBLE = [3, 0, 5, 1, 4, 2], SHRED_W = 56, BIN_CODES = [66, 89, 84, 69];
+function blipTone(f){
+  try {
+    var a = blipTone.c || (blipTone.c = new (window.AudioContext || window.webkitAudioContext)());
+    var o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.05, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.18);
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.2);
+  } catch(e){}
+}
+function bin8(n){ return ('00000000' + n.toString(2)).slice(-8); }
+function openShred(){
+  var w = el('div', { style: 'padding:16px 18px 18px;' });
+  openWin('shred', 'Recycle Bin · shredded_note.jpg', 'slate', w, 560);
+  var order = S.shredDone ? [0, 1, 2, 3, 4, 5] : SHRED_SCRAMBLE.slice(), sel = null, bits = [0, 0, 0, 0, 0, 0, 0, 0];
+  var tilt = [-3, 2, -1.5, 3, -2.5, 1.5], drop = [6, -4, 10, 0, -6, 4];
+  var NOTE = '<p class="hand">Vault box 2, in binary. Nobody will ever guess!</p><div class="bin">' + BIN_CODES.map(bin8).join('<br>') + '</div>';
+  var solved = function(){ return order.every(function(p, i){ return p === i; }); };
+  var val = function(){ return bits.reduce(function(s, b, i){ return s + b * (128 >> i); }, 0); };
+  function draw(){
+    var ok = solved(), got = S.binGot || 0, v = val(), ch = v >= 65 && v <= 90 ? String.fromCharCode(v) : '?';
+    var h = '<p class="shr-step"><em>Step 1</em>Rebuild Leo’s shredded note</p>' +
+      (ok ? '' : '<p class="shr-help">Tap a strip, then tap another to swap them.</p>') +
+      '<div class="shr-box"><div class="shr' + (ok ? ' done' : '') + '">' + order.map(function(p, i){
+        return '<button type="button" class="shr-strip' + (sel === i ? ' sel' : '') + '" data-i="' + i + '" aria-label="Strip ' + (i + 1) + '"' + (ok ? ' disabled' : '') +
+          ' style="transform:translateY(' + (ok ? 0 : drop[i]) + 'px) rotate(' + (ok ? 0 : tilt[i]) + 'deg)"><div class="shr-note" style="left:' + (-p * SHRED_W) + 'px">' + NOTE + '</div></button>';
+      }).join('') + '</div></div>' +
+      '<p class="shr-step' + (ok ? '' : ' off') + '"><em>Step 2</em>Decode the binary with the switches</p>';
+    if (ok){
+      h += '<p class="shr-help">Flip the switches to match a row of the note. A 1 means on.</p><div class="sb-board">' + bits.map(function(b, i){
+          return '<button type="button" class="sb-sw' + (b ? ' on' : '') + '" data-b="' + i + '" aria-pressed="' + !!b + '" aria-label="Switch worth ' + (128 >> i) + '"' + (got >= 4 ? ' disabled' : '') + '><small>' + (128 >> i) + '</small><span class="sb-lv"></span><span class="sb-bit">' + b + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="sb-read"><div class="sb-lamp">' + ch + '</div><div class="sb-sum">Bits: <span>' + bits.join('') + '</span><br>Number: <span>' + v + '</span></div>' +
+        '<div class="sb-slots">' + 'BYTE'.split('').map(function(L, i){ return '<div class="sb-slot' + (i < got ? ' got' : '') + '">' + (i < got ? L : '') + '</div>'; }).join('') + '</div></div>' +
+        (got < 4 ? '<p class="sb-chart">Computers store letters as numbers: 65 = A, 66 = B, 67 = C … 90 = Z. Now matching row ' + (got + 1) + ' of 4.</p>'
+                 : '<p class="sb-win">Decoded! Eight bits make a byte. Type the word into VAULT box 2.</p>');
+    }
+    w.innerHTML = h;
+    w.querySelectorAll('.shr-strip').forEach(function(b){ b.onclick = function(){
+      var i = +b.dataset.i;
+      if (sel === null) sel = i; else { var tmp = order[sel]; order[sel] = order[i]; order[i] = tmp; sel = null; blipTone(520); }
+      if (solved() && !S.shredDone){ S.shredDone = true; save(); if (typeof Music !== 'undefined') Music.sting(); }
+      draw();
+    }; });
+    w.querySelectorAll('.sb-sw').forEach(function(b){ b.onclick = function(){
+      bits[+b.dataset.b] ^= 1;
+      var g = S.binGot || 0;
+      if (g < 4 && val() === BIN_CODES[g]){ S.binGot = g + 1; save(); blipTone(880); if (S.binGot === 4){ confetti(); if (typeof Music !== 'undefined') Music.sting(); } setTimeout(function(){ bits = [0, 0, 0, 0, 0, 0, 0, 0]; draw(); }, 650); }
+      draw();
+      var f = w.querySelector('[data-b="' + b.dataset.b + '"]'); if (f) f.focus();
+    }; });
+  }
+  draw();
 }
 
 /* ---------- hints ---------- */
@@ -1481,8 +1575,8 @@ var HINTS = {
     small: 'Guess the same number in every spot (1, 1, 1, 1, then 2, 2, 2, 2). The count tells you which numbers are in the code.',
     big: 'Leo left a note about this game somewhere he thinks nobody looks. Check the Recycle Bin.' },
   b2: { name: 'VAULT box 2 (the trash)', solved: function(){ return S.vault[2]; },
-    small: 'Something in the trash was shredded. Shredded isn’t the same as destroyed.',
-    big: 'Tape the strips back together. The edges and the lines of text line up. The fragment is across the middle.' },
+    small: 'Leo shredded a note and tossed it in the Recycle Bin. Shredded isn’t the same as destroyed.',
+    big: 'Swap strips until the lines on the note match up. Then copy each row of 1s and 0s onto the switches: 1 means on. Row 1 (01000010) is the 64 and 2 switches.' },
   b3: { name: 'VAULT box 3 (browser)', solved: function(){ return S.vault[3]; },
     small: 'Check the browser history. What did Leo decide to put in his vault password?',
     big: 'Open Waffles’ daycare profile, or Leo’s dog-birthday search. Box 3 wants her birthday as four digits: month then day.' },
@@ -2094,7 +2188,7 @@ var CREDS = [
   { lv: 0, title: 'Cyber Recruit', skill: 'Mission Participant', how: 'Answered the call when the school network came under attack.' },
   { lv: 1, title: 'Script Kitten', skill: 'Ethical Hacker Pledge', how: 'Signed the Rules of Engagement and passed the rules quiz.' },
   { lv: 2, title: 'Cyber Cub', skill: 'Remote Access', how: 'Found a password hidden in a photo’s metadata and logged in remotely.' },
-  { lv: 3, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, the trash, browser history and a Caesar cipher) to open the vault.' },
+  { lv: 3, title: 'Vault Lion', skill: 'Codebreaker', how: 'Cracked four clues (Mastermind, a shredded binary note, browser history and a Caesar cipher) to open the vault.' },
   { lv: 4, title: 'Pride Leader', skill: 'Network Defender', how: 'Scanned the network, built a firewall, caught bad packets and traced Leo’s laptop.' }
 ];
 function credEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
